@@ -532,8 +532,6 @@ presets:
     value: "true"
   - name: CL2_INFORMER_ENABLE_WATCHLIST
     value: "true"
-  - name: CL2_REALISTIC_POD_SIZE_KB
-    value: "20"
   - name: GOMEMLIMIT
     value: "32GiB"
 
@@ -563,10 +561,18 @@ presets:
     value: "32GiB"
 
 - labels:
+    preset-kops-scalability-gce-non-experimental: "true"
+  env:
+  - name: CL2_REALISTIC_POD_SIZE_KB
+    value: "20"
+
+- labels:
     preset-kops-scalability-gce-experimental: "true"
   env:
   - name: EXPERIMENT_VARIANT
-    value: ""
+    value: "pod-size-30kb"
+  - name: CL2_REALISTIC_POD_SIZE_KB
+    value: "30"
 
 - labels:
     preset-kops-scalability-ec2-experimental: "true"
