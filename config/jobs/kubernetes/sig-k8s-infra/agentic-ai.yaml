@@ -23,7 +23,7 @@ periodics:
             - agy
           args:
             - --model
-            - gemini-4-argon-high
+            - gemini-4-neon-high
             - --project
             - k8s-infra-agentic-ai
             - --dangerously-skip-permissions
@@ -102,8 +102,8 @@ periodics:
               value: "global"
           resources:
             limits:
-              cpu: "2"
-              memory: 8Gi
+              cpu: "4"
+              memory: 16Gi
             requests:
-              cpu: "2"
-              memory: 8Gi
+              cpu: "4"
+              memory: 16Gi
