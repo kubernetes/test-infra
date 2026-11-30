@@ -671,7 +671,7 @@ presubmits:
         - name: RUNTIME_CONFIG
           value: '{"api/all":"true"}'
         - name: LABEL_FILTER
-          value: "Feature: isSubsetOf OffByDefault && !Deprecated && !Slow && !Disruptive && !Flaky"
+          value: "Feature: isSubsetOf { OffByDefault, MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Deprecated && !Slow && !Disruptive && !Flaky"
         - name: PARALLEL
           value: "true"
         - name: KUBE_E2E_TEST_ARGS

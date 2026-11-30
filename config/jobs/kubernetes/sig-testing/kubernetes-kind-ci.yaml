@@ -30,7 +30,7 @@ periodics:
       - curl -sfSLO https://raw.githubusercontent.com/kubernetes/test-infra/refs/heads/master/hack/ci/test-infra-e2e-k8s.sh && chmod u+x test-infra-e2e-k8s.sh && curl -sSL https://kind.sigs.k8s.io/dl/latest/linux-amd64.tgz | tar xvfz - -C "${PATH%%:*}/" && ./test-infra-e2e-k8s.sh
       env:
       - name: LABEL_FILTER
-        value: "Feature: isEmpty && !Slow && !Serial && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Slow && !Serial && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       # we need privileged mode in order to do docker in docker
@@ -80,7 +80,7 @@ periodics:
       - name: IP_FAMILY
         value: "ipv6"
       - name: LABEL_FILTER
-        value: "Feature: isEmpty && !Slow && !Serial && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Slow && !Serial && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       # we need privileged mode in order to do docker in docker
@@ -130,7 +130,7 @@ periodics:
       - name: RUNTIME_CONFIG
         value: '{"api/beta":"true", "api/ga":"true"}'
       - name: LABEL_FILTER
-        value: "Feature: isSubsetOf OffByDefault && !Alpha && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { OffByDefault, MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Alpha && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       # we need privileged mode in order to do docker in docker
@@ -179,7 +179,7 @@ periodics:
       - name: RUNTIME_CONFIG
         value: '{"api/beta":"true", "api/ga":"true"}'
       - name: LABEL_FILTER
-        value: "Feature: isEmpty && !Alpha && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Alpha && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       # we need privileged mode in order to do docker in docker
@@ -278,7 +278,7 @@ periodics:
       - name: RUNTIME_CONFIG
         value: '{"api/all":"true"}'
       - name: LABEL_FILTER
-        value: "Feature: isSubsetOf OffByDefault && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { OffByDefault, MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       # we need privileged mode in order to do docker in docker
@@ -390,7 +390,7 @@ periodics:
       - name: RUNTIME_CONFIG
         value: '{"api/all":"true"}'
       - name: LABEL_FILTER
-        value: "Feature: isSubsetOf OffByDefault && !Deprecated && !Slow && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { OffByDefault, MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Deprecated && !Slow && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       - name: KUBE_E2E_TEST_ARGS
@@ -449,7 +449,7 @@ periodics:
       - name: RUNTIME_CONFIG
         value: '{"api/all":"true"}'
       - name: LABEL_FILTER
-        value: "Feature: isEmpty && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
+        value: "Feature: isSubsetOf { MetricsKubeControllerManager, MetricsKubeScheduler, MetricsKubelet } && !Deprecated && !Slow && !Serial && !Disruptive && !Flaky"
       - name: PARALLEL
         value: "true"
       # we need privileged mode in order to do docker in docker
