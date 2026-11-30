@@ -1,6 +1,7 @@
 milestone_applier:
   kubernetes-sigs/kueue:
-    main: v0.21
+    main: v0.22
+    release-0.21: v0.21
     release-0.20: v0.20
     release-0.19: v0.19
     release-0.18: v0.18
