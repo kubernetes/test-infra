@@ -1,11 +1,10 @@
 periodics:
   - interval: 12h
-    name: periodic-kueue-build-s390x-ppc64le-release-0-19
+    name: periodic-kueue-build-s390x-ppc64le-release-0-21
     cluster: eks-prow-build-cluster
     annotations:
       karpenter.sh/do-not-disrupt: "5m"
       testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-periodics
-      testgrid-tab-name: periodic-kueue-build-s390x-ppc64le-release-0-19
       testgrid-alert-email: kueue-alerts@kubernetes.io
       testgrid-num-failures-to-alert: '1'
       description: "Run s390x & power periodic job to build kueue image"
@@ -16,7 +15,7 @@ periodics:
     extra_refs:
       - org: kubernetes-sigs
         repo: kueue
-        base_ref: release-0.19
+        base_ref: release-0.21
         path_alias: kubernetes-sigs/kueue
     decorate: true
     decoration_config:
