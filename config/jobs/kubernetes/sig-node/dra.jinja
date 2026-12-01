@@ -177,6 +177,13 @@ presubmits:
           {%- endif %}
           major=$(echo "$revision" | sed -e 's/^v\([0-9]*\).*/\1/')
           minor=$(echo "$revision" | sed -e 's/^v[0-9]*\.\([0-9]*\).*/\1/')
+          {%- if canary and kubelet_skew|int > 0 %}
+          previous_minor=$((minor - {{kubelet_skew}}))
+          if [[ $revision == *alpha.0* ]]; then
+              : Treating alpha.0 like previous release because it already gets set on the master branch during code freeze and/or is too similar to the previous release to justify a change in what the jobs test against.
+              previous_minor=$((previous_minor - 1))
+          fi
+          {%- endif %}
           {%- if all_features %}
           # Read declaration and registration names, including aliases to staging constants.
           # Older releases keep versioned specs in a separate file, so accept declarations too.
@@ -190,6 +197,11 @@ presubmits:
           : "Enabling DRA feature(s): ${features[*]}."
           {%- else %}
           features=( )
+          {%- endif %}
+          {%- if canary and kubelet_skew|int > 0 %}
+          if ((major >= 1 && previous_minor >= 37)); then
+            features+=('DRANodeAllocatableResources')
+          fi
           {%- endif %}
           {%- if ci and not need_kubernetes_repo %}
           curl --fail --silent --show-error --location "https://dl.k8s.io/ci/fast/$revision/kubernetes-test-linux-amd64.tar.gz" | tar zxvf -
@@ -241,11 +253,13 @@ presubmits:
 
           # Replace the kubelet binary and restart it, as in https://gist.github.com/aojea/2c94034f8e86d08842e5916231eb3fe1
           # and https://github.com/kubernetes/test-infra/blob/9cccc25265537e8dfa556688cf10754622014424/experiment/compatibility-versions/emulated-version-upgrade.sh#L56-L66.
+          {%- if not canary %}
           previous_minor=$((minor - {{kubelet_skew}}))
           if [[ $revision == *alpha.0* ]]; then
               : Treating alpha.0 like previous release because it already gets set on the master branch during code freeze and/or is too similar to the previous release to justify a change in what the jobs test against.
               previous_minor=$((previous_minor - 1))
           fi
+          {%- endif %}
 
           {%- if ci %}
           # Test with the most recent CI build, doesn't even need to be released yet.
