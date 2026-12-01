@@ -71,9 +71,11 @@ presubmits:
       annotations:
         testgrid-dashboards: sig-cluster-lifecycle-cluster-api-provider-digitalocean
         testgrid-tab-name: capdo-pr-verify-release-1-6
+    # release-1.6 only gets upgrade fixes now, and its e2e machine image may no longer exist.
+    # Run it on request with /test.
     - name: pull-cluster-api-provider-digitalocean-e2e-release-1-6
-      always_run: true
-      optional: false
+      always_run: false
+      optional: true
       decorate: true
       cluster: k8s-infra-prow-build
       path_alias: "sigs.k8s.io/cluster-api-provider-digitalocean"
