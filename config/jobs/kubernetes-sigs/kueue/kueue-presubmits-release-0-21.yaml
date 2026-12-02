@@ -2449,9 +2449,7 @@ presubmits:
     - name: pull-kueue-verify-website-links-preview-release-0-21
       cluster: eks-prow-build-cluster
       always_run: false
-      optional: true
-      # TODO: re-enable once Netlify reliably creates deploy previews for site/ changes.
-      # run_if_changed: "^(site/|netlify\\.toml)"
+      run_if_changed: "^(site/|netlify\\.toml)"
       branches:
         - ^release-0.21
       decorate: true
@@ -2463,7 +2461,7 @@ presubmits:
         karpenter.sh/do-not-disrupt: "5m"
         testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
         testgrid-tab-name: pull-kueue-verify-website-links-preview-release-0-21
-        description: "Check links on a PR's Netlify deploy preview, on demand (non-blocking)"
+        description: "Check links on a PR's Netlify deploy preview"
       labels:
         preset-dind-enabled: "true"
         preset-kind-volume-mounts: "true"
