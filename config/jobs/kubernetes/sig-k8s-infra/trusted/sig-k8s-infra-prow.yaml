@@ -94,7 +94,7 @@ periodics:
       slug: test-infra-admins
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261201-14b3a13de
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261202-a5b98f870
       command:
       - generic-autobumper
       args:
@@ -137,7 +137,7 @@ periodics:
       slug: test-infra-admins
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261201-14b3a13de
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261202-a5b98f870
       command:
       - generic-autobumper
       args:
@@ -179,7 +179,7 @@ periodics:
       slug: prow-maintainers
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261201-14b3a13de
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261202-a5b98f870
       command:
       - generic-autobumper
       args:
