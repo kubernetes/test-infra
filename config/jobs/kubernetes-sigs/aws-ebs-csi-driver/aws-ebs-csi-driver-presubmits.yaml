@@ -77,7 +77,7 @@ presubmits:
       preset-service-account: "true"
       preset-dind-enabled: "true"
       preset-aws-credential-aws-shared-testing: "true"
-    spec:
+    spec: &windows-hostprocess-spec
       containers:
       - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
         command:
@@ -99,6 +99,20 @@ presubmits:
       testgrid-tab-name: test-e2e-external-windows-hostprocess
       description: Run EBS CSI Windows HostProcess tests on release branch pull requests
       testgrid-num-columns-recent: '30'
+  - name: pull-aws-ebs-csi-driver-test-e2e-external-windows-hostprocess
+    cluster: eks-prow-build-cluster
+    decorate: true
+    always_run: false
+    optional: true
+    branches:
+      - ^master$
+    labels:
+      preset-service-account: "true"
+      preset-dind-enabled: "true"
+      preset-aws-credential-aws-shared-testing: "true"
+    spec: *windows-hostprocess-spec
+    annotations:
+      description: Run EBS CSI Windows HostProcess tests on master pull requests when triggered with /test
   - name: pull-aws-ebs-csi-driver-test-helm-chart
     cluster: eks-prow-build-cluster
     decorate: true
