@@ -2953,7 +2953,7 @@ presubmits:
         - runner.sh
         env:
         - name: GO_VERSION
-          value: 1.25.4
+          value: 1.26.11
         - name: KUBE_HACK_TOOLS_GOTOOLCHAIN
           value: auto
         image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-1.35
@@ -3120,7 +3120,7 @@ presubmits:
         - runner.sh
         env:
         - name: GO_VERSION
-          value: 1.25.4
+          value: 1.26.11
         - name: KUBE_HACK_TOOLS_GOTOOLCHAIN
           value: auto
         image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-1.35
@@ -3295,7 +3295,7 @@ presubmits:
         - test
         env:
         - name: GO_VERSION
-          value: 1.25.4
+          value: 1.26.11
         - name: KUBE_HACK_TOOLS_GOTOOLCHAIN
           value: auto
         image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-1.35
