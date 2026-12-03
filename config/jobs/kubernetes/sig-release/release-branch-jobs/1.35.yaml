@@ -905,7 +905,7 @@ periodics:
         make install-deployer-tf
 
         export TF_VAR_powervs_system_type=s1022
-        kubetest2 tf --powervs-image-name CentOS-Stream-10 \
+        kubetest2 tf --powervs-api-key-file /etc/ibmcloud-api-key/key --powervs-image-name CentOS-Stream-10 \
           --powervs-ssh-key k8s-prow-sshkey \
           --ssh-private-key /etc/secret-volume/ssh-privatekey \
           --workers-count 2 --cluster-name conformance-$(date +%s) \
@@ -960,7 +960,7 @@ periodics:
         #Setup of kubetest2 tf deployer
         make install-deployer-tf
 
-        kubetest2 tf --target-provider vpc --vpc-node-image-name ibm-ubuntu-22-04-4-minimal-s390x-3 \
+        kubetest2 tf --target-provider vpc --vpc-api-key-file /etc/ibmcloud-api-key/key --vpc-node-image-name ibm-ubuntu-22-04-4-minimal-s390x-3 \
         --vpc-ssh-key k8s-s390x-ssh-key \
         --vpc-node-profile bz2-4x16 --ssh-private-key /etc/secret-volume/ssh-privatekey \
         --extra-vars=ansible_user:k8s-admin --extra-vars=ansible_become:true \
