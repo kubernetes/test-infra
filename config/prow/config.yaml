@@ -1223,34 +1223,36 @@ presets:
     - mountPath: /etc/secret-volume
       name: prow-job-ssh-private-key
       readOnly: true
-  env:
-    - name: TF_VAR_powervs_api_key
-      valueFrom:
-        secretKeyRef:
-          name: prow-job-api-key
-          key: key
+    - mountPath: /etc/ibmcloud-api-key
+      name: prow-job-api-key
+      readOnly: true
   volumes:
     - name: prow-job-ssh-private-key
       secret:
         defaultMode: 256
         secretName: prow-job-ssh-private-key
+    - name: prow-job-api-key
+      secret:
+        defaultMode: 256
+        secretName: prow-job-api-key
 - labels:
     preset-ibmcloud-cred-z: "true"
   volumeMounts:
     - mountPath: /etc/secret-volume
       name: prow-job-ssh-private-key
       readOnly: true
-  env:
-    - name: TF_VAR_vpc_api_key
-      valueFrom:
-        secretKeyRef:
-          name: prow-job-api-key
-          key: key
+    - mountPath: /etc/ibmcloud-api-key
+      name: prow-job-api-key
+      readOnly: true
   volumes:
     - name: prow-job-ssh-private-key
       secret:
         defaultMode: 256
         secretName: prow-job-ssh-private-key
+    - name: prow-job-api-key
+      secret:
+        defaultMode: 256
+        secretName: prow-job-api-key
 # enable GOPROXY by default
 - env:
   - name: GOPROXY
