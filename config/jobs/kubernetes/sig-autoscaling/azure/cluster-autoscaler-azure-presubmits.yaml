@@ -54,6 +54,9 @@ presubmits:
             value: ${GOPATH}/src/k8s.io/autoscaler/cluster-autoscaler/cloudprovider/azure/test/templates/cluster-template-prow-aks-aso-cluster-autoscaler.yaml
           - name: CLUSTER_AUTOSCALER_NAMESPACE
             value: kube-system
+          # The tests take the Linux user pool's starting size (MIN) as their baseline,
+          # scale up to MIN+2 nodes, and wait for scale-down back to MIN.
+          # Keep MIN >= 1 and MAX >= MIN+2.
           - name: CLUSTER_AUTOSCALER_MIN_NODES
             value: "3"
           - name: CLUSTER_AUTOSCALER_MAX_NODES
@@ -129,6 +132,9 @@ presubmits:
             value: ${GOPATH}/src/k8s.io/autoscaler/cluster-autoscaler/cloudprovider/azure/test/templates/cluster-template-prow-aks-aso-cluster-autoscaler.yaml
           - name: CLUSTER_AUTOSCALER_NAMESPACE
             value: kube-system
+          # The tests take the Linux user pool's starting size (MIN) as their baseline,
+          # scale up to MIN+2 nodes, and wait for scale-down back to MIN.
+          # Keep MIN >= 1 and MAX >= MIN+2.
           - name: CLUSTER_AUTOSCALER_MIN_NODES
             value: "3"
           - name: CLUSTER_AUTOSCALER_MAX_NODES
@@ -204,6 +210,9 @@ presubmits:
             value: ${GOPATH}/src/k8s.io/autoscaler/cluster-autoscaler/cloudprovider/azure/test/templates/cluster-template-prow-aks-aso-cluster-autoscaler.yaml
           - name: CLUSTER_AUTOSCALER_NAMESPACE
             value: kube-system
+          # The tests take the Linux user pool's starting size (MIN) as their baseline,
+          # scale up to MIN+2 nodes, and wait for scale-down back to MIN.
+          # Keep MIN >= 1 and MAX >= MIN+2.
           - name: CLUSTER_AUTOSCALER_MIN_NODES
             value: "3"
           - name: CLUSTER_AUTOSCALER_MAX_NODES
@@ -279,6 +288,9 @@ presubmits:
             value: ${GOPATH}/src/k8s.io/autoscaler/cluster-autoscaler/cloudprovider/azure/test/templates/cluster-template-prow-aks-aso-cluster-autoscaler.yaml
           - name: CLUSTER_AUTOSCALER_NAMESPACE
             value: kube-system
+          # The tests take the Linux user pool's starting size (MIN) as their baseline,
+          # scale up to MIN+2 nodes, and wait for scale-down back to MIN.
+          # Keep MIN >= 1 and MAX >= MIN+2.
           - name: CLUSTER_AUTOSCALER_MIN_NODES
             value: "3"
           - name: CLUSTER_AUTOSCALER_MAX_NODES
@@ -354,6 +366,9 @@ presubmits:
             value: ${GOPATH}/src/k8s.io/autoscaler/cluster-autoscaler/cloudprovider/azure/test/templates/cluster-template-prow-aks-aso-cluster-autoscaler.yaml
           - name: CLUSTER_AUTOSCALER_NAMESPACE
             value: kube-system
+          # The tests take the Linux user pool's starting size (MIN) as their baseline,
+          # scale up to MIN+2 nodes, and wait for scale-down back to MIN.
+          # Keep MIN >= 1 and MAX >= MIN+2.
           - name: CLUSTER_AUTOSCALER_MIN_NODES
             value: "3"
           - name: CLUSTER_AUTOSCALER_MAX_NODES
