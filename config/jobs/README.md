@@ -136,7 +136,7 @@ periodics:
     path_alias: "sigs.k8s.io/cluster-api-provider-aws"
   spec:
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
       command:
       - "./scripts/ci-aws-cred-test.sh"
 ```
