@@ -24,7 +24,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -115,7 +115,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -224,7 +224,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -333,7 +333,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -480,7 +480,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -627,7 +627,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -774,7 +774,7 @@ presubmits:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         - /bin/bash
@@ -824,7 +824,7 @@ presubmits:
       auxiliary: true
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -882,7 +882,7 @@ presubmits:
       auxiliary: true
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -943,7 +943,7 @@ presubmits:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -997,7 +997,7 @@ presubmits:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -1051,7 +1051,7 @@ presubmits:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:
@@ -1105,7 +1105,7 @@ presubmits:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261204-7385c7ee21-master
         command:
         - runner.sh
         args:

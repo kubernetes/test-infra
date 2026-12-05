@@ -20,7 +20,7 @@ periodics:
       - --enable-target-group-clean=true
       - --clean-ecr-repositories=aws-ebs-csi-driver
       - --enable-s3-files-clean=true
-      image: gcr.io/k8s-staging-boskos/aws-janitor:v20261106-67d2d22
+      image: gcr.io/k8s-staging-boskos/aws-janitor:v20261201-8a4fe57
       resources:
         requests:
           cpu: 1
@@ -52,7 +52,7 @@ periodics:
       - --path=s3://k8s-kops-prow/objs.json
       - --exclude-tags=Shared=Ignore
       - --clean-ecr-repositories=aws-ebs-csi-driver
-      image: gcr.io/k8s-staging-boskos/aws-janitor:v20261106-67d2d22
+      image: gcr.io/k8s-staging-boskos/aws-janitor:v20261201-8a4fe57
       resources:
         requests:
           cpu: 1
@@ -84,7 +84,7 @@ periodics:
       # managed-by=Terraform covers its TF-managed resources
       # eks:cluster-name covers the node-group ASG (EKS tags it eks:* but not managed-by=Terraform)
       - --exclude-tags=managed-by=Terraform,eks:cluster-name=k8s-infra-kops-prow-build
-      image: gcr.io/k8s-staging-boskos/aws-janitor:v20261106-67d2d22
+      image: gcr.io/k8s-staging-boskos/aws-janitor:v20261201-8a4fe57
       resources:
         requests:
           cpu: 1
