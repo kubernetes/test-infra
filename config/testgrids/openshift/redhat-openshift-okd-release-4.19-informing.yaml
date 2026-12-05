@@ -146,8 +146,7 @@ test_groups:
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-okd-scos-4.19-e2e-aws-ovn-upgrade
   name: periodic-ci-openshift-release-main-okd-scos-4.19-e2e-aws-ovn-upgrade
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-okd-scos-4.19-e2e-gcp
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-okd-scos-4.19-e2e-gcp
   name: periodic-ci-openshift-release-main-okd-scos-4.19-e2e-gcp
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-okd-scos-4.19-upgrade-from-okd-scos-4.18-e2e-aws-ovn-upgrade

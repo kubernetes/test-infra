@@ -829,33 +829,6 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ibmcloud-ovn-multi-x-xz
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ibmcloud-ovn-multi-x-xz
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ovn-agent-remote-libvirt-multi-z-z
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -1747,14 +1720,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-aws-ovn-upgrade-multi-x-ax
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-aws-ovn-upgrade-multi-x-ax
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-aws-ovn-upgrade-multi-x-ax
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-aws-ovn-upgrade-multi-x-ax
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1774,14 +1747,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-a-a
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-a-a
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-a-a
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-a-a
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1801,14 +1774,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-x-ax
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-x-ax
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-x-ax
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-x-ax
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1828,14 +1801,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-a-a
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-a-a
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-a-a
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-a-a
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1855,14 +1828,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1882,14 +1855,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-libvirt-multi-z-z
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-libvirt-multi-z-z
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-libvirt-multi-z-z
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-libvirt-multi-z-z
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1909,14 +1882,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-s2s-libvirt-multi-p-p
+    name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-s2s-libvirt-multi-p-p
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-s2s-libvirt-multi-p-p
+    test_group_name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-s2s-libvirt-multi-p-p
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -2422,14 +2395,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of2
+    name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of3
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of2
+    test_group_name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of3
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -2449,14 +2422,41 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of2
+    name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of3
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of2
+    test_group_name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of3
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-3of3
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-3of3
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -2881,33 +2881,6 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-csi
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-csi
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-driver-toolkit
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -3232,33 +3205,6 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upi
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upi
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-release-main-nightly-5.1-e2e-azure-csi
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -3448,14 +3394,41 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4
+    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-1of2
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4
+    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-1of2
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-2of2
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-2of2
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -3583,14 +3556,14 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack
+    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-1of2
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack
+    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-1of2
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -3610,14 +3583,68 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6
+    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-2of2
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6
+    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-2of2
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-1of2
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-1of2
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-2of2
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-2of2
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -3699,33 +3726,6 @@ dashboards:
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
     test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-telco5g
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-csi
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-csi
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -4156,8 +4156,6 @@ test_groups:
   name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-gcp-ovn-multi-x-x-to-a-x
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ibmcloud-ovn-multi-x-px
   name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ibmcloud-ovn-multi-x-px
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ibmcloud-ovn-multi-x-xz
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ibmcloud-ovn-multi-x-xz
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ovn-agent-remote-libvirt-multi-z-z
   name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ovn-agent-remote-libvirt-multi-z-z
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-e2e-ovn-agent-remote-s2s-libvirt-multi-p-p
@@ -4236,24 +4234,24 @@ test_groups:
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-installer-e2e-aws-ovn-multi-a-a
   name: periodic-ci-openshift-multiarch-main-nightly-5.1-ocp-installer-e2e-aws-ovn-multi-a-a
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-aws-ovn-upgrade-multi-x-ax
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-aws-ovn-upgrade-multi-x-ax
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-aws-ovn-upgrade-multi-x-ax
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-aws-ovn-upgrade-multi-x-ax
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-a-a
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-a-a
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-a-a
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-a-a
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-x-ax
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-azure-ovn-multi-x-ax
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-x-ax
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-azure-ovn-multi-x-ax
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-a-a
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-a-a
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-a-a
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-a-a
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-libvirt-multi-z-z
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-libvirt-multi-z-z
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-s2s-libvirt-multi-p-p
-  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-4.22-ocp-ovn-remote-s2s-libvirt-multi-p-p
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-e2e-upgrade-gcp-ovn-multi-x-ax
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-libvirt-multi-z-z
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-libvirt-multi-z-z
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-s2s-libvirt-multi-p-p
+  name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-nightly-5.0-ocp-ovn-remote-s2s-libvirt-multi-p-p
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-stable-5.0-ocp-e2e-aws-ovn-upgrade-multi-x-ax
   name: periodic-ci-openshift-multiarch-main-nightly-5.1-upgrade-from-stable-5.0-ocp-e2e-aws-ovn-upgrade-multi-x-ax
@@ -4302,20 +4300,17 @@ test_groups:
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-azure-ovn-upgrade-out-of-change
   name: periodic-ci-openshift-release-main-ci-5.1-e2e-azure-ovn-upgrade-out-of-change
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn
   name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview
   name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of2
-  name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of2
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of2
-  name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of2
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of3
+  name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-1of3
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of3
+  name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-2of3
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-3of3
+  name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-techpreview-serial-3of3
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-e2e-gcp-ovn-upgrade
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-e2e-vsphere-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-e2e-vsphere-ovn-upgrade
@@ -4325,11 +4320,9 @@ test_groups:
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-azure-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-azure-ovn-upgrade
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-gcp-ovn-rt-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-gcp-ovn-rt-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-gcp-ovn-rt-upgrade
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-gcp-ovn-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-gcp-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-gcp-ovn-upgrade
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-vsphere-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-4.23-e2e-vsphere-ovn-upgrade
@@ -4339,11 +4332,9 @@ test_groups:
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-azure-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-azure-ovn-upgrade
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-gcp-ovn-rt-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-gcp-ovn-rt-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-gcp-ovn-rt-upgrade
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-gcp-ovn-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-gcp-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-gcp-ovn-upgrade
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-vsphere-ovn-upgrade
   name: periodic-ci-openshift-release-main-ci-5.1-upgrade-from-stable-5.0-e2e-vsphere-ovn-upgrade
@@ -4354,8 +4345,6 @@ test_groups:
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-agent-compact-fips-install
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-agent-ha-dualstack-dhcp-install
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-agent-ha-dualstack-dhcp-install
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-csi
-  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-csi
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-driver-toolkit
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-driver-toolkit
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-driver-toolkit-10
@@ -4380,19 +4369,14 @@ test_groups:
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upgrade-fips
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upgrade-fips-no-nat-instance
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upgrade-fips-no-nat-instance
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upi
-  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-aws-ovn-upi
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-azure-csi
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-azure-csi
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-csi
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-csi
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-csi
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-rt
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-rt
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-rt
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-serial
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-serial
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-gcp-ovn-serial
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-dualstack
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-dualstack
@@ -4403,8 +4387,11 @@ test_groups:
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-ipv6-techpreview
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-ipv6-techpreview
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4
-  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-1of2
+  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-1of2
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-2of2
+  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-ipv4-2of2
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-virtualmedia-1of2
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-serial-virtualmedia-1of2
@@ -4417,11 +4404,17 @@ test_groups:
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-upgrade
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-ovn-upgrade
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack
-  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-1of2
+  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-1of2
 - days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6
-  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-2of2
+  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-dualstack-2of2
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-1of2
+  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-1of2
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-2of2
+  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-serial-ovn-ipv6-2of2
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-upgrade-ovn-ipv6
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ipi-upgrade-ovn-ipv6
 - days_of_results: 60
@@ -4429,8 +4422,6 @@ test_groups:
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-metal-ovn-single-node-live-iso
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-telco5g
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-telco5g
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-csi
-  name: periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-csi
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-serial
   name: periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-serial
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-5.1-e2e-vsphere-ovn-techpreview
