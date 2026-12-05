@@ -1160,8 +1160,7 @@ test_groups:
 - days_of_results: 60
   gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-4.13-upgrade-from-stable-4.12-e2e-azure-sdn-upgrade
   name: periodic-ci-openshift-release-main-ci-4.13-upgrade-from-stable-4.12-e2e-azure-sdn-upgrade
-- days_of_results: 60
-  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-4.13-upgrade-from-stable-4.12-e2e-gcp-ovn-rt-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-ci-4.13-upgrade-from-stable-4.12-e2e-gcp-ovn-rt-upgrade
   name: periodic-ci-openshift-release-main-ci-4.13-upgrade-from-stable-4.12-e2e-gcp-ovn-rt-upgrade
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-release-main-nightly-4.13-e2e-aws-sdn-upgrade
   name: periodic-ci-openshift-release-main-nightly-4.13-e2e-aws-sdn-upgrade
