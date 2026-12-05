@@ -2299,6 +2299,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       optional: true
       always_run: false
+      run_if_changed: "^test/e2e/singlecluster/wasapi/"
       branches:
         - ^main
       decorate: true
@@ -2338,6 +2339,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       optional: true
       always_run: false
+      run_if_changed: "^test/e2e/singlecluster/wasapi/"
       branches:
         - ^main
       decorate: true
