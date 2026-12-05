@@ -2127,6 +2127,7 @@ external_plugins:
     events:
     - issue_comment
     - pull_request
+    - pull_request_review
     endpoint: http://cherrypicker
   kubernetes-sigs/jobset:
   - name: cherrypicker
