@@ -215,11 +215,11 @@ periodics:
           cpu: 4
           memory: "16Gi"
 
-- name: ci-benchmark-kube-dns-master
+- name: ci-benchmark-cluster-dns-master
   cluster: k8s-infra-prow-build
   interval: 2h
   tags:
-  - "perfDashPrefix: kube-dns benchmark"
+  - "perfDashPrefix: cluster-dns benchmark"
   - "perfDashJobType: dnsBenchmark"
   labels:
     preset-service-account: "true"
@@ -239,7 +239,7 @@ periodics:
     path_alias: k8s.io/perf-tests
   annotations:
     testgrid-dashboards: sig-scalability-benchmarks
-    testgrid-tab-name: kube-dns
+    testgrid-tab-name: cluster-dns
   spec:
     containers:
     - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
@@ -256,10 +256,10 @@ periodics:
       - --provider=gce
       - --test=false
       - --test-cmd=$GOPATH/src/k8s.io/perf-tests/run-e2e.sh
-      - --test-cmd-args=kube-dns
+      - --test-cmd-args=core-dns
       - --test-cmd-args=$(ARTIFACTS)/out
       - --test-cmd-args=$(ARTIFACTS)
-      - --test-cmd-name=KubeDnsBenchmark
+      - --test-cmd-name=ClusterDNSBenchmark
       - --timeout=120m
       resources:
         requests:
