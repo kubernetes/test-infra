@@ -11,11 +11,7 @@ postsubmits:
         testgrid-dashboards: sig-node-node-feature-discovery, sig-k8s-infra-gcb
         testgrid-tab-name: operator-push-image
       decorate: true
-      # this causes the job to only run on the master branch. Remove it if your
-      # job makes sense on every branch (unless it's setting a `latest` tag it
-      # probably does).
       branches:
-        - ^master$
         - ^release-
         # Build semver tags, too
         - ^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$
