@@ -9,6 +9,7 @@ postsubmits:
       branches:
         - ^master$
         - ^release.*
+      max_concurrency: 1
       spec:
         serviceAccountName: gcb-builder
         containers:
