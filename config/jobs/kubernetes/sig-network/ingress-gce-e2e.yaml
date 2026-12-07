@@ -117,8 +117,6 @@ presubmits:
     cluster: k8s-infra-prow-build
     always_run: true
     decorate: true
-    branches:
-    - master
     labels:
       preset-service-account: "true"
       preset-k8s-ssh: "true"
