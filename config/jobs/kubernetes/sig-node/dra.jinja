@@ -67,10 +67,11 @@ presubmits:
       fork-per-release-periodic-interval: 24h
       {%- endif %}
       {#- Only the jobs that download a package need the marker rewritten, and
-          the rules must match how the args are written: the URL and the
-          directory are separate args, so "ci/fast" cannot be spelled as a
-          full URL here. Master keeps ci/fast; only the fork moves to ci. #}
-      {%- if job_type == "node" and ( ci or testinfra ) %}
+          the rules must match how the args are written: the node jobs pass
+          the URL and the directory as separate args and the kind jobs use
+          inline URLs, so "ci/fast" cannot be spelled as a full URL here.
+          Master keeps ci/fast; only the fork moves to ci. #}
+      {%- if ( job_type == "node" and ( ci or testinfra ) ) or ( job_type == "e2e" and ci and not need_kubernetes_repo ) %}
       fork-per-release-replacements: latest-fast.txt -> latest-{% raw %}{{.Version}}{% endraw %}.txt, ci/fast -> ci
       {%- endif %}
       {%- endif %}
