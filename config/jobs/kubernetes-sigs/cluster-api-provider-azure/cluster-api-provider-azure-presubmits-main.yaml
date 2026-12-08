@@ -1102,7 +1102,7 @@ presubmits:
     always_run: false
     optional: true
     decorate: true
-    run_if_changed: '^(scripts\/kuberay-compat\.sh|scripts\/kuberay-compat-patches\/v[^/]+\/[^/]+\.patch|test\/e2e\/azure_kuberay_compat\.go)$'
+    run_if_changed: '^(scripts\/kuberay-compat\.sh|scripts\/kuberay-compat-values\/v[0-9]+\.[0-9]+\.yaml|test\/e2e\/azure_kuberay_compat\.go)$'
     decoration_config:
       timeout: 4h
     max_concurrency: 2
