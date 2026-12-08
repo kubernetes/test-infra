@@ -2550,6 +2550,53 @@ repos:
         target: prs
         prowPlugin: require-matching-label
         addedBy: prow
+  kubernetes-sigs/inference-perf:
+    labels:
+      - color: 0e8a16
+        description: PR only adds new code, tests, or files without altering or removing existing units.
+        name: purely-additive
+        target: prs
+        addedBy: github-actions
+      - color: d93f0b
+        description: PR alters or removes existing tests, test helpers, or test fixture/golden data.
+        name: changes-pinned-behavior
+        target: prs
+        addedBy: github-actions
+      - color: fbca04
+        description: PR changes pinned tests, helpers, or fixtures without changing inference_perf/ source.
+        name: tests-only-change
+        target: prs
+        addedBy: github-actions
+      - color: fbca04
+        description: PR changes datagen, loadgen, client, or reportgen without adding or updating an e2e test.
+        name: no-oracle-test
+        target: prs
+        addedBy: github-actions
+      - color: 1d76db
+        description: PR adds, changes, or removes a field in inference_perf/config/.
+        name: touches/config-schema
+        target: prs
+        addedBy: github-actions
+      - color: 1d76db
+        description: PR adds, changes, or removes a field in inference_perf/reportgen/.
+        name: touches/report-schema
+        target: prs
+        addedBy: github-actions
+      - color: 1d76db
+        description: PR changes runtime metrics, server metrics, or metrics config.
+        name: touches/metrics
+        target: prs
+        addedBy: github-actions
+      - color: b60205
+        description: PR modifies CI workflows, scripts, linting/typing config, or other gate files.
+        name: touches/ci-gates
+        target: prs
+        addedBy: github-actions
+      - color: d4c5f9
+        description: PR commit history includes an AI co-author or generation trailer.
+        name: ai-assisted
+        target: prs
+        addedBy: github-actions
   kubernetes-sigs/kind:
     labels:
       - color: 19abff

@@ -23,6 +23,7 @@
 - [Labels that apply to kubernetes-sigs/controller-runtime, for both issues and PRs](#labels-that-apply-to-kubernetes-sigscontroller-runtime-for-both-issues-and-prs)
 - [Labels that apply to kubernetes-sigs/gateway-api, only for issues](#labels-that-apply-to-kubernetes-sigsgateway-api-only-for-issues)
 - [Labels that apply to kubernetes-sigs/gateway-api, only for PRs](#labels-that-apply-to-kubernetes-sigsgateway-api-only-for-prs)
+- [Labels that apply to kubernetes-sigs/inference-perf, only for PRs](#labels-that-apply-to-kubernetes-sigsinference-perf-only-for-prs)
 - [Labels that apply to kubernetes-sigs/kind, for both issues and PRs](#labels-that-apply-to-kubernetes-sigskind-for-both-issues-and-prs)
 - [Labels that apply to kubernetes-sigs/krew, for both issues and PRs](#labels-that-apply-to-kubernetes-sigskrew-for-both-issues-and-prs)
 - [Labels that apply to kubernetes-sigs/kubespray, only for PRs](#labels-that-apply-to-kubernetes-sigskubespray-only-for-prs)
@@ -386,6 +387,20 @@ larger set of contributors to apply/remove them.
 | <a id="ail/5" href="#ail/5">`ail/5`</a> | Categorizes a PR as having AI Influence Level 5 (minimal human involvement)| anyone |  [label](https://github.com/kubernetes-sigs/prow/tree/main/pkg/plugins/label) |
 | <a id="kind/gep" href="#kind/gep">`kind/gep`</a> | PRs related to Gateway Enhancement Proposal(GEP)| anyone |  [label](https://github.com/kubernetes-sigs/prow/tree/main/pkg/plugins/label) |
 | <a id="needs-ail" href="#needs-ail">`needs-ail`</a> | Indicates a PR lacks an `ail/0-5` label and requires one.| prow |  [require-matching-label](https://github.com/kubernetes-sigs/prow/tree/main/pkg/plugins/require-matching-label) |
+
+## Labels that apply to kubernetes-sigs/inference-perf, only for PRs
+
+| Name | Description | Added By | Prow Plugin |
+| ---- | ----------- | -------- | --- |
+| <a id="ai-assisted" href="#ai-assisted">`ai-assisted`</a> | PR commit history includes an AI co-author or generation trailer.| github-actions | |
+| <a id="changes-pinned-behavior" href="#changes-pinned-behavior">`changes-pinned-behavior`</a> | PR alters or removes existing tests, test helpers, or test fixture/golden data.| github-actions | |
+| <a id="no-oracle-test" href="#no-oracle-test">`no-oracle-test`</a> | PR changes datagen, loadgen, client, or reportgen without adding or updating an e2e test.| github-actions | |
+| <a id="purely-additive" href="#purely-additive">`purely-additive`</a> | PR only adds new code, tests, or files without altering or removing existing units.| github-actions | |
+| <a id="tests-only-change" href="#tests-only-change">`tests-only-change`</a> | PR changes pinned tests, helpers, or fixtures without changing inference_perf/ source.| github-actions | |
+| <a id="touches/ci-gates" href="#touches/ci-gates">`touches/ci-gates`</a> | PR modifies CI workflows, scripts, linting/typing config, or other gate files.| github-actions | |
+| <a id="touches/config-schema" href="#touches/config-schema">`touches/config-schema`</a> | PR adds, changes, or removes a field in inference_perf/config/.| github-actions | |
+| <a id="touches/metrics" href="#touches/metrics">`touches/metrics`</a> | PR changes runtime metrics, server metrics, or metrics config.| github-actions | |
+| <a id="touches/report-schema" href="#touches/report-schema">`touches/report-schema`</a> | PR adds, changes, or removes a field in inference_perf/reportgen/.| github-actions | |
 
 ## Labels that apply to kubernetes-sigs/kind, for both issues and PRs
 
