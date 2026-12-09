@@ -12,9 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import concurrent.futures
 import os
 import zlib
-from concurrent.futures import ThreadPoolExecutor # pylint: disable=no-name-in-module
 
 # We support rapid focus on a few tests of high concern
 # This should be used for temporary tests we are evaluating,
@@ -28,36 +28,29 @@ run_daily = [
 script_dir = os.path.dirname(os.path.realpath(__file__))
 
 def simple_hash(s):
-    # & 0xffffffff avoids python2/python3 compatibility
-    return zlib.crc32(s.encode()) & 0xffffffff
+    """Return a stable unsigned hash for scheduling."""
+    return zlib.crc32(s.encode())
 
 def build_cron(key, runs_per_day):
-    runs_per_week = 0
+    """Return a deterministic cron schedule and its weekly run count."""
     minute = simple_hash("minutes:" + key) % 60
-    hour = simple_hash("hours:" + key) % 24
-    day_of_week = simple_hash("day_of_week:" + key) % 7
-
+    hour_hash = simple_hash("hours:" + key)
     if runs_per_day > 0:
-        hour_denominator = 24 / runs_per_day
-        hour_offset = simple_hash("hours:" + key) % hour_denominator
-        return "%d %d-23/%d * * *" % (minute, hour_offset, hour_denominator), (runs_per_day * 7)
+        interval = 24 / runs_per_day
+        offset = hour_hash % interval
+        return f"{minute} {int(offset)}-23/{int(interval)} * * *", runs_per_day * 7
 
-    # run Ubuntu 20.04 (Focal) jobs more frequently
+    hour = hour_hash % 24
+    # Keep Focal jobs daily even if they also appear on the hourly list.
     if "u2004" in key:
-        runs_per_week += 7
-        return "%d %d * * *" % (minute, hour), runs_per_week
-
-    # run hotlist jobs more frequently
+        return f"{minute} {hour} * * *", 7
     if key in run_hourly:
-        runs_per_week += 24 * 7
-        return "%d * * * *" % (minute), runs_per_week
-
+        return f"{minute} * * * *", 24 * 7
     if key in run_daily:
-        runs_per_week += 7
-        return "%d %d * * *" % (minute, hour), runs_per_week
+        return f"{minute} {hour} * * *", 7
 
-    runs_per_week += 1
-    return "%d %d * * %d" % (minute, hour, day_of_week), runs_per_week
+    day_of_week = simple_hash("day_of_week:" + key) % 7
+    return f"{minute} {hour} * * {day_of_week}", 1
 
 def replace_or_remove_line(s, pattern, new_str):
     keep = []
@@ -71,84 +64,64 @@ def replace_or_remove_line(s, pattern, new_str):
     return '\n'.join(keep)
 
 def should_skip_newer_k8s(k8s_version, kops_version):
-    if k8s_version == 'ci':
-        return False
-    if kops_version is None:
-        return False
-    if k8s_version == 'master':
+    """Return whether the requested Kubernetes release exceeds kOps."""
+    if kops_version is None or k8s_version in ('ci', 'master'):
         return False
     if k8s_version is None:
         return True
     return float(k8s_version) > float(kops_version)
 
 def k8s_version_info(k8s_version):
-    test_package_url = ''
-    test_package_dir = ''
-    if k8s_version == 'ci':
-        marker = 'latest.txt'
-        k8s_deploy_url = "https://dl.k8s.io/ci/latest.txt"
-        test_package_url = 'https://dl.k8s.io'
-        test_package_dir = 'ci'
-    elif k8s_version == 'stable':
-        marker = 'stable.txt'
-        k8s_deploy_url = "https://dl.k8s.io/release/stable.txt"
-    elif k8s_version:
-        marker = f"latest-{k8s_version}.txt"
-        k8s_deploy_url = f"https://dl.k8s.io/ci/latest-{k8s_version}.txt" # pylint: disable=line-too-long
-        test_package_url = 'https://dl.k8s.io'
-        test_package_dir = 'ci'
-    else:
+    """Return the version marker, deploy URL, and test package location."""
+    download_root = 'https://dl.k8s.io'
+    if k8s_version == 'stable':
+        return 'stable.txt', f'{download_root}/release/stable.txt', '', ''
+    if not k8s_version:
         raise Exception('missing required k8s_version')
-    return marker, k8s_deploy_url, test_package_url, test_package_dir
+    marker = 'latest.txt' if k8s_version == 'ci' else f'latest-{k8s_version}.txt'
+    return marker, f'{download_root}/ci/{marker}', download_root, 'ci'
 
 def create_args(kops_channel, networking, extra_flags, kops_image):
-    args = f"--channel={kops_channel} --networking=" + networking
-
+    """Build the kOps flags, letting an explicit --image flag win."""
+    args = [f"--channel={kops_channel} --networking=" + networking]
     image_overridden = False
     if extra_flags:
-        for arg in extra_flags:
-            if "--image=" in arg:
+        for flag in extra_flags:
+            if "--image=" in flag:
                 image_overridden = True
-            args = args + " " + arg
+            args.append(flag)
     if kops_image and not image_overridden:
-        args = f"--image='{kops_image}' {args}"
-    return args.strip()
+        args.insert(0, f"--image='{kops_image}'")
+    return " ".join(args).strip()
 
 def distro_shortener(distro):
     return distro.replace('ubuntuminimal', 'umini').replace('ubuntu', 'u').replace('debian', 'deb') # pylint: disable=line-too-long
 
-# The pin file contains a list of key=value pairs, that holds images we want to pin.
-# This enables us to use the latest image without fetching them from AWS every time.
 def pinned_file():
+    """Return the path to the checked-in cloud image cache."""
     return os.path.join(script_dir, 'pinned.list')
 
-# get_pinned returns the pinned value for the given key, or None if the key is not found
 def get_pinned(key):
-    # Read pinned file, which is a list of key=value pairs
-    # If the key is not found, return None
-    # Ignore if the file is not found
+    """Return the first cached value for key, or None if absent."""
     try:
-        with open(pinned_file(), 'r') as f:
-            s = f.read().strip()
-        for line in s.split('\n'):
-            k, v = line.split('=', 1)
-            if k == key:
-                return v
-        return None
+        with open(pinned_file(), encoding='utf-8') as pins:
+            contents = pins.read().strip()
     except FileNotFoundError:
         return None
+    for line in contents.split('\n'):
+        pin_key, value = line.split('=', 1)
+        if pin_key == key:
+            return value
+    return None
 
-# set_pinned appends a key=value pair to the pinned file
 def set_pinned(key, value):
-    # Append to the pinned file, which is a list of key=value pairs
-    with open(pinned_file(), 'a') as f:
-        f.write(f"{key}={value}\n")
+    """Append a resolved image to the pin file."""
+    with open(pinned_file(), 'a', encoding='utf-8') as pins:
+        pins.write(f'{key}={value}\n')
 
-# latest_aws_image returns the latest AWS image for the given owner, name, and arch
-# If the image is pinned, it returns the pinned image
-# Otherwise, it fetches the latest image from AWS and pins it
 def latest_aws_image(owner, name, arch='x86_64'):
-    pin = "aws://images/" + owner + "/" + name + ":" + arch
+    """Return the pinned AMI or resolve and pin a regional match."""
+    pin = f'aws://images/{owner}/{name}:{arch}'
     image = get_pinned(pin)
     if image:
         return image
@@ -200,7 +173,7 @@ def latest_aws_image(owner, name, arch='x86_64'):
             for image in response['Images']
         }
 
-    with ThreadPoolExecutor(max_workers=len(regions)) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(regions)) as executor:
         images_by_region = dict(zip(regions, executor.map(region_images, regions)))
 
     all_images = set.union(*images_by_region.values())
@@ -208,7 +181,7 @@ def latest_aws_image(owner, name, arch='x86_64'):
         raise Exception(f"no image matching {name} ({arch}) found in any region: {regions}")
     common_images = set.intersection(*images_by_region.values())
     if common_images:
-        image = sorted(common_images, reverse=True)[0]
+        image = max(common_images)
     else:
         # Fall back to the latest image from the regions that have one
         empty_regions = [
@@ -217,7 +190,7 @@ def latest_aws_image(owner, name, arch='x86_64'):
         ]
         print(f"WARNING: no image matching {name} ({arch}) is present in all regions, "
               f"missing from: {empty_regions}")
-        image = sorted(all_images, reverse=True)[0]
+        image = max(all_images)
 
     for newer in sorted((i for i in all_images if i > image), reverse=True):
         missing_regions = [
@@ -234,10 +207,8 @@ def latest_aws_image(owner, name, arch='x86_64'):
     set_pinned(pin, image)
     return image
 
-# latest_gce_image returns the latest GCE image for the given project, family, and arch
-# If the image is pinned, it returns the pinned image
-# Otherwise, it fetches the latest image from the specified family
 def latest_gce_image(project, family, arch="X86_64"):
+    """Return the pinned GCE image or resolve the current family image."""
     pin = f"gce://images/{project}/{family}:{arch}"
     image = get_pinned(pin)
     if image:
@@ -263,10 +234,8 @@ def latest_gce_image(project, family, arch="X86_64"):
     set_pinned(pin, image_name)
     return image_name
 
-# latest_azure_image returns the latest Azure image for the given publisher, offer, sku, and arch
-# If the image is pinned, it returns the pinned image
-# Otherwise, it fetches the latest image from Azure
 def latest_azure_image(publisher, offer, sku, arch="X86_64"):
+    """Return the pinned Azure image or pin the configured image version."""
     pin = f"azure://images/{publisher}/{offer}/{sku}:{arch}"
     image = get_pinned(pin)
     if image:

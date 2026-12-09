@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This file contains common variables and lists for generating kops prow jobs.
+"""Common configuration for generating kOps Prow jobs."""
 
 # pylint: disable=line-too-long
 skip_jobs = []
@@ -35,7 +35,8 @@ kops_versions = [
 ]
 
 def drop_unsupported_versions(original_list, version_to_drop):
-    return list(filter(lambda item: item not in version_to_drop, original_list))
+    """Return the supported versions in their original order."""
+    return [version for version in original_list if version not in version_to_drop]
 
 # AWS distributions
 aws_distro_options = {
