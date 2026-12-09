@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This file contains common variables and lists for generating kops prow jobs.
+"""Common configuration for generating kOps Prow jobs."""
 
 # pylint: disable=line-too-long
 skip_jobs = []
@@ -35,7 +35,8 @@ kops_versions = [
 ]
 
 def drop_unsupported_versions(original_list, version_to_drop):
-    return list(filter(lambda item: item not in version_to_drop, original_list))
+    """Return the supported versions in their original order."""
+    return [version for version in original_list if version not in version_to_drop]
 
 # AWS distributions
 aws_distro_options = {
@@ -90,6 +91,24 @@ gce_distro_options = {
     "rocky10": kops_versions,
 }
 
+
+# Common flags applied to every AWS VPC CNI job. Without prefix
+# delegation, even modest instance types (t3.large = 33 pod IPs)
+# run out of pod IPs with  --parallel=25, causing flakes.
+AMAZON_VPC_ENV_FLAGS = [
+    "--set=cluster.spec.networking.amazonVPC.env=ENABLE_PREFIX_DELEGATION=true",
+    "--set=cluster.spec.networking.amazonVPC.env=MINIMUM_IP_TARGET=80",
+    "--set=cluster.spec.networking.amazonVPC.env=WARM_IP_TARGET=10",
+]
+
+# Common flags applied to every Cilium ENI job. Mirrors the AWS VPC CNI
+# tuning above: enable IPv4 prefix delegation and raise per-node IP
+# watermarks so a t3.large doesn't run out of pod IPs under --parallel=25.
+CILIUM_ENI_EXTRA_CONFIG_FLAGS = [
+    "--set=cluster.spec.networking.cilium.extraConfig=aws-enable-prefix-delegation=true",
+    "--set=cluster.spec.networking.cilium.extraConfig=ipam-min-allocate=80",
+    "--set=cluster.spec.networking.cilium.extraConfig=ipam-pre-allocate=10",
+]
 
 # Network plugins for periodic network plugin tests
 network_plugins_periodics = {
