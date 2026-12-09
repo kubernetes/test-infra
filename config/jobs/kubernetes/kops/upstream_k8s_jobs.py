@@ -1,4 +1,4 @@
-# Copyright 2026 The Kubernetes Authors.
+# Copyright The Kubernetes Authors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -14,8 +14,14 @@
 
 """Upstream Kubernetes periodic suites run on kOps clusters."""
 
-from build_vars import AMAZON_VPC_ENV_FLAGS
-from job_rendering import build_test, marker_updown_green
+from build_vars import AMAZON_VPC_ENV_FLAGS  # pylint: disable=import-error
+from job_rendering import build_test, marker_updown_green  # pylint: disable=import-error
+
+_ALPHA_FOCUS = (
+    r"\[Feature:(AdmissionWebhookMatchConditions|InPlacePodVerticalScaling|"
+    r"StorageVersionAPI|PodPreset|StatefulSetAutoDeletePVC)\]|Networking"
+)
+_ALPHA_SKIP = r"\[Feature:(SCTPConnectivity|Volumes|Networking-Performance)\]|IPv6|csi-hostpath-v0"
 
 
 def generate_periodics():
@@ -234,7 +240,10 @@ def generate_periodics():
                 "--set=spec.kubeAPIServer.auditLogPath=/var/log/kube-apiserver-audit.log",
             ],
             focus_regex=r"\[Conformance\]",
-            skip_regex=r"should.serve.endpoints.on.same.port.and.different.protocols|same.hostPort.but.different.hostIP.and.protocol",
+            skip_regex=(
+                r"should.serve.endpoints.on.same.port.and.different.protocols|"
+                r"same.hostPort.but.different.hostIP.and.protocol"
+            ),
             # https://github.com/cilium/cilium/pull/29524
             test_timeout_minutes=200,
             test_parallelism=1,  # serial tests
@@ -354,8 +363,8 @@ def generate_periodics():
                 "--set=spec.kubeAPIServer.runtimeConfig=api/all=true",
             ],
             kubernetes_feature_gates="AllAlpha,AllBeta,-EventedPLEG",
-            focus_regex=r"\[Feature:(AdmissionWebhookMatchConditions|InPlacePodVerticalScaling|StorageVersionAPI|PodPreset|StatefulSetAutoDeletePVC)\]|Networking",
-            skip_regex=r"\[Feature:(SCTPConnectivity|Volumes|Networking-Performance)\]|IPv6|csi-hostpath-v0",
+            focus_regex=_ALPHA_FOCUS,
+            skip_regex=_ALPHA_SKIP,
             test_timeout_minutes=240,
             test_parallelism=4,
             extra_dashboards=[
@@ -381,8 +390,8 @@ def generate_periodics():
                 "--gce-service-account=default",
             ],
             kubernetes_feature_gates="AllAlpha,AllBeta,-EventedPLEG",
-            focus_regex=r"\[Feature:(AdmissionWebhookMatchConditions|InPlacePodVerticalScaling|StorageVersionAPI|PodPreset|StatefulSetAutoDeletePVC)\]|Networking",
-            skip_regex=r"\[Feature:(SCTPConnectivity|Volumes|Networking-Performance)\]|IPv6|csi-hostpath-v0",
+            focus_regex=_ALPHA_FOCUS,
+            skip_regex=_ALPHA_SKIP,
             test_timeout_minutes=240,
             test_parallelism=4,
             extra_dashboards=["sig-cluster-lifecycle-kubeup-to-kops"],

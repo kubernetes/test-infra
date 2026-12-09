@@ -1,4 +1,4 @@
-# Copyright 2026 The Kubernetes Authors.
+# Copyright The Kubernetes Authors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,8 +16,8 @@
 
 import re
 
-from build_vars import k8s_versions, upgrade_versions_list
-from job_rendering import build_test, presubmit_test
+from build_vars import k8s_versions, upgrade_versions_list  # pylint: disable=import-error
+from job_rendering import build_test, presubmit_test  # pylint: disable=import-error
 
 
 def generate_presubmits_ai_conformance():
@@ -145,7 +145,10 @@ def generate_upgrades():
         k8s_a = versions[0][1]
         kops_b = versions[1][0]
         k8s_b = versions[1][1]
-        job_name = f"kops-aws-upgrade-k{shorten(k8s_a)}-ko{shorten(kops_a)}-to-k{shorten(k8s_b)}-ko{shorten(kops_b)}"
+        job_name = (
+            f"kops-aws-upgrade-k{shorten(k8s_a)}-ko{shorten(kops_a)}"
+            f"-to-k{shorten(k8s_b)}-ko{shorten(kops_b)}"
+        )
         runs_per_day = 3 if kops_b == "latest" else 1
         env = {
             "KOPS_VERSION_A": kops_a,
@@ -230,8 +233,9 @@ def generate_pipeline():
     results = []
     for version in ["master", "1.37", "1.36", "1.35", "1.34"]:
         branch = version if version == "master" else f"release-{version}"
-        publish_version_marker = f"gs://k8s-staging-kops/kops/releases/markers/{branch}/latest-ci-updown-green.txt"
-        kops_version = f"https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/{branch}/latest-ci.txt"
+        marker_path = f"k8s-staging-kops/kops/releases/markers/{branch}"
+        publish_version_marker = f"gs://{marker_path}/latest-ci-updown-green.txt"
+        kops_version = f"https://storage.googleapis.com/{marker_path}/latest-ci.txt"
         results.append(
             build_test(
                 cloud="aws",

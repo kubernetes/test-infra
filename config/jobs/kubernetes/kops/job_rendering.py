@@ -1,4 +1,4 @@
-# Copyright 2026 The Kubernetes Authors.
+# Copyright The Kubernetes Authors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -126,8 +126,8 @@ def _cloud_settings(cloud, distro, build_cluster, *, presubmit=False):
     if cloud == "gce":
         return gce_distro_images[distro], "prow", ssh_key, build_cluster
     if cloud == "azure":
-        image = None if presubmit else azure_distro_images[distro]
-        return image, "kops", ssh_key, build_cluster
+        distro_image = None if presubmit else azure_distro_images[distro]
+        return distro_image, "kops", ssh_key, build_cluster
     return None, None, None, build_cluster
 
 

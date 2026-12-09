@@ -15,13 +15,14 @@
 # pylint: disable=line-too-long,too-many-branches
 import argparse
 import difflib
+import itertools
 import os
 import pathlib
 import sys
 import tempfile
 
-import release_jobs
-import upstream_k8s_jobs
+import release_jobs  # pylint: disable=import-error
+import upstream_k8s_jobs  # pylint: disable=import-error
 from build_vars import (  # pylint: disable=import-error, no-name-in-module
     AMAZON_VPC_ENV_FLAGS,
     CILIUM_ENI_EXTRA_CONFIG_FLAGS,
@@ -141,20 +142,19 @@ def generate_grid():
                 if distro.startswith('ubuntu2610'):
                     continue
                 distro_short = distro_shortener(distro)
-                for k8s_version in grid_k8s_versions:
-                    for kops_version in kops_versions:
-                        extra_flags = grid_flags(networking, distro, kops_version)
-                        if extra_flags is None:
-                            continue
-                        results.append(build_test(
-                            cloud=cloud,
-                            distro=distro_short,
-                            extra_dashboards=['kops-grid'],
-                            k8s_version=k8s_version,
-                            kops_version=kops_version,
-                            networking=networking_arg,
-                            extra_flags=extra_flags,
-                        ))
+                for k8s_version, kops_version in itertools.product(grid_k8s_versions, kops_versions):
+                    extra_flags = grid_flags(networking, distro, kops_version)
+                    if extra_flags is None:
+                        continue
+                    results.append(build_test(
+                        cloud=cloud,
+                        distro=distro_short,
+                        extra_dashboards=['kops-grid'],
+                        k8s_version=k8s_version,
+                        kops_version=kops_version,
+                        networking=networking_arg,
+                        extra_flags=extra_flags,
+                    ))
     return filter(None, results)
 
 #############################
