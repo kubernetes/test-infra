@@ -16,6 +16,7 @@
 import argparse
 import difflib
 import filecmp
+import itertools
 import os
 import pathlib
 import re
@@ -59,151 +60,125 @@ CILIUM_ENI_EXTRA_CONFIG_FLAGS = [
 
 
 
+_NETWORKING_ALIASES = {'amazon-vpc': 'amazonvpc', 'kuberouter': 'kube-router'}
+
+
+def _aws_network_flags(networking, *, disable_calico_wireguard=False):
+    """Return additional AWS flags for this kOps networking mode."""
+    networking = _NETWORKING_ALIASES.get(networking, networking)
+    if networking == 'amazonvpc':
+        return tuple(AMAZON_VPC_ENV_FLAGS)
+    if networking == 'cilium-eni':
+        return tuple(CILIUM_ENI_EXTRA_CONFIG_FLAGS)
+    if networking == 'kubenet':
+        return ('--topology=public',)
+    if networking == 'calico' and disable_calico_wireguard:
+        return ('--set=cluster.spec.networking.calico.wireguardEnabled=false',)
+    return ()
 
 
 ############################
 # kops-periodics-grid.yaml #
 ############################
-# pylint: disable=too-many-statements
+def _nftables_grid_flags(networking):
+    """Return native nftables settings for RHEL 10 and Rocky Linux 10."""
+    flags = ['--set=cluster.spec.kubeProxy.proxyMode=nftables']
+    if networking == 'calico':
+        # Felix loses BGP session state through the nft_compat shim.
+        # https://github.com/kubernetes/kops/issues/17915
+        flags.append('--set=cluster.spec.networking.calico.nftablesMode=Enabled')
+    elif 'cilium' in networking:
+        flags.append('--set=cluster.spec.networking.cilium.enableBPFMasquerade=true')
+    return flags
+
+
+def _aws_grid_flags(networking, distro, kops_version):
+    """Return AWS grid flags, or None for an unsupported combination."""
+    # kOps 1.35 lacks the CCM update that fixes a kubenet route race.
+    # https://github.com/kubernetes/kops/pull/18649
+    if networking == 'kubenet' and kops_version == '1.35':
+        return None
+
+    needs_nftables = 'rhel10' in distro or 'rocky10' in distro
+    if needs_nftables:
+        # These kernels lack xt_comment and xt_conntrack needed by AWS VPC CNI.
+        if networking == 'amazon-vpc':
+            return None
+        # Older kOps releases do not support native nftables in kube-router.
+        if networking == 'kuberouter' and kops_version in ('1.35', '1.36'):
+            return None
+
+    flags = []
+    uses_eni = networking in ('cilium-eni', 'amazon-vpc')
+    if 'arm64' in distro:
+        sizes = 't4g.large,t4g.xlarge' if uses_eni else 'm6g.large,m6g.xlarge'
+        flags.extend([f'--node-size={sizes}', f'--control-plane-size={sizes}'])
+    elif uses_eni:
+        flags.append('--node-size=t3.large')
+
+    flags.extend(_aws_network_flags(networking))
+
+    if needs_nftables:
+        if networking == 'kuberouter':
+            # https://github.com/cloudnativelabs/kube-router/issues/2034
+            flags.append(
+                '--set=cluster.spec.networking.kubeRouter.useNFTablesForNetpol=true'
+            )
+        else:
+            flags.extend(_nftables_grid_flags(networking))
+    return flags
+
+
+def _gce_grid_flags(networking, distro, kops_version):
+    """Return GCE grid flags, or None for an unsupported combination."""
+    # GCE support for cilium-etcd was added in kOps 1.36.
+    if networking == 'cilium-etcd' and kops_version == '1.35':
+        return None
+
+    flags = ['--gce-service-account=default']  # Workaround for test-infra#24747.
+    if 'arm64' in distro:
+        flags.extend([
+            '--node-size=t2a-standard-2',
+            '--control-plane-size=t2a-standard-2',
+            '--zones=us-central1-a',
+        ])
+    if not distro.startswith(('ubuntu', 'cos')):
+        # Images other than Ubuntu and COS need the startup script instead of cloud-init.
+        flags.append('--set=cluster.spec.cloudProvider.gce.useStartupScript=true')
+    if 'rhel10' in distro or 'rocky10' in distro:
+        flags.extend(_nftables_grid_flags(networking))
+    return flags
+
+
 def generate_grid():
+    """Render supported AWS and GCE grid jobs in matrix order."""
+    providers = (
+        ('aws', aws_distro_options, _aws_grid_flags),
+        ('gce', gce_distro_options, _gce_grid_flags),
+    )
+    grid_k8s_versions = [version for version in k8s_versions if version != 'master']
     results = []
-    # pylint: disable=too-many-nested-blocks
-    for networking in network_plugins_periodics['supports_aws']:
-        for distro, kops_versions in aws_distro_options.items():
-            # Ubuntu 26.10 is only tested by the distro jobs for now
-            if distro.startswith('ubuntu2610'):
-                continue
-            for k8s_version in [v for v in k8s_versions if v != 'master']:
-                for kops_version in kops_versions:
-                    networking_arg = networking.replace('amazon-vpc', 'amazonvpc').replace('kuberouter', 'kube-router')
-                    distro_short = distro_shortener(distro)
-                    # The AWS CCM route controller races node registration and
-                    # leaves some nodes without a route, which black-holes pod
-                    # traffic under kubenet. Fixed by pinning CCM to v1.36.1 in
-                    # https://github.com/kubernetes/kops/pull/18649, not backported
-                    # to release-1.35.
-                    if kops_version == '1.35' and networking == 'kubenet':
+    for cloud, distro_options, grid_flags in providers:
+        for networking in network_plugins_periodics[f'supports_{cloud}']:
+            networking_arg = _NETWORKING_ALIASES.get(networking, networking)
+            for distro, kops_versions in distro_options.items():
+                # Ubuntu 26.10 is only tested by the dedicated distro jobs.
+                if distro.startswith('ubuntu2610'):
+                    continue
+                distro_short = distro_shortener(distro)
+                for k8s_version, kops_version in itertools.product(grid_k8s_versions, kops_versions):
+                    extra_flags = grid_flags(networking, distro, kops_version)
+                    if extra_flags is None:
                         continue
-                    extra_flags = []
-                    if 'arm64' in distro:
-                        if networking in ['cilium-eni', 'amazon-vpc']:
-                            extra_flags.extend([
-                                "--node-size=t4g.large,t4g.xlarge",
-                                "--control-plane-size=t4g.large,t4g.xlarge",
-                            ])
-                        else:
-                            extra_flags.extend([
-                                "--node-size=m6g.large,m6g.xlarge",
-                                "--control-plane-size=m6g.large,m6g.xlarge",
-                            ])
-                    elif networking in ['cilium-eni', 'amazon-vpc']:
-                        extra_flags = ['--node-size=t3.large']
-                    if networking == 'amazon-vpc':
-                        extra_flags.extend(AMAZON_VPC_ENV_FLAGS)
-                    # extraConfig field added in kops 1.34; older versions reject the --set.
-                    if networking == 'cilium-eni':
-                        extra_flags.extend(CILIUM_ENI_EXTRA_CONFIG_FLAGS)
-                    if networking == 'kubenet':
-                        extra_flags.extend([
-                            "--topology=public",
-                        ])
-                    if 'rhel10' in distro or 'rocky10' in distro:
-                        if networking == 'kuberouter':
-                            # kube-router's network policy controller enforces policies with
-                            # nftables instead of iptables and ipsets when useNFTablesForNetpol
-                            # is set. https://github.com/cloudnativelabs/kube-router/issues/2034
-                            if kops_version in ('1.35', '1.36'):
-                                continue
-                            extra_flags.extend([
-                                "--set=cluster.spec.networking.kubeRouter.useNFTablesForNetpol=true",
-                            ])
-                        elif networking == 'amazon-vpc':
-                            # RHEL10/Rocky10 kernels removed xt_comment and xt_conntrack modules;
-                            # the AWS VPC CNI requires these for iptables-nft SNAT rules.
-                            continue
-                        elif networking == 'calico':
-                            # https://github.com/kubernetes/kops/issues/17915
-                            # Felix's iptables-nft dataplane goes through the
-                            # nft_compat shim on these distros and loses BGP
-                            # session state; switch Felix to native nftables.
-                            extra_flags.extend([
-                                "--set=cluster.spec.kubeProxy.proxyMode=nftables",
-                                "--set=cluster.spec.networking.calico.nftablesMode=Enabled",
-                            ])
-                        else:
-                            # https://github.com/kubernetes/kops/issues/17915
-                            extra_flags.extend([
-                                "--set=cluster.spec.kubeProxy.proxyMode=nftables",
-                            ])
-                            if 'cilium' in networking:
-                                extra_flags.extend([
-                                    "--set=cluster.spec.networking.cilium.enableBPFMasquerade=true",
-                                ])
-                    results.append(
-                        build_test(cloud="aws",
-                                   distro=distro_short,
-                                   extra_dashboards=['kops-grid'],
-                                   k8s_version=k8s_version,
-                                   kops_version=kops_version,
-                                   networking=networking_arg,
-                                   extra_flags=extra_flags,
-                                   )
-                    )
-
-    for networking in network_plugins_periodics['supports_gce']:
-        for distro, kops_versions in gce_distro_options.items():
-            # Ubuntu 26.10 is only tested by the distro jobs for now
-            if distro.startswith('ubuntu2610'):
-                continue
-            for k8s_version in [v for v in k8s_versions if v != 'master']:
-                for kops_version in kops_versions:
-                    # cilium-etcd + gce support was added in kops 1.36+
-                    if networking == 'cilium-etcd' and kops_version == '1.35':
-                        continue
-                    distro_short = distro_shortener(distro)
-                    extra_flags = ["--gce-service-account=default"] # Workaround for test-infra#24747
-                    if 'arm64' in distro:
-                        extra_flags.extend([
-                            "--node-size=t2a-standard-2",
-                            "--control-plane-size=t2a-standard-2",
-                            "--zones=us-central1-a",
-                        ])
-                    # If we are not using cos or ubuntu, we need to use startup-script
-                    # instead of cloud-init
-                    if not distro.startswith(("ubuntu", "cos")):
-                        extra_flags.extend([
-                            "--set=cluster.spec.cloudProvider.gce.useStartupScript=true"
-                        ])
-                    if 'rhel10' in distro or 'rocky10' in distro:
-                        if networking == 'calico':
-                            # https://github.com/kubernetes/kops/issues/17915
-                            # Felix's iptables-nft dataplane goes through the
-                            # nft_compat shim on these distros and loses BGP
-                            # session state; switch Felix to native nftables.
-                            extra_flags.extend([
-                                "--set=cluster.spec.kubeProxy.proxyMode=nftables",
-                                "--set=cluster.spec.networking.calico.nftablesMode=Enabled",
-                            ])
-                        else:
-                            # https://github.com/kubernetes/kops/issues/17915
-                            extra_flags.extend([
-                                "--set=cluster.spec.kubeProxy.proxyMode=nftables",
-                            ])
-                            if 'cilium' in networking:
-                                extra_flags.extend([
-                                    "--set=cluster.spec.networking.cilium.enableBPFMasquerade=true",
-                                ])
-                    results.append(
-                        build_test(cloud="gce",
-                                   distro=distro_short,
-                                   extra_dashboards=['kops-grid'],
-                                   k8s_version=k8s_version,
-                                   kops_version=kops_version,
-                                   networking=networking,
-                                   extra_flags=extra_flags,
-                                   )
-                    )
-
+                    results.append(build_test(
+                        cloud=cloud,
+                        distro=distro_short,
+                        extra_dashboards=['kops-grid'],
+                        k8s_version=k8s_version,
+                        kops_version=kops_version,
+                        networking=networking_arg,
+                        extra_flags=extra_flags,
+                    ))
     return filter(None, results)
 
 #############################
@@ -1116,33 +1091,23 @@ def generate_presubmits_distros():
 # kops-periodics-network-plugins.yaml #
 #######################################
 def generate_network_plugins():
+    """Render the periodic test for each supported provider and plugin."""
     plugins = network_plugins_periodics['plugins']
     supports_aws = network_plugins_periodics['supports_aws']
     supports_azure = network_plugins_periodics['supports_azure']
     supports_gce = network_plugins_periodics['supports_gce']
     results = []
+    k8s_version = 'stable'
     for plugin in plugins:
-        networking_arg = plugin.replace('amazon-vpc', 'amazonvpc').replace('kuberouter', 'kube-router')
+        networking_arg = _NETWORKING_ALIASES.get(plugin, plugin)
         if plugin in supports_aws:
-            k8s_version = 'stable'
-            distro = 'u2404'
-            extra_flags = ['--node-size=t3.large']
-            if plugin in ['amazon-vpc']:
-                extra_flags += AMAZON_VPC_ENV_FLAGS
-            if plugin == 'cilium-eni':
-                extra_flags += CILIUM_ENI_EXTRA_CONFIG_FLAGS
-            if plugin == 'calico':
-                extra_flags.extend([
-                    "--set=cluster.spec.networking.calico.wireguardEnabled=false",
-                ])
-            if plugin == 'kubenet':
-                extra_flags.extend([
-                    "--topology=public",
-                ])
+            extra_flags = [
+                '--node-size=t3.large',
+                *_aws_network_flags(networking_arg, disable_calico_wireguard=True),
+            ]
             results.append(
                 build_test(
                     cloud="aws",
-                    distro=distro,
                     k8s_version=k8s_version,
                     kops_channel='alpha',
                     name_override=f"kops-aws-cni-{plugin}",
@@ -1156,7 +1121,6 @@ def generate_network_plugins():
             results.append(
                 build_test(
                     cloud="azure",
-                    # distro="ubuntu2404",
                     k8s_version=k8s_version,
                     kops_channel='alpha',
                     feature_flags=['Azure'],
@@ -1167,22 +1131,14 @@ def generate_network_plugins():
                 )
             )
         if plugin in supports_gce:
-            extra_flags = ["--gce-service-account=default"]
-            if 'arm64' in distro:
-                extra_flags.extend([
-                    '--node-size=t2a-standard-2',
-                    '--control-plane-size=t2a-standard-2',
-                    '--zones=us-central1-a',
-                ])
             results.append(
                 build_test(
                     cloud="gce",
-                    # distro="ubuntu2404",
                     k8s_version=k8s_version,
                     kops_channel='alpha',
                     name_override=f"kops-gce-cni-{networking_arg.replace('gce', 'ipalias')}",
                     networking=networking_arg,
-                    extra_flags=extra_flags,
+                    extra_flags=['--gce-service-account=default'],
                     extra_dashboards=['kops-network-plugins'],
                     runs_per_day=8,
                 )
@@ -1781,7 +1737,8 @@ def generate_presubmits_branch():
 # kops-presubmits-network-plugins.yaml #
 ########################################
 def generate_presubmits_network_plugins():
-    plugins = network_plugins_presubmits['plugins']
+    """Render presubmits for supported networking modes and IP families."""
+    plugins: dict[str, str] = network_plugins_presubmits['plugins']
     supports_ipv6 = network_plugins_presubmits['supports_ipv6']
     supports_gce = network_plugins_presubmits['supports_gce']
     supports_aws = network_plugins_presubmits['supports_aws']
@@ -1789,35 +1746,17 @@ def generate_presubmits_network_plugins():
     results = []
     for plugin, run_if_changed in plugins.items():
         k8s_version = 'stable'
-        networking_arg = plugin
-        optional = False
-        distro = 'u2404arm64'
+        networking_arg = _NETWORKING_ALIASES.get(plugin, plugin)
         if plugin in supports_aws:
-            if plugin == 'flannel':
-                optional = True
-            if plugin == 'kuberouter':
-                networking_arg = 'kube-router'
-                optional = True
             aws_extra_flags = [
-                "--control-plane-size=c6g.large",
-                "--node-size=t4g.large,t4g.xlarge"
+                '--control-plane-size=c6g.large',
+                '--node-size=t4g.large,t4g.xlarge',
+                *_aws_network_flags(networking_arg, disable_calico_wireguard=True),
             ]
-            if plugin == 'amazonvpc':
-                aws_extra_flags.extend(AMAZON_VPC_ENV_FLAGS)
-            if plugin == 'cilium-eni':
-                aws_extra_flags.extend(CILIUM_ENI_EXTRA_CONFIG_FLAGS)
-            if plugin == 'calico':
-                aws_extra_flags.extend([
-                    "--set=cluster.spec.networking.calico.wireguardEnabled=false",
-                ])
-            if plugin == 'kubenet':
-                aws_extra_flags.extend([
-                    "--topology=public",
-                ])
             results.append(
                 presubmit_test(
                     cloud='aws',
-                    distro=distro,
+                    distro='u2404arm64',
                     k8s_version=k8s_version,
                     kops_channel='alpha',
                     name=f"pull-kops-e2e-cni-{plugin}",
@@ -1825,14 +1764,13 @@ def generate_presubmits_network_plugins():
                     networking=networking_arg,
                     extra_flags=aws_extra_flags,
                     run_if_changed=run_if_changed,
-                    optional=optional,
+                    optional=plugin in ('flannel', 'kuberouter'),
                 )
             )
         if plugin in supports_azure:
             results.append(
                 presubmit_test(
                     cloud='azure',
-                    # distro='ubuntu2404',
                     feature_flags=['Azure'],
                     k8s_version=k8s_version,
                     kops_channel='alpha',
@@ -1846,23 +1784,17 @@ def generate_presubmits_network_plugins():
             results.append(
                 presubmit_test(
                     cloud='gce',
-                    # distro='ubuntu2404',
                     k8s_version=k8s_version,
                     kops_channel='alpha',
                     name=f"pull-kops-e2e-gce-cni-{plugin}",
                     tab_name=f"e2e-gce-cni-{plugin}",
                     networking=networking_arg,
-                    extra_flags=[
-                        f"--gce-service-account=default" # Workaround for test-infra#24747
-                    ],
+                    extra_flags=['--gce-service-account=default'],  # Workaround for test-infra#24747.
                     run_if_changed=run_if_changed,
                     optional=True,
                 )
             )
         if plugin in supports_ipv6:
-            optional = True
-            if plugin == 'amazonvpc':
-                run_if_changed = None
             results.append(
                 presubmit_test(
                     cloud='aws',
@@ -1875,8 +1807,8 @@ def generate_presubmits_network_plugins():
                                  '--bastion',
                                  '--dns=public',
                                  ],
-                    run_if_changed=run_if_changed,
-                    optional=optional,
+                    run_if_changed=None if plugin == 'amazonvpc' else run_if_changed,
+                    optional=True,
                 )
             )
 
