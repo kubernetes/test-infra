@@ -119,6 +119,8 @@ presubmits:
   - name: pull-azurefile-csi-driver-e2e-migration
     cluster: eks-prow-build-cluster
     decorate: true
+    decoration_config:
+      timeout: 3h
     skip_if_only_changed: "^docs/|^site/|^\\.github/|\\.(md|adoc)$|^(README|LICENSE)$"
     path_alias: sigs.k8s.io/azurefile-csi-driver
     branches:
@@ -135,7 +137,7 @@ presubmits:
         workdir: true
       - org: kubernetes-sigs
         repo: cloud-provider-azure
-        base_ref: release-1.33
+        base_ref: release-1.35
         path_alias: sigs.k8s.io/cloud-provider-azure
         workdir: false
     spec:
@@ -170,7 +172,7 @@ presubmits:
             - name: DISABLE_ZONE # azurefile-csi-driver config
               value: "true"
             - name: KUBERNETES_VERSION # CAPZ config
-              value: "v1.33.2"
+              value: "v1.35.2"
     annotations:
       testgrid-dashboards: provider-azure-azurefile-csi-driver
       testgrid-tab-name: pr-azurefile-csi-driver-e2e-migration
