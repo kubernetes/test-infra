@@ -1,7 +1,173 @@
 # KubeRay compatibility matrix: each job runs the upstream KubeRay e2e suites
 # ([KubeRay-Compat] spec in cluster-api-provider-azure) for one KubeRay version
-# on one non-LTS AKS Kubernetes minor version.
+# on one AKS Kubernetes minor version.
 periodics:
+- name: periodic-cluster-api-provider-azure-kuberay-compat-aks-1-34-kuberay-1-7-0
+  cluster: eks-prow-build-cluster
+  decorate: true
+  decoration_config:
+    timeout: 4h
+  cron: '0 0 * * 0'
+  labels:
+    preset-dind-enabled: "true"
+    preset-kind-volume-mounts: "true"
+    preset-azure-community: "true"
+  extra_refs:
+    - org: kubernetes-sigs
+      repo: cluster-api-provider-azure
+      base_ref: main
+      path_alias: "sigs.k8s.io/cluster-api-provider-azure"
+  spec:
+    serviceAccountName: azure
+    containers:
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+      command:
+        - runner.sh
+      args:
+        - ./scripts/ci-e2e.sh
+      env:
+        - name: GINKGO_FOCUS
+          value: \[KubeRay-Compat\]
+        - name: GINKGO_SKIP
+          value: ""
+        - name: KUBERAY_COMPAT_AKS_KUBERNETES_VERSION
+          value: "stable-1.34"
+        - name: AKS_TIER
+          value: "Premium"
+        - name: AKS_SUPPORT_PLAN
+          value: "AKSLongTermSupport"
+        - name: KUBERAY_COMPAT_KUBERAY_VERSION
+          value: "1.7.0"
+      resources:
+        limits:
+          cpu: 6
+          memory: "9Gi"
+        requests:
+          cpu: 6
+          memory: "9Gi"
+      # docker-in-docker needs privileged mode
+      securityContext:
+        privileged: true
+  annotations:
+    testgrid-dashboards: sig-cluster-lifecycle-cluster-api-provider-azure
+    testgrid-tab-name: capz-periodic-kuberay-compat-aks-1-34-kuberay-1-7-0
+    testgrid-alert-email: k8s-infra-staging-cluster-api-azure@kubernetes.io
+    description: Runs the upstream KubeRay 1.7.0 e2e suites on AKS Kubernetes 1.34 LTS
+- name: periodic-cluster-api-provider-azure-kuberay-compat-aks-1-34-kuberay-1-7-latest
+  cluster: eks-prow-build-cluster
+  decorate: true
+  decoration_config:
+    timeout: 4h
+  cron: '0 8 * * 0'
+  labels:
+    preset-dind-enabled: "true"
+    preset-kind-volume-mounts: "true"
+    preset-azure-community: "true"
+  extra_refs:
+    - org: kubernetes-sigs
+      repo: cluster-api-provider-azure
+      base_ref: main
+      path_alias: "sigs.k8s.io/cluster-api-provider-azure"
+  spec:
+    serviceAccountName: azure
+    containers:
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+      command:
+        - runner.sh
+      args:
+        - bash
+        - -c
+        # Resolve the newest stable KubeRay v1.7.N release tag at run time.
+        - |
+          set -euo pipefail
+          KUBERAY_COMPAT_KUBERAY_VERSION="$(
+            git ls-remote --tags --refs https://github.com/kuberay-project/kuberay.git 'v1.7.*' |
+              awk -F/ '{print $NF}' | { grep -E '^v1\.7\.[0-9]+$' || true; } | sort -V | tail -n1 | sed 's/^v//'
+          )"
+          if [[ -z "${KUBERAY_COMPAT_KUBERAY_VERSION}" ]]; then
+            echo "No stable KubeRay v1.7.N release tag found in https://github.com/kuberay-project/kuberay.git" >&2
+            exit 1
+          fi
+          export KUBERAY_COMPAT_KUBERAY_VERSION
+          echo "Using KubeRay ${KUBERAY_COMPAT_KUBERAY_VERSION}"
+          exec ./scripts/ci-e2e.sh
+      env:
+        - name: GINKGO_FOCUS
+          value: \[KubeRay-Compat\]
+        - name: GINKGO_SKIP
+          value: ""
+        - name: KUBERAY_COMPAT_AKS_KUBERNETES_VERSION
+          value: "stable-1.34"
+        - name: AKS_TIER
+          value: "Premium"
+        - name: AKS_SUPPORT_PLAN
+          value: "AKSLongTermSupport"
+      resources:
+        limits:
+          cpu: 6
+          memory: "9Gi"
+        requests:
+          cpu: 6
+          memory: "9Gi"
+      # docker-in-docker needs privileged mode
+      securityContext:
+        privileged: true
+  annotations:
+    testgrid-dashboards: sig-cluster-lifecycle-cluster-api-provider-azure
+    testgrid-tab-name: capz-periodic-kuberay-compat-aks-1-34-kuberay-1-7-latest
+    testgrid-alert-email: k8s-infra-staging-cluster-api-azure@kubernetes.io
+    description: Runs the upstream e2e suites of the latest KubeRay 1.7.x release on AKS Kubernetes 1.34 LTS
+- name: periodic-cluster-api-provider-azure-kuberay-compat-aks-1-34-kuberay-1-8-0
+  cluster: eks-prow-build-cluster
+  decorate: true
+  decoration_config:
+    timeout: 4h
+  cron: '0 16 * * 0'
+  labels:
+    preset-dind-enabled: "true"
+    preset-kind-volume-mounts: "true"
+    preset-azure-community: "true"
+  extra_refs:
+    - org: kubernetes-sigs
+      repo: cluster-api-provider-azure
+      base_ref: main
+      path_alias: "sigs.k8s.io/cluster-api-provider-azure"
+  spec:
+    serviceAccountName: azure
+    containers:
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+      command:
+        - runner.sh
+      args:
+        - ./scripts/ci-e2e.sh
+      env:
+        - name: GINKGO_FOCUS
+          value: \[KubeRay-Compat\]
+        - name: GINKGO_SKIP
+          value: ""
+        - name: KUBERAY_COMPAT_AKS_KUBERNETES_VERSION
+          value: "stable-1.34"
+        - name: AKS_TIER
+          value: "Premium"
+        - name: AKS_SUPPORT_PLAN
+          value: "AKSLongTermSupport"
+        - name: KUBERAY_COMPAT_KUBERAY_VERSION
+          value: "1.8.0"
+      resources:
+        limits:
+          cpu: 6
+          memory: "9Gi"
+        requests:
+          cpu: 6
+          memory: "9Gi"
+      # docker-in-docker needs privileged mode
+      securityContext:
+        privileged: true
+  annotations:
+    testgrid-dashboards: sig-cluster-lifecycle-cluster-api-provider-azure
+    testgrid-tab-name: capz-periodic-kuberay-compat-aks-1-34-kuberay-1-8-0
+    testgrid-alert-email: k8s-infra-staging-cluster-api-azure@kubernetes.io
+    description: Runs the upstream KubeRay 1.8.0 e2e suites on AKS Kubernetes 1.34 LTS
 - name: periodic-cluster-api-provider-azure-kuberay-compat-aks-1-35-kuberay-1-7-0
   cluster: eks-prow-build-cluster
   decorate: true
