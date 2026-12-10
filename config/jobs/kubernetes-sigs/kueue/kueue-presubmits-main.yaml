@@ -318,10 +318,10 @@ presubmits:
             resources:
               requests:
                 cpu: "3800m"
-                memory: "16Gi"
+                memory: "18Gi"
               limits:
                 cpu: "3800m"
-                memory: "16Gi"
+                memory: "18Gi"
     - name: pull-kueue-test-e2e-baseline-main-1-35
       cluster: eks-prow-build-cluster
       branches:

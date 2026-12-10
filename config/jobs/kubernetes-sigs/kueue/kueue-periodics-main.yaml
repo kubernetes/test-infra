@@ -381,10 +381,10 @@ periodics:
           resources:
             requests:
               cpu: "2500m"
-              memory: "16Gi"
+              memory: "18Gi"
             limits:
               cpu: "2500m"
-              memory: "16Gi"
+              memory: "18Gi"
   - interval: 12h
     name: periodic-kueue-test-scheduling-perf-main
     cluster: eks-prow-build-cluster
