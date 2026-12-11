@@ -35,7 +35,7 @@ presubmits:
     run_if_changed: '^(config/prow/(config|plugins)\.yaml$|config/prow/plugins/.*\.yaml$|config/jobs/.*(\.ya?ml|\.prowignore)$)'
     spec:
       containers:
-      - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261207-4e163cf67
+      - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261210-6e8f2cf1a
         command:
         - checkconfig
         args:
