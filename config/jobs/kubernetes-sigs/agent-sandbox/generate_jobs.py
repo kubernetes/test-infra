@@ -190,12 +190,18 @@ def periodic_24h(job):
     job["interval"] = "24h"
 
 
+def periodic_build_images(job):
+    # Prow job names are global, so name the project.
+    rename_job(job, "periodic-agent-sandbox-build-images")
+
+
 PERIODIC_OVERRIDES = {
     "test-load-test": periodic_test_load_test,
     "test-migration": periodic_test_migration,
     "benchmarks-kops-gcp-cilium": periodic_24h,
     "benchmarks-kops-gcp-claims": periodic_24h,
     "benchmarks-kops-gcp-kindnet": periodic_24h,
+    "build-images": periodic_build_images,
 }
 
 DEFAULT_PERIODIC_INTERVAL = "24h"
@@ -237,6 +243,7 @@ PERIODIC_ORDER = [
     "benchmarks-kops-gcp-claims",
     "benchmarks-kops-gcp-kindnet",
     "test-e2e-kata-gcp",
+    "build-images",
 ]
 
 # Scripts in dev/ci/periodics that are not yet enabled as Prow periodics.
