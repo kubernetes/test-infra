@@ -647,6 +647,7 @@ branch-protection:
             contexts:
             - required
         kubernetes-mixin:
+          exclude: ["^skl/"]
           required_status_checks:
             contexts:
             - Build Go Tools
