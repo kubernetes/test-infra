@@ -6,7 +6,6 @@ periodics:
 - name: e2e-kops-aws-nftables-deb12
   cron: '56 0-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -66,7 +65,6 @@ periodics:
 - name: e2e-kops-aws-nftables-deb13
   cron: '54 6-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -126,7 +124,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2204
   cron: '9 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -186,7 +183,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2204arm64
   cron: '16 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -246,7 +242,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2404
   cron: '19 7-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -306,7 +301,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2404arm64
   cron: '7 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -366,7 +360,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2510
   cron: '8 0-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -426,7 +419,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2510arm64
   cron: '51 1-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -486,7 +478,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2604
   cron: '21 1-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -546,7 +537,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2604arm64
   cron: '38 0-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -606,7 +596,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2610
   cron: '41 1-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -666,7 +655,6 @@ periodics:
 - name: e2e-kops-aws-nftables-u2610arm64
   cron: '16 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -726,7 +714,6 @@ periodics:
 - name: e2e-kops-aws-nftables-al2023
   cron: '26 7-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -786,7 +773,6 @@ periodics:
 - name: e2e-kops-aws-nftables-al2023arm64
   cron: '55 7-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -846,7 +832,6 @@ periodics:
 - name: e2e-kops-aws-nftables-al2027
   cron: '35 6-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -906,7 +891,6 @@ periodics:
 - name: e2e-kops-aws-nftables-al2027arm64
   cron: '41 1-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -966,7 +950,6 @@ periodics:
 - name: e2e-kops-aws-nftables-rhel9
   cron: '7 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1026,7 +1009,6 @@ periodics:
 - name: e2e-kops-aws-nftables-rhel10arm64
   cron: '18 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1086,7 +1068,6 @@ periodics:
 - name: e2e-kops-aws-nftables-rocky9
   cron: '1 4-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1146,7 +1127,6 @@ periodics:
 - name: e2e-kops-aws-nftables-rocky10arm64
   cron: '32 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1206,7 +1186,6 @@ periodics:
 - name: e2e-kops-aws-nftables-flatcar
   cron: '45 7-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true

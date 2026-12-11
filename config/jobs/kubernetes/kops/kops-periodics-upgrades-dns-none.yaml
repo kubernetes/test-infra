@@ -7,7 +7,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '13 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -79,7 +78,6 @@ periodics:
   cluster: k8s-infra-prow-build
   cron: '35 9-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
   max_concurrency: 1
   decorate: true

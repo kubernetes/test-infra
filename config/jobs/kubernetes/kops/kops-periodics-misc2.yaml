@@ -7,7 +7,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '13 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -73,7 +72,6 @@ periodics:
 - name: e2e-kops-aws-cni-cilium-k8s-ci
   cron: '5 15-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -195,7 +193,6 @@ periodics:
 - name: e2e-kops-aws-cni-calico-ipv6
   cron: '29 0-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -255,7 +252,6 @@ periodics:
 - name: e2e-kops-aws-cni-cilium-ipv6
   cron: '22 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -315,7 +311,6 @@ periodics:
 - name: e2e-kops-aws-cni-kindnet-ipv6
   cron: '17 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -433,7 +428,6 @@ periodics:
 - name: e2e-kops-aws-ipv6-flatcar
   cron: '41 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -494,7 +488,6 @@ periodics:
 - name: e2e-kops-aws-cni-calico-ipv6-flatcar
   cron: '52 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -555,7 +548,6 @@ periodics:
 - name: e2e-kops-warm-pool
   cron: '54 6-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -615,7 +607,6 @@ periodics:
 - name: e2e-kops-aws-ip-based-node-names
   cron: '24 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -675,7 +666,6 @@ periodics:
 - name: e2e-kops-aws-cgroupfs
   cron: '51 14-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -737,7 +727,6 @@ periodics:
 - name: e2e-kops-scenario-terraform
   cron: '5 13-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -798,7 +787,6 @@ periodics:
 - name: e2e-kops-scenario-ipv6-terraform
   cron: '17 23-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -859,7 +847,6 @@ periodics:
 - name: e2e-kops-aws-ha-euwest1
   cron: '10 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -920,7 +907,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '37 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -977,7 +963,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '26 12-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -1036,7 +1021,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '42 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -1097,7 +1081,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '50 6-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -1154,7 +1137,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '43 4-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -1210,7 +1192,6 @@ periodics:
 - name: e2e-kops-aws-external-dns
   cron: '25 6-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1270,7 +1251,6 @@ periodics:
 - name: e2e-kops-aws-ipv6-external-dns
   cron: '55 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1330,7 +1310,6 @@ periodics:
 - name: e2e-kops-aws-apiserver-nodes
   cron: '19 6-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1393,7 +1372,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '14 16-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -1450,7 +1428,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '55 7-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -1509,7 +1486,6 @@ periodics:
 - name: e2e-kops-aws-selinux
   cron: '38 1-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1638,7 +1614,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-canary
   cron: '50 0-23/3 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1701,7 +1676,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-ubuntu-aws-canary
   cron: '31 1-23/3 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1826,7 +1800,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-slow-canary
   cron: '1 1-23/4 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -1952,7 +1925,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-conformance-canary
   cron: '10 1-23/4 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2016,7 +1988,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-conformance-aws-cni
   cron: '16 1-23/4 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2078,7 +2049,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-conformance-aws-cni-canary
   cron: '30 2-23/4 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2142,7 +2112,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-conformance-cilium-canary
   cron: '57 1-23/4 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2268,7 +2237,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-disruptive-canary
   cron: '10 4-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2395,7 +2363,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-serial-canary
   cron: '48 0-23/6 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2459,7 +2426,6 @@ periodics:
 - name: e2e-ci-kubernetes-kops-al2023-aws-alpha-features
   cron: '16 1-23/4 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -2588,7 +2554,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '53 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -2647,7 +2612,6 @@ periodics:
   cluster: k8s-infra-kops-prow-build
   cron: '51 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   max_concurrency: 1
   decorate: true
@@ -2706,7 +2670,6 @@ periodics:
   cluster: k8s-infra-prow-build
   cron: '32 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
   max_concurrency: 1
   decorate: true
@@ -2764,7 +2727,6 @@ periodics:
   cluster: k8s-infra-prow-build
   cron: '47 5-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
   max_concurrency: 1
   decorate: true

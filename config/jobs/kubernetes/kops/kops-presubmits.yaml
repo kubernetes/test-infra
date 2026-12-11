@@ -4,8 +4,6 @@ presubmits:
     cluster: eks-prow-build-cluster
     always_run: true
     skip_report: false
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 40m
@@ -32,8 +30,6 @@ presubmits:
     cluster: eks-prow-build-cluster
     always_run: true
     skip_report: false
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 15m
@@ -61,7 +57,6 @@ presubmits:
     - master
     always_run: false
     labels:
-      preset-service-account: "true"
       preset-do-credential: "true"
       preset-do-spaces-credential: "true"
     cluster: k8s-infra-prow-build
@@ -112,7 +107,6 @@ presubmits:
     - master
     always_run: false
     labels:
-      preset-service-account: "true"
       preset-do-credential: "true"
       preset-do-spaces-credential: "true"
     cluster: k8s-infra-prow-build
@@ -161,8 +155,6 @@ presubmits:
   - name: pull-kops-verify-generated
     cluster: eks-prow-build-cluster
     always_run: true
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 10m
@@ -190,8 +182,6 @@ presubmits:
     branches:
     - master
     always_run: true
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 10m
@@ -217,8 +207,6 @@ presubmits:
   - name: pull-kops-verify-boilerplate
     cluster: eks-prow-build-cluster
     always_run: true
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 10m
@@ -246,8 +234,6 @@ presubmits:
     branches:
     - master
     always_run: true
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 10m
@@ -273,8 +259,6 @@ presubmits:
   - name: pull-kops-verify-govet
     cluster: eks-prow-build-cluster
     always_run: true
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 10m
@@ -302,8 +286,6 @@ presubmits:
     branches:
       - master
     always_run: true
-    labels:
-      preset-service-account: "true"
     decorate: true
     decoration_config:
       timeout: 15m
@@ -331,7 +313,6 @@ presubmits:
     skip_report: false
     run_if_changed: '^tests\/integration\/update_cluster\/'
     labels:
-      preset-service-account: "true"
       preset-dind-enabled: "true"
     decorate: true
     decoration_config:
@@ -363,7 +344,6 @@ presubmits:
     - master
     always_run: false
     labels:
-      preset-service-account: "true"
       preset-kops-azure-cred-wi: "true"
       preset-dind-enabled: "true"
     cluster: k8s-infra-prow-build

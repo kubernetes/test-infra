@@ -6,7 +6,6 @@ periodics:
 - name: e2e-kops-aws-dns-none
   cron: '35 2-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -66,7 +65,6 @@ periodics:
 - name: e2e-kops-azure-dns-none
   cron: '9 2-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
   cluster: k8s-infra-prow-build
   decorate: true
@@ -185,7 +183,6 @@ periodics:
 - name: e2e-kops-do-dns-none
   cron: '34 1-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-do-credential: "true"
     preset-do-spaces-credential: "true"
   cluster: k8s-infra-prow-build
@@ -245,7 +242,6 @@ periodics:
 - name: e2e-kops-aws-dns-none-ha
   cron: '41 3-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -305,7 +301,6 @@ periodics:
 - name: e2e-kops-azure-dns-none-ha
   cron: '39 11-23/24 * * *'
   labels:
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
   cluster: k8s-infra-prow-build
   decorate: true
@@ -424,7 +419,6 @@ periodics:
 - name: e2e-kops-do-dns-none-ha
   cron: '15 0-23/8 * * *'
   labels:
-    preset-service-account: "true"
     preset-do-credential: "true"
     preset-do-spaces-credential: "true"
   cluster: k8s-infra-prow-build

@@ -6,7 +6,6 @@ periodics:
 - name: e2e-kops-pipeline-updown-kops-master
   cron: '2 0-23/1 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -70,7 +69,6 @@ periodics:
 - name: e2e-kops-pipeline-updown-kops-137
   cron: '49 0-23/1 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -134,7 +132,6 @@ periodics:
 - name: e2e-kops-pipeline-updown-kops-136
   cron: '43 0-23/1 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -198,7 +195,6 @@ periodics:
 - name: e2e-kops-pipeline-updown-kops-135
   cron: '49 0-23/1 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true
@@ -262,7 +258,6 @@ periodics:
 - name: e2e-kops-pipeline-updown-kops-134
   cron: '11 0-23/1 * * *'
   labels:
-    preset-service-account: "true"
     preset-k8s-kops-aws-credential: "true"
   cluster: k8s-infra-kops-prow-build
   decorate: true

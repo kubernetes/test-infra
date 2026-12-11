@@ -2,7 +2,6 @@ periodics:
 - name: e2e-kops-do-calico-dns-none
   cron: '54 5 * * *'
   labels:
-    preset-service-account: "true"
     preset-do-credential: "true"
     preset-do-spaces-credential: "true"
   cluster: k8s-infra-prow-build
@@ -58,7 +57,6 @@ periodics:
 - name: e2e-kops-do-calico-fqdn
   cron: '54 2 * * *'
   labels:
-    preset-service-account: "true"
     preset-do-credential: "true"
     preset-do-spaces-credential: "true"
   cluster: k8s-infra-prow-build
