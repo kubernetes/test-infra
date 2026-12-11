@@ -1584,3 +1584,17 @@ func TestKubernetesProwJobsShouldNotUseDeprecatedScenarios(t *testing.T) {
 		t.Logf("summary: %v/%v jobs using deprecated scenarios", jobsToFix, len(jobs))
 	}
 }
+
+func TestNoProwIgnore(t *testing.T) {
+	if err := filepath.WalkDir(*jobConfigPath, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.Name() == cfg.ProwIgnoreFileName {
+			t.Errorf("%s: %s files are not allowed in %s", p, cfg.ProwIgnoreFileName, *jobConfigPath)
+		}
+		return nil
+	}); err != nil {
+		t.Fatalf("error walking %s: %v", *jobConfigPath, err)
+	}
+}
