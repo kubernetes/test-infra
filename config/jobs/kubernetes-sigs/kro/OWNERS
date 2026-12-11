@@ -3,21 +3,17 @@
 approvers:
   - sig-cloud-provider-leads
   - a-hilaly
+  - cheeseandcereal
+  - jakobmoellerdev
+  - jlbutler
+  - Skarlso
+reviewers:
+  - michaelhtm
+emeritus_approvers:
   - barney-s
   - bridgetkromhout
   - cheftako
   - matthchr
-
-  # Not yet members of org
-  # - jlbutler
-  # - nicslatts
-
-reviewers:
-  # Not yet members of org
-  - jakobmoellerdev
-  # - michaelhtm
-  # - n3wscott
-
 labels:
 - sig/cloud-provider
 - area/kro
