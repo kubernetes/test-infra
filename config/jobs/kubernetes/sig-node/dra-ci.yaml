@@ -24,7 +24,7 @@ periodics:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -120,7 +120,7 @@ periodics:
       workdir: true
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -229,7 +229,7 @@ periodics:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -363,7 +363,7 @@ periodics:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -497,7 +497,7 @@ periodics:
     extra_refs:
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -633,7 +633,7 @@ periodics:
       workdir: true
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         - /bin/bash
@@ -683,7 +683,7 @@ periodics:
       auxiliary: true
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -742,7 +742,7 @@ periodics:
       auxiliary: true
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -807,7 +807,7 @@ periodics:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -865,7 +865,7 @@ periodics:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -920,7 +920,7 @@ periodics:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
@@ -975,7 +975,7 @@ periodics:
       base_ref: release/2.4
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-master
         command:
         - runner.sh
         args:
