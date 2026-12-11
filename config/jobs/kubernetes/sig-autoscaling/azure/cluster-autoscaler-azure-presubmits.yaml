@@ -46,6 +46,8 @@ presubmits:
         env:
           - name: ADDITIONAL_ASO_CRDS
             value: authorization.azure.com/*;managedidentity.azure.com/*
+          - name: AZURE_LOCATION
+            value: switzerlandnorth
           - name: KUBERNETES_VERSION
             value: "1.37"
           - name: AZURE_AKS_NODE_MACHINE_TYPE
@@ -120,6 +122,8 @@ presubmits:
         env:
           - name: ADDITIONAL_ASO_CRDS
             value: authorization.azure.com/*;managedidentity.azure.com/*
+          - name: AZURE_LOCATION
+            value: switzerlandnorth
           - name: KUBERNETES_VERSION
             value: "1.37"
           - name: AKS_TIER
@@ -198,6 +202,8 @@ presubmits:
         env:
           - name: ADDITIONAL_ASO_CRDS
             value: authorization.azure.com/*;managedidentity.azure.com/*
+          - name: AZURE_LOCATION
+            value: switzerlandnorth
           - name: KUBERNETES_VERSION
             value: "1.36"
           - name: AKS_TIER
@@ -276,6 +282,8 @@ presubmits:
         env:
           - name: ADDITIONAL_ASO_CRDS
             value: authorization.azure.com/*;managedidentity.azure.com/*
+          - name: AZURE_LOCATION
+            value: switzerlandnorth
           - name: KUBERNETES_VERSION
             value: "1.35"
           - name: AKS_TIER
@@ -354,6 +362,8 @@ presubmits:
         env:
           - name: ADDITIONAL_ASO_CRDS
             value: authorization.azure.com/*;managedidentity.azure.com/*
+          - name: AZURE_LOCATION
+            value: switzerlandnorth
           - name: KUBERNETES_VERSION
             value: "1.34"
           - name: AKS_TIER
