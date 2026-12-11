@@ -123,7 +123,12 @@ history available on the following dashboards
 
 ### Build cluster dashboards
 
-Access to these dashboards requires Viewer access for the cluster's project.
+The CI build clusters have Grafana resource dashboards:
+
+- EKS: https://monitoring-eks.prow.k8s.io/?orgId=1
+- GKE: https://monitoring-gke.prow.k8s.io/?orgId=1
+
+Access to the Google Cloud monitoring dashboards below requires Viewer access for the cluster's project.
 This is available to members of k8s-infra-prow-oncall@kubernetes.io and
 k8s-infra-prow-viewers@kubernetes.io
 
