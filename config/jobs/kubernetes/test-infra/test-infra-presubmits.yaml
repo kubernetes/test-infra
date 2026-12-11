@@ -32,7 +32,7 @@ presubmits:
   - name: pull-test-infra-prow-checkconfig
     cluster: eks-prow-build-cluster
     decorate: true
-    run_if_changed: '^(config/prow/(config|plugins).yaml$|config/prow/plugins/.*.yaml$|config/jobs/.*.yaml$)'
+    run_if_changed: '^(config/prow/(config|plugins)\.yaml$|config/prow/plugins/.*\.yaml$|config/jobs/.*(\.ya?ml|\.prowignore)$)'
     spec:
       containers:
       - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261207-4e163cf67
