@@ -12,7 +12,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-k8s-kops-aws-credential: "true"
     decorate: true
     decoration_config:
@@ -73,7 +72,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-kops-azure-cred-wi: "true"
     decorate: true
     decoration_config:
@@ -194,7 +192,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-do-credential: "true"
       preset-do-spaces-credential: "true"
     decorate: true
@@ -255,7 +252,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-k8s-kops-aws-credential: "true"
     decorate: true
     decoration_config:
@@ -316,7 +312,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-kops-azure-cred-wi: "true"
     decorate: true
     decoration_config:
@@ -437,7 +432,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-do-credential: "true"
       preset-do-spaces-credential: "true"
     decorate: true

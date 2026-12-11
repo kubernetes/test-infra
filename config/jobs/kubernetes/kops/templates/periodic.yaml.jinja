@@ -3,15 +3,12 @@
   cron: '{{cron}}'
   labels:
     {%- if cloud == "aws" %}
-    preset-service-account: "true"
     {%- if not boskos_resource_type %}
     preset-k8s-kops-aws-credential: "true"
     {%- endif %}
     {%- elif cloud == "azure" %}
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
     {%- elif cloud == "do" %}
-    preset-service-account: "true"
     preset-do-credential: "true"
     preset-do-spaces-credential: "true"
     {%- elif not derive_ssh_user %}

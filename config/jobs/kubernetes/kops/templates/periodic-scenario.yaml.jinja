@@ -4,12 +4,10 @@
   cron: '{{cron}}'
   labels:
     {%- if cloud == "aws" %}
-    preset-service-account: "true"
     {%- if build_cluster == "k8s-infra-kops-prow-build" %}
     preset-k8s-kops-aws-credential: "true"
     {%- endif %}
     {%- elif cloud == "azure" %}
-    preset-service-account: "true"
     preset-kops-azure-cred-wi: "true"
     {%- elif not derive_ssh_user %}
     preset-k8s-ssh: "true"

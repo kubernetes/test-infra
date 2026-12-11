@@ -13,7 +13,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-aws-credential-boskos-scale-001-kops: "true"
       preset-kops-scalability-common: "true"
       preset-kops-scalability-ec2-common: "true"
@@ -69,7 +68,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-aws-credential-boskos-scale-001-kops: "true"
       preset-kops-scalability-common: "true"
       preset-kops-scalability-ec2-common: "true"
@@ -125,7 +123,6 @@ presubmits:
     optional: false
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-aws-credential-boskos-scale-001-kops: "true"
       preset-kops-scalability-common: "true"
       preset-kops-scalability-ec2-common: "true"
@@ -177,7 +174,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-aws-credential-boskos-scale-001-kops: "true"
       preset-kops-scalability-common: "true"
       preset-kops-scalability-ec2-common: "true"
@@ -231,7 +227,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-aws-credential-boskos-scale-001-kops: "true"
       preset-kops-scalability-common: "true"
       preset-kops-scalability-ec2-common: "true"
@@ -507,7 +502,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-k8s-kops-aws-credential: "true"
     max_concurrency: 1
     decorate: true
@@ -557,7 +551,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-k8s-kops-aws-credential: "true"
     max_concurrency: 1
     decorate: true
@@ -607,7 +600,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-kops-azure-cred-wi: "true"
     max_concurrency: 1
     decorate: true
@@ -659,7 +651,6 @@ presubmits:
     optional: true
     skip_report: false
     labels:
-      preset-service-account: "true"
       preset-kops-azure-cred-wi: "true"
     max_concurrency: 1
     decorate: true
