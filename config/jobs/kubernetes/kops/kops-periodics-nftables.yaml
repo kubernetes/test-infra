@@ -40,7 +40,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: admin
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -99,7 +99,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: admin
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -158,7 +158,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -217,7 +217,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -276,7 +276,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -335,7 +335,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -394,7 +394,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -453,7 +453,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -512,7 +512,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -571,7 +571,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -630,7 +630,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -689,7 +689,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ubuntu
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -748,7 +748,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ec2-user
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -807,7 +807,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ec2-user
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -866,7 +866,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ec2-user
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -925,7 +925,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ec2-user
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -984,7 +984,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ec2-user
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1043,7 +1043,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: ec2-user
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1102,7 +1102,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: rocky
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1161,7 +1161,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: rocky
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1221,7 +1221,7 @@ periodics:
       env:
       - name: KUBE_SSH_USER
         value: core
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1279,7 +1279,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1337,7 +1337,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1395,7 +1395,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1453,7 +1453,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1511,7 +1511,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1569,7 +1569,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1627,7 +1627,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1685,7 +1685,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1743,7 +1743,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1801,7 +1801,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1859,7 +1859,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1917,7 +1917,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -1975,7 +1975,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2033,7 +2033,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2091,7 +2091,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2149,7 +2149,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2207,7 +2207,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2265,7 +2265,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2323,7 +2323,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2381,7 +2381,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2439,7 +2439,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2497,7 +2497,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2555,7 +2555,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:
@@ -2613,7 +2613,7 @@ periodics:
           --test-package-marker=stable.txt \
           --parallel=25
       env:
-      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+      image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       imagePullPolicy: Always
       resources:
         limits:

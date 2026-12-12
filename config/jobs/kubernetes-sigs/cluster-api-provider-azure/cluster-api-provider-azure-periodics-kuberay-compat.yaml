@@ -20,7 +20,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -71,7 +71,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -135,7 +135,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -186,7 +186,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -233,7 +233,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -293,7 +293,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -340,7 +340,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -387,7 +387,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -447,7 +447,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -494,7 +494,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -541,7 +541,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
@@ -601,7 +601,7 @@ periodics:
   spec:
     serviceAccountName: azure
     containers:
-    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-1.35
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261207-169851b161-1.35
       command:
         - runner.sh
       args:
