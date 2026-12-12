@@ -450,12 +450,14 @@ slack:
     - sig-contribex
     exempt_users:
     - kubernetes-prow[bot]
+    - dependabot[bot]
   - repos:
     - kubernetes/enhancements
     channels:
     - enhancements
     exempt_users:
     - kubernetes-prow[bot]
+    - dependabot[bot]
   - repos:
     - kubernetes/utils
     - kubernetes/component-helpers
@@ -521,6 +523,7 @@ slack:
     - sig-k8s-infra
     exempt_users:
     - kubernetes-prow[bot]
+    - dependabot[bot]
   - repos:
     - kubernetes/kops
     channels:
@@ -530,11 +533,13 @@ slack:
     - dependabot[bot]
     - github-actions[bot]
   - repos:
-    - kubernetes/cluster-api-provider-aws
+    - kubernetes-sigs/cluster-api-provider-aws
     channels:
     - cluster-api-aws
     exempt_users:
     - kubernetes-prow[bot]
+    - dependabot[bot]
+    - github-actions[bot]
 
 milestone_applier:
   kubernetes/enhancements:
@@ -1708,6 +1713,7 @@ plugins:
     - override
     - require-matching-label
     - release-note
+    - slackevents
 
   kubernetes-sigs/cluster-api-provider-azure:
     plugins:
