@@ -49,21 +49,27 @@ presubmits:
               requests:
                 cpu: 1
                 memory: "512Mi"
-    - name: pull-k8sio-dns-validate-config
-      cluster: eks-prow-build-cluster
+    - name: pull-k8sio-dns
+      cluster: k8s-infra-prow-build
       run_if_changed: "^dns/"
       annotations:
         testgrid-dashboards: sig-k8s-infra-k8sio
-        testgrid-tab-name: pull-k8sio-dns-validate-config
+        testgrid-tab-name: pull-k8sio-dns
       decorate: true
       spec:
+        serviceAccountName: dns-reader
         containers:
-          - image: registry.k8s.io/infra-tools/octodns:v20220319-97d14a558
+          - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
             command:
-              - bash
+              - runner.sh
             args:
+              - bash
               - -c
-              - "cd dns && make validate-config"
+              - |
+                set -e
+                cd dns
+                uv run --locked octodns-validate --config-file octodns-config.yaml
+                uv run --locked octodns-sync --config-file octodns-config.yaml
             resources:
               limits:
                 cpu: 1
@@ -93,7 +99,7 @@ presubmits:
                 git clone --depth 1 https://github.com/kubernetes/k8s.io /tmp/base-branch
                 kind create cluster
                 helm repo add argo https://argoproj.github.io/argo-helm
-                helm upgrade --install argocd argo/argo-cd --version 10.8.4 --create-namespace --namespace argocd-diff-preview \
+                helm upgrade --install argocd argo/argo-cd --version 10.20.9 --create-namespace --namespace argocd-diff-preview \
                   --set configs.cm."kustomize\.buildOptions"="--load-restrictor LoadRestrictionsNone --enable-alpha-plugins"
                 kubectl apply -n argocd-diff-preview -f kubernetes/gke-utility/argocd/clusters.yaml || true # ignore errors from missing ES
                 kubectl apply -n argocd-diff-preview -f kubernetes/gke-utility/argocd/clusters-diff.yaml # ES based clusters
@@ -107,7 +113,7 @@ presubmits:
                   -v $(ARTIFACTS):/output \
                   -e TARGET_BRANCH=$PULL_PULL_SHA \
                   -e REPO=$REPO_OWNER/$REPO_NAME \
-                  dagandersen/argocd-diff-preview:v0.2.14 \
+                  dagandersen/argocd-diff-preview:v0.2.18 \
                   --argocd-namespace=argocd-diff-preview \
                   --timeout=240 \
                   --create-cluster=false
