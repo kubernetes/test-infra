@@ -8,8 +8,7 @@ postsubmits:
     run_if_changed: '^communication/slack-config'
     annotations:
       testgrid-num-failures-to-alert: "1"
-      # TODO: slack admins email group instead?
-      testgrid-alert-email: sig-contribex-leads@kubernetes.io
+      testgrid-alert-email: sig-contribex-leads@kubernetes.io, slack-admins@kubernetes.io
       testgrid-dashboards: sig-contribex-slack-infra
     spec:
       containers:
