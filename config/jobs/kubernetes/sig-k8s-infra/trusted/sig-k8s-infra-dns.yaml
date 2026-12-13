@@ -4,7 +4,7 @@ postsubmits:
     cluster: k8s-infra-prow-build-trusted
     decorate: true
     max_concurrency: 1
-    run_if_changed: "^dns/zone-configs/"
+    run_if_changed: "^dns/zones/"
     branches:
     - ^main$
     annotations:
@@ -19,14 +19,18 @@ postsubmits:
       - org: kubernetes
         slug: sig-k8s-infra-dns-admins
     spec:
-      serviceAccountName: k8s-infra-dns-updater
+      serviceAccountName: dns-updater
       containers:
-      - image: registry.k8s.io/infra-tools/octodns:v20220319-97d14a558
+      - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
         command:
-        - bash
+          - runner.sh
         args:
-        - -c
-        - "cd dns && make push-local"
+          - bash
+          - -c
+          - |
+            set -e
+            cd dns
+            uv run --locked octodns-sync --config-file octodns-config.yaml --doit
         resources:
           limits:
             cpu: 1
@@ -57,14 +61,19 @@ periodics:
     - org: kubernetes
       slug: sig-k8s-infra-dns-admins
   spec:
-    serviceAccountName: k8s-infra-dns-updater
+    serviceAccountName: dns-updater
     containers:
-    - image: registry.k8s.io/infra-tools/octodns:v20220319-97d14a558
+    - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261207-169851b161-master
       command:
-      - bash
+        - runner.sh
       args:
-      - -c
-      - "cd dns && make push-local"
+        - bash
+        - -c
+        - |
+          set -e
+          cd dns
+          uv run --locked octodns-validate --config-file octodns-config.yaml
+          uv run --locked octodns-sync --config-file octodns-config.yaml
       resources:
         limits:
           cpu: 100m

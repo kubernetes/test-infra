@@ -104,34 +104,6 @@ postsubmits:
               cpu: 0.5
               memory: 1Gi
   # normal image pushing jobs below
-  - name: post-k8sio-push-image-octodns-docker
-    cluster: k8s-infra-prow-build-trusted
-    annotations:
-      testgrid-dashboards: sig-k8s-infra-k8sio, sig-k8s-infra-gcb
-    decorate: true
-    run_if_changed: "^dns/octodns-docker/"
-    branches:
-      - ^main$
-    spec:
-      serviceAccountName: infra-tools
-      containers:
-        - image: gcr.io/k8s-staging-test-infra/image-builder:v20261013-5cade36dc1
-          command:
-            - /run.sh
-          args:
-            # this is the project GCB will run in, which is the same as the GCR
-            # images are pushed to.
-            - --project=k8s-staging-images
-            - --scratch-bucket=gs://k8s-staging-images-gcb
-            - --env-passthrough=PULL_BASE_REF
-            - dns/octodns-docker
-          resources:
-            requests:
-              cpu: 0.5
-              memory: 1Gi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
   - name: post-k8sio-push-image-k8s-infra
     cluster: k8s-infra-prow-build-trusted
     annotations:
