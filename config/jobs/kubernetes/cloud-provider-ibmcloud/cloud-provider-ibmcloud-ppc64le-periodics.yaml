@@ -1,6 +1,6 @@
 periodics:
   - name: ci-kubernetes-unit-ppc64le
-    cron: "0 * * * *"
+    interval: 1h
     cluster: k8s-infra-ppc64le-prow-build
     decorate: true
     extra_refs:
@@ -44,7 +44,7 @@ periodics:
               memory: "16Gi"
 
   - name: ci-kubernetes-integration-ppc64le-master
-    cron: "45 * * * *"
+    interval: 1h
     cluster: k8s-infra-ppc64le-prow-build
     decorate: true
     extra_refs:
