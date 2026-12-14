@@ -267,14 +267,15 @@ periodics:
     base_ref: master
     path_alias: sigs.k8s.io/downloadkubernetes
   spec:
-    serviceAccountName: gcb-builder
+    serviceAccountName: downloadkubernetes
     containers:
       - image: gcr.io/k8s-staging-test-infra/image-builder:v20261013-5cade36dc1
         command:
           - /run.sh
         args:
           - --project=k8s-release
-          - --scratch-bucket=gs://k8s-release-gcb
+          - --scratch-bucket=gs://k8s-release-downloadkubernetes-gcb
+          - --service-account=projects/k8s-release/serviceAccounts/downloadkubernetes-builder@k8s-release.iam.gserviceaccount.com
           - --env-passthrough=BUCKET_NAME,FASTLY_SERVICE_NAME
           - --with-git-dir
           - .
@@ -282,7 +283,7 @@ periodics:
           - name: LOG_TO_STDOUT
             value: "y"
           - name: BUCKET_NAME
-            value: 767373bbdcb8270361b96548387bf2a9ad0d48758c35
+            value: 767373bbdcb8270361b96548387bf2a9ad0d48758c35/downloadkubernetes
           - name: FASTLY_SERVICE_NAME
             value: dl.k8s.io
         resources:
@@ -311,14 +312,15 @@ periodics:
     base_ref: master
     path_alias: sigs.k8s.io/downloadkubernetes
   spec:
-    serviceAccountName: gcb-builder
+    serviceAccountName: downloadkubernetes
     containers:
       - image: gcr.io/k8s-staging-test-infra/image-builder:v20261013-5cade36dc1
         command:
           - /run.sh
         args:
           - --project=k8s-release
-          - --scratch-bucket=gs://k8s-release-gcb
+          - --scratch-bucket=gs://k8s-release-downloadkubernetes-gcb
+          - --service-account=projects/k8s-release/serviceAccounts/downloadkubernetes-builder@k8s-release.iam.gserviceaccount.com
           - --env-passthrough=BUCKET_NAME,FASTLY_SERVICE_NAME
           - --with-git-dir
           - .
@@ -326,7 +328,7 @@ periodics:
           - name: LOG_TO_STDOUT
             value: "y"
           - name: BUCKET_NAME
-            value: 5d7373bbdcb8270361b96548387bf2a9ad0d48758c35
+            value: 5d7373bbdcb8270361b96548387bf2a9ad0d48758c35/downloadkubernetes
           - name: FASTLY_SERVICE_NAME
             value: dl.k8s.dev
         resources:
