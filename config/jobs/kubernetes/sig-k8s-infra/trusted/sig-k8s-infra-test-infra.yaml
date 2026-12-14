@@ -204,7 +204,7 @@ periodics:
     base_ref: master
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261210-6e8f2cf1a
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261214-b8e11f064
       command:
       - generic-autobumper
       args:
