@@ -1598,3 +1598,23 @@ func TestNoProwIgnore(t *testing.T) {
 		t.Fatalf("error walking %s: %v", *jobConfigPath, err)
 	}
 }
+
+func TestJobConfigFiles(t *testing.T) {
+	if err := filepath.WalkDir(*jobConfigPath, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if p == *jobConfigPath {
+			return nil
+		}
+		if strings.HasPrefix(d.Name(), "..") {
+			t.Errorf("%s: names starting with .. are not allowed in %s", p, *jobConfigPath)
+		}
+		if !d.IsDir() && !d.Type().IsRegular() {
+			t.Errorf("%s: only regular files and directories are allowed in %s", p, *jobConfigPath)
+		}
+		return nil
+	}); err != nil {
+		t.Fatalf("error walking %s: %v", *jobConfigPath, err)
+	}
+}
