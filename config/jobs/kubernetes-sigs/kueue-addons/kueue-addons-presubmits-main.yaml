@@ -1,0 +1,66 @@
+presubmits:
+  kubernetes-sigs/kueue-addons:
+    - name: pull-kueue-addons-test-unit-main
+      cluster: eks-prow-build-cluster
+      branches:
+        - ^main
+      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue-addons
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-addons-test-unit-main
+        description: "Run kueue-addons unit tests"
+      spec:
+        containers:
+          - image: public.ecr.aws/docker/library/golang:1.27
+            env:
+              - name: GOMAXPROCS
+                value: "2"
+            command:
+              - make
+            args:
+              - test
+            resources:
+              requests:
+                cpu: "1100m"
+                memory: "4Gi"
+              limits:
+                cpu: "1100m"
+                memory: "4Gi"
+    - name: pull-kueue-addons-test-integration-main
+      cluster: eks-prow-build-cluster
+      branches:
+        - ^main
+      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue-addons
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-addons-test-integration-main
+        description: "Run kueue-addons integration tests"
+      spec:
+        containers:
+          - image: public.ecr.aws/docker/library/golang:1.27
+            command:
+              - make
+            args:
+              - test-integration
+            env:
+              - name: GOMAXPROCS
+                value: "1"
+            resources:
+              requests:
+                cpu: "1000m"
+                memory: "6Gi"
+              limits:
+                cpu: "1000m"
+                memory: "6Gi"
