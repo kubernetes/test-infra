@@ -1660,6 +1660,10 @@ plugins:
     - release-note
     - stage
 
+  kubernetes-sigs/kueue-addons:
+    plugins:
+    - release-note
+
   kubernetes-sigs/lws:
     plugins:
     - release-note
