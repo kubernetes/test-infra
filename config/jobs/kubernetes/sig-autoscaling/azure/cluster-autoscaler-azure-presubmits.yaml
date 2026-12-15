@@ -45,7 +45,7 @@ presubmits:
             make test-e2e-autoscaling TAG="$(git rev-parse --short HEAD)"
         env:
           - name: ADDITIONAL_ASO_CRDS
-            value: authorization.azure.com/*;managedidentity.azure.com/*
+            value: managedidentity.azure.com/*
           - name: AZURE_LOCATION
             value: switzerlandnorth
           - name: KUBERNETES_VERSION
@@ -121,7 +121,7 @@ presubmits:
             make test-e2e-autoscaling TAG="$(git rev-parse --short HEAD)"
         env:
           - name: ADDITIONAL_ASO_CRDS
-            value: authorization.azure.com/*;managedidentity.azure.com/*
+            value: managedidentity.azure.com/*
           - name: AZURE_LOCATION
             value: switzerlandnorth
           - name: KUBERNETES_VERSION
@@ -201,7 +201,7 @@ presubmits:
             make test-e2e-autoscaling TAG="$(git rev-parse --short HEAD)"
         env:
           - name: ADDITIONAL_ASO_CRDS
-            value: authorization.azure.com/*;managedidentity.azure.com/*
+            value: managedidentity.azure.com/*
           - name: AZURE_LOCATION
             value: switzerlandnorth
           - name: KUBERNETES_VERSION
@@ -281,7 +281,7 @@ presubmits:
             make test-e2e-autoscaling TAG="$(git rev-parse --short HEAD)"
         env:
           - name: ADDITIONAL_ASO_CRDS
-            value: authorization.azure.com/*;managedidentity.azure.com/*
+            value: managedidentity.azure.com/*
           - name: AZURE_LOCATION
             value: switzerlandnorth
           - name: KUBERNETES_VERSION
@@ -361,7 +361,7 @@ presubmits:
             make test-e2e-autoscaling TAG="$(git rev-parse --short HEAD)"
         env:
           - name: ADDITIONAL_ASO_CRDS
-            value: authorization.azure.com/*;managedidentity.azure.com/*
+            value: managedidentity.azure.com/*
           - name: AZURE_LOCATION
             value: switzerlandnorth
           - name: KUBERNETES_VERSION
