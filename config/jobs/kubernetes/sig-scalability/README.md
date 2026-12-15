@@ -79,6 +79,7 @@ track. Add new entries at the top.
 
 | Variant | Date | What it does | Owner | Status |
 | --- | --- | --- | --- | --- |
+| `pod-size-30kb` | 2026-11-28 | Stage realistic pod size experiment (`CL2_REALISTIC_POD_SIZE_KB=30`) on the 5k job. | @serathius | Graduated |
 | `pod-size` | 2026-10-28 | Stage realistic pod size experiment (`CL2_REALISTIC_POD_SIZE_KB=20`) on the 5k job. | @Jefftree | Graduated |
 | `informer` | 2026-10-16 | Re-enable the informer latency test (`CL2_ENABLE_INFORMER_LATENCY_TEST=true`, `CL2_INFORMER_RUN_ON_CONTROL_PLANE=true`) on the 5k job. | @Jefftree | Graduated |
 | `restart` | 2026-10-15 | Restart a kube-apiserver instance during the 5k test (`CL2_RESTART_APISERVER=true`) to track watch cache initialization. | @Jefftree | Graduated |

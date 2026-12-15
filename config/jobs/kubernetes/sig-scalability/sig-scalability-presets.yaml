@@ -515,7 +515,7 @@ presets:
   - name: BOSKOS_RESOURCE_TYPE
     value: "scalability-scale-project"
   - name: ETCD_QUOTA_BACKEND_BYTES
-    value: "21474836480"
+    value: "34359738368"
   - name: ETCD_WATCH_PROGRESS_NOTIFY_INTERVAL
     value: "5s"
   - name: CL2_EXECSERVICE_CPU_REQUESTS
@@ -532,6 +532,8 @@ presets:
     value: "true"
   - name: CL2_INFORMER_ENABLE_WATCHLIST
     value: "true"
+  - name: CL2_REALISTIC_POD_SIZE_KB
+    value: "30"
   - name: GOMEMLIMIT
     value: "32GiB"
 
@@ -562,17 +564,13 @@ presets:
 
 - labels:
     preset-kops-scalability-gce-non-experimental: "true"
-  env:
-  - name: CL2_REALISTIC_POD_SIZE_KB
-    value: "20"
+  env: []
 
 - labels:
     preset-kops-scalability-gce-experimental: "true"
   env:
   - name: EXPERIMENT_VARIANT
-    value: "pod-size-30kb"
-  - name: CL2_REALISTIC_POD_SIZE_KB
-    value: "30"
+    value: ""
 
 - labels:
     preset-kops-scalability-ec2-experimental: "true"
