@@ -211,3 +211,29 @@ presubmits:
     annotations:
       testgrid-dashboards: sig-cloud-provider-kro-presubmits
       testgrid-tab-name: presubmits-docs-tests
+  - name: presubmits-perf
+    # On demand only: /test presubmits-perf
+    always_run: false
+    optional: true
+    decorate: true
+    decoration_config:
+      timeout: 2h
+    path_alias: "sigs.k8s.io/kro"
+    cluster: eks-prow-build-cluster
+    branches:
+    - ^main$
+    spec:
+      containers:
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20260807-e16bbc2ef7-1.33
+        command:
+        - scripts/ci/presubmits/perf
+        resources:
+          limits:
+            cpu: 7
+            memory: 16Gi
+          requests:
+            cpu: 7
+            memory: 16Gi
+    annotations:
+      testgrid-dashboards: sig-cloud-provider-kro-presubmits
+      testgrid-tab-name: presubmits-perf
