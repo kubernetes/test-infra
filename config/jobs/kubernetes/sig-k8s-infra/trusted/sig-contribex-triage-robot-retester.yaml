@@ -12,7 +12,7 @@ periodics:
     prow.k8s.io/refs.repo: test-infra
   spec:
     containers:
-    - image: gcr.io/k8s-staging-test-infra/commenter:v20261024-ae3a7551e2
+    - image: gcr.io/k8s-staging-test-infra/commenter:v20261212-5973d7b805
       command:
       - commenter
       args:

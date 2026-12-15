@@ -10,7 +10,7 @@ periodics:
   spec:
     containers:
     - name: label-sync
-      image: gcr.io/k8s-staging-test-infra/label_sync:v20261024-ae3a7551e2
+      image: gcr.io/k8s-staging-test-infra/label_sync:v20261212-5973d7b805
       command:
       - label_sync
       args:
