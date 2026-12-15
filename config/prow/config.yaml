@@ -975,6 +975,7 @@ tide:
     kubernetes-sigs/kubernetes-mixin: squash
     kubernetes-sigs/kubespray: squash
     kubernetes-sigs/kueue: squash
+    kubernetes-sigs/kueue-addons: squash
     kubernetes-sigs/lws: squash
     kubernetes-sigs/mcp-lifecycle-operator: squash
     kubernetes-sigs/model-serving-signals: squash
