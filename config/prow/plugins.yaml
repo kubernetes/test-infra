@@ -318,6 +318,7 @@ lgtm:
   - kubernetes-sigs/dra-example-driver
   - kubernetes-sigs/kjob
   - kubernetes-sigs/kueue
+  - kubernetes-sigs/kueue-addons
   store_tree_hash: true
 - repos:
   - kubernetes-sigs/controller-runtime
