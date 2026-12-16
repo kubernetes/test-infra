@@ -1,37 +1,5 @@
 presubmits:
   kubernetes-sigs/provider-ibmcloud-test-infra:
-  - name: pull-provider-ibmcloud-test-infra-kubernetes
-    cluster: k8s-infra-ppc64le-prow-build
-    always_run: false
-    decorate: true
-    decoration_config:
-      timeout: 220m
-    annotations:
-      description: Optional presubmit job to test changes in kubernetes-sigs/provider-ibmcloud-test-infra repo
-      testgrid-dashboards: ibm-ppc64le-presubmits
-      testgrid-tab-name: pull-provider-ibmcloud-test-infra-kubernetes
-    labels:
-      preset-ibmcloud-cred: "true"
-    spec:
-      containers:
-        - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
-          securityContext:
-            privileged: true
-          resources:
-            requests:
-              cpu: 2
-              memory: "10Gi"
-            limits:
-              cpu: 2
-              memory: "10Gi"
-          command:
-            - runner.sh
-          args:
-            - bash
-            - -c
-            - |
-              "./scripts/updown-ibmcloud.sh"
-
   - name: pull-provider-ibmcloud-test-infra-kubetest2-secretmanager-build
     cluster: k8s-infra-ppc64le-prow-build
     always_run: true
