@@ -1,0 +1,75 @@
+periodics:
+  - interval: 12h
+    name: periodic-kueue-addons-test-unit-main
+    cluster: eks-prow-build-cluster
+    annotations:
+      karpenter.sh/do-not-disrupt: "5m"
+      testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-periodics
+      testgrid-tab-name: periodic-kueue-addons-test-unit-main
+      testgrid-alert-email: kueue-alerts@kubernetes.io
+      testgrid-num-failures-to-alert: '1'
+      description: "Run periodic kueue-addons unit tests"
+      testgrid-num-columns-recent: '30'
+    extra_refs:
+      - org: kubernetes-sigs
+        repo: kueue-addons
+        base_ref: main
+        path_alias: sigs.k8s.io/kueue-addons
+    decorate: true
+    decoration_config:
+      timeout: 1h
+      pod_unscheduled_timeout: 18m
+    spec:
+      containers:
+        - image: public.ecr.aws/docker/library/golang:1.27
+          env:
+            - name: GOMAXPROCS
+              value: "2"
+          command:
+            - make
+          args:
+            - test
+          resources:
+            requests:
+              cpu: "1100m"
+              memory: "4Gi"
+            limits:
+              cpu: "1100m"
+              memory: "4Gi"
+  - interval: 12h
+    name: periodic-kueue-addons-test-integration-main
+    cluster: eks-prow-build-cluster
+    annotations:
+      karpenter.sh/do-not-disrupt: "5m"
+      testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-periodics
+      testgrid-tab-name: periodic-kueue-addons-test-integration-main
+      testgrid-alert-email: kueue-alerts@kubernetes.io
+      testgrid-num-failures-to-alert: '1'
+      description: "Run periodic kueue-addons integration tests"
+      testgrid-num-columns-recent: '30'
+    extra_refs:
+      - org: kubernetes-sigs
+        repo: kueue-addons
+        base_ref: main
+        path_alias: sigs.k8s.io/kueue-addons
+    decorate: true
+    decoration_config:
+      timeout: 1h
+      pod_unscheduled_timeout: 18m
+    spec:
+      containers:
+        - image: public.ecr.aws/docker/library/golang:1.27
+          env:
+            - name: GOMAXPROCS
+              value: "1"
+          command:
+            - make
+          args:
+            - test-integration
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "6Gi"
+            limits:
+              cpu: "1000m"
+              memory: "6Gi"
