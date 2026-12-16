@@ -1,0 +1,120 @@
+presubmits:
+  kubernetes-sigs/workload-class:
+  - name: pull-workload-class-lint
+    cluster: eks-prow-build-cluster
+    skip_if_only_changed: "^docs/|\\.md$|^(\\.gitignore|LICENSE|(.*/)?OWNERS|SECURITY_CONTACTS)$|^\\.github/"
+    decorate: true
+    path_alias: sigs.k8s.io/workload-class
+    spec:
+      containers:
+      - image: public.ecr.aws/docker/library/golang:1.25.3
+        command:
+        - /bin/bash
+        - -c
+        - |
+          set -euo pipefail
+          git config --global --add safe.directory "$(pwd)"
+          make lint-config lint
+        resources:
+          requests:
+            cpu: 4
+            memory: 8Gi
+          limits:
+            cpu: 4
+            memory: 8Gi
+    annotations:
+      testgrid-dashboards: sig-apps-workload-class
+      testgrid-tab-name: presubmit-lint
+      description: Verify golangci-lint config and run golangci-lint
+  - name: pull-workload-class-test-unit
+    cluster: eks-prow-build-cluster
+    skip_if_only_changed: "^docs/|\\.md$|^(\\.gitignore|LICENSE|(.*/)?OWNERS|SECURITY_CONTACTS)$|^\\.github/"
+    decorate: true
+    path_alias: sigs.k8s.io/workload-class
+    spec:
+      containers:
+      - image: public.ecr.aws/docker/library/golang:1.25.3
+        command:
+        - /bin/bash
+        - -c
+        - |
+          set -euo pipefail
+          git config --global --add safe.directory "$(pwd)"
+          make test
+          go tool cover -func=cover.out | tail -n 1
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+        resources:
+          requests:
+            cpu: 4
+            memory: 8Gi
+          limits:
+            cpu: 4
+            memory: 8Gi
+    annotations:
+      testgrid-dashboards: sig-apps-workload-class
+      testgrid-tab-name: presubmit-test-unit
+      description: Run unit and envtest controller tests and verify generated manifests and code are up to date
+  - name: pull-workload-class-docker-build
+    cluster: eks-prow-build-cluster
+    skip_if_only_changed: "^docs/|\\.md$|^(\\.gitignore|LICENSE|(.*/)?OWNERS|SECURITY_CONTACTS)$|^\\.github/"
+    decorate: true
+    path_alias: sigs.k8s.io/workload-class
+    labels:
+      preset-dind-enabled: "true"
+    spec:
+      containers:
+      - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
+        command:
+        - runner.sh
+        args:
+        - make
+        - docker-build
+        - IMG=workload-class:ci
+        securityContext:
+          privileged: true
+        resources:
+          requests:
+            cpu: 4
+            memory: 8Gi
+          limits:
+            cpu: 4
+            memory: 8Gi
+    annotations:
+      testgrid-dashboards: sig-apps-workload-class
+      testgrid-tab-name: presubmit-docker-build
+      description: Build controller manager container image
+  - name: pull-workload-class-test-e2e
+    cluster: eks-prow-build-cluster
+    skip_if_only_changed: "^docs/|\\.md$|^(\\.gitignore|LICENSE|(.*/)?OWNERS|SECURITY_CONTACTS)$|^\\.github/"
+    decorate: true
+    optional: true
+    path_alias: sigs.k8s.io/workload-class
+    labels:
+      preset-dind-enabled: "true"
+      preset-kind-volume-mounts: "true"
+    spec:
+      containers:
+      - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
+        command:
+        - runner.sh
+        args:
+        - /bin/bash
+        - -c
+        - |
+          set -euo pipefail
+          git config --global --add safe.directory "$(pwd)"
+          make test-e2e
+        securityContext:
+          privileged: true
+        resources:
+          requests:
+            cpu: 7
+            memory: 14Gi
+          limits:
+            cpu: 7
+            memory: 14Gi
+    annotations:
+      testgrid-dashboards: sig-apps-workload-class
+      testgrid-tab-name: presubmit-test-e2e
+      description: Run Kind end-to-end test suite
