@@ -98,7 +98,6 @@ periodics:
     testgrid-num-failures-to-alert: "4"
     description: Runs all e2e tests
 {{ if eq $mode "supervisor" -}}
-{{ if not (eq $.branch "release-1.15") -}}
 {{ range $i, $matrix := $.config.Other.vmOperator -}}
 {{ $vmOperatorVersion := $matrix.version -}}
 {{ $vmOperatorApiVersion := $matrix.apiVersion }}
@@ -161,7 +160,6 @@ periodics:
     testgrid-num-failures-to-alert: "4"
     description: Runs all e2e tests
 {{ end }}
-{{- end }}
 {{- end }}
 - name: periodic-cluster-api-provider-vsphere-e2e-vcsim-{{ $mode }}-{{ ReplaceAll $.branch "." "-" }}
   cluster: eks-prow-build-cluster
