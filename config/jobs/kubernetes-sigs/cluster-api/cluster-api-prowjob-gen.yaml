@@ -35,11 +35,9 @@ prow_ignored:
       testImage: "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-1.37"
       interval: "3h"
       upgradesInterval: "24h"
-      kubernetesVersionManagement: "v1.34.11"
-      kubebuilderEnvtestKubernetesVersion: "1.34.1"
+      kubernetesVersionManagement: "v1.35.8"
+      kubebuilderEnvtestKubernetesVersion: "1.35.0"
       upgrades:
-        - from: "1.32"
-          to: "1.33"
         - from: "1.33"
           to: "1.34"
         - from: "1.34"
@@ -50,6 +48,8 @@ prow_ignored:
           to: "1.37"
         - from: "1.37"
           to: "1.38"
+        - from: "1.38"
+          to: "1.39"
     release-1.15:
       testImage: "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-1.37"
       interval: "4h"
@@ -69,6 +69,8 @@ prow_ignored:
           to: "1.37"
         - from: "1.37"
           to: "1.38"
+        - from: "1.38"
+          to: "1.39"
     release-1.14:
       testImage: "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-1.36"
       interval: "4h"
@@ -157,6 +159,10 @@ prow_ignored:
       coreDNS: "v1.14.6"
       k8sRelease: "stable-1.37"
     "1.38":
-      etcd: "3.7.0-0"
-      coreDNS: "v1.14.6"
+      etcd: "3.7.3-0"
+      coreDNS: "v1.15.0"
+      k8sRelease: "stable-1.38"
+    "1.39":
+      etcd: "3.7.3-0"
+      coreDNS: "v1.15.0"
       k8sRelease: "ci/latest-1.38"
