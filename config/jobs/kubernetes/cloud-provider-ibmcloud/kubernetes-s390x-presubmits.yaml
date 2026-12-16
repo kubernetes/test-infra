@@ -11,15 +11,35 @@ presubmits:
       testgrid-dashboards: ibm-s390x-presubmits
     path_alias: k8s.io/kubernetes
     spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        s390x.node-restriction.kubernetes.io/pool: presubmit
+      tolerations:
+      - key: s390x.k8s.io/pool
+        operator: Equal
+        value: presubmit
+        effect: NoSchedule
       containers:
       - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
         command:
         - runner.sh
         args:
         - ./hack/jenkins/test-integration-dockerized.sh
-        # docker-in-docker needs privileged mode
         securityContext:
-          privileged: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+          seccompProfile:
+            type: RuntimeDefault
+        env:
+        # The scheduler integration packages can exceed the 10-minute default on s390x.
+        - name: KUBE_TIMEOUT
+          value: "-timeout=1200s"
+        # Keep archive files owned by the job user without CAP_CHOWN.
+        - name: TAR_OPTIONS
+          value: --no-same-owner
+        - name: DOCKER_IN_DOCKER_ENABLED
+          value: "false"
         resources:
           limits:
             cpu: 7
