@@ -110,16 +110,22 @@ may merge a batch of PRs
 ProwJobs are CRDs, updated based on the status of whatever is responsible for
 implementing them (usually Kubernetes Pods scheduled to a prow build cluster).
 Due to the volume of traffic prow.k8s.io handles, and in order to keep things
-responsive, ProwJob CRDs are only retained for 48h. This affects the amount of
-history available on the following dashboards
-
-- How many ProwJob CRDs exist right now: https://monitoring.prow.k8s.io/d/e1778910572e3552a935c2035ce80369/plank-dashboard
-  - e.g. [all kubernetes/kubernetes ProwJob CRDs over the last 7d](https://monitoring.prow.k8s.io/d/e1778910572e3552a935c2035ce80369/plank-dashboard?orgId=1&from=now-7d&to=now&var-cluster=All&var-org=kubernetes&var-repo=kubernetes&var-state=$__all&var-type=$__all&var-group_by_1=type&var-group_by_2=state&var-group_by_3=cluster)
-  - plots count of ProwJob CRDs in prow service cluster's registry, filtered/group by relevant fields
+responsive, ProwJob CRDs are only retained for 48h.
 
 - What ProwJobs are scheduled right now: https://prow.k8s.io/
   - e.g. [all prowjobs running as pods in k8s-infra-prow-build](https://prow.k8s.io/?cluster=k8s-infra-prow-build)
   - e.g. [all kubernetes/kubernetes presubmits](https://prow.k8s.io/?repo=kubernetes%2Fkubernetes&type=presubmit)
+
+
+The Prow dashboards on https://monitoring.prow.k8s.io show pending and running
+jobs and their resource usage across all build clusters, filtered by cluster,
+org and repo.
+
+- Jobs per org: https://monitoring.prow.k8s.io/d/o0Yjv7OZz/organisations
+- Jobs per repo: https://monitoring.prow.k8s.io/d/RWJSA7dWk/repositories
+  - e.g. [kubernetes/kubernetes over the last 7d](https://monitoring.prow.k8s.io/d/RWJSA7dWk/repositories?orgId=1&from=now-7d&to=now&var-cluster=$__all&var-org=kubernetes&var-repo=kubernetes)
+- Resource usage per job: https://monitoring.prow.k8s.io/d/53g2x7OZz/jobs
+- Resource usage per build: https://monitoring.prow.k8s.io/d/96Q8oOOZk/builds
 
 ### Build cluster dashboards
 
