@@ -539,26 +539,26 @@ slack:
 
 milestone_applier:
   kubernetes/enhancements:
-    master: v1.38
+    master: v1.39
   kubernetes/kubernetes:
-    master: v1.38
+    master: v1.39
     release-1.38: v1.38
     release-1.37: v1.37
     release-1.36: v1.36
     release-1.35: v1.35
   kubernetes/org:
-    main: v1.38
+    main: v1.39
   kubernetes/release:
-    master: v1.38
+    master: v1.39
   kubernetes/sig-release:
-    master: v1.38
+    master: v1.39
   kubernetes/test-infra:
-    master: v1.38
+    master: v1.39
   kubernetes-sigs/kjob:
     main: v0.2
     release-0.1: v0.1
   kubernetes/k8s.io:
-    main: v1.38
+    main: v1.39
   kubernetes/kops:
     master: v1.37
     release-1.36: v1.36
