@@ -79,15 +79,20 @@ presubmits:
         testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
         testgrid-tab-name: pull-kueue-addons-verify-main
         description: "Run kueue-addons verify checks"
+      labels:
+        preset-dind-enabled: "true"
       spec:
         containers:
-          - image: public.ecr.aws/docker/library/golang:1.27
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+            securityContext:
+              privileged: true
             env:
               - name: GOMAXPROCS
                 value: "2"
             command:
-              - make
+              - runner.sh
             args:
+              - make
               - verify
             resources:
               requests:
