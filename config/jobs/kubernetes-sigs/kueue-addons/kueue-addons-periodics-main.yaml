@@ -73,3 +73,42 @@ periodics:
             limits:
               cpu: "1000m"
               memory: "6Gi"
+  - interval: 12h
+    name: periodic-kueue-addons-test-e2e-main
+    cluster: eks-prow-build-cluster
+    annotations:
+      karpenter.sh/do-not-disrupt: "5m"
+      testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-periodics
+      testgrid-tab-name: periodic-kueue-addons-test-e2e-main
+      testgrid-alert-email: kueue-alerts@kubernetes.io
+      testgrid-num-failures-to-alert: '1'
+      description: "Run periodic kueue-addons end to end tests"
+      testgrid-num-columns-recent: '30'
+    labels:
+      preset-dind-enabled: "true"
+    extra_refs:
+      - org: kubernetes-sigs
+        repo: kueue-addons
+        base_ref: main
+        path_alias: sigs.k8s.io/kueue-addons
+    decorate: true
+    decoration_config:
+      timeout: 1h
+      pod_unscheduled_timeout: 18m
+    spec:
+      containers:
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+          securityContext:
+            privileged: true
+          command:
+            - runner.sh
+          args:
+            - make
+            - test-e2e
+          resources:
+            requests:
+              cpu: "3700m"
+              memory: "10Gi"
+            limits:
+              cpu: "3700m"
+              memory: "10Gi"
