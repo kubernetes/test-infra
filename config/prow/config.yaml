@@ -628,6 +628,9 @@ branch-protection:
             gh-pages:
               protect: false
         headlamp:
+          enforce_admins: true
+          required_pull_request_reviews:
+            required_approving_review_count: 0
           exclude:
           - "^hl-ci-" # Do not protect branches created by CI
           - "^hl-rc-" # Do not protect release candidate branches
