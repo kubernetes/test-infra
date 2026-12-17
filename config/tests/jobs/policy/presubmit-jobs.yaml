@@ -33,10 +33,6 @@ optional_and_run_if_changed:
       run_if_changed: (^.go-version)|(^build/build-image/)|(^hack/lib/golang.sh)|(^build/common.sh)
     - name: pull-kubernetes-dra-integration
       branches:
-        - release-1.34
-      run_if_changed: /(dra|dynamicresources|resourceclaim|deviceclass|resourceslice|resourceclaimtemplate|dynamic-resource-allocation|pkg/apis/resource|api/resource)/.*.go
-    - name: pull-kubernetes-dra-integration
-      branches:
         - release-1.35
       run_if_changed: /(dra|dynamicresources|resourceclaim|deviceclass|resourceslice|resourceclaimtemplate|dynamic-resource-allocation|pkg/apis/resource|api/resource)/.*\.(go|yaml)
     - name: pull-kubernetes-dra-integration
@@ -123,10 +119,6 @@ optional_and_run_if_changed:
       run_if_changed: .*windows\.go$|.*windows/.*\.go$
     - name: pull-kubernetes-kind-dra
       branches:
-        - release-1.34
-      run_if_changed: /(dra|dynamicresources|resourceclaim|deviceclass|resourceslice|resourceclaimtemplate|dynamic-resource-allocation|pkg/apis/resource|api/resource)/.*.go
-    - name: pull-kubernetes-kind-dra
-      branches:
         - release-1.35
       run_if_changed: /(dra|dynamicresources|resourceclaim|deviceclass|resourceslice|resourceclaimtemplate|dynamic-resource-allocation|pkg/apis/resource|api/resource)/.*\.(go|yaml)
     - name: pull-kubernetes-kind-dra
@@ -145,10 +137,6 @@ optional_and_run_if_changed:
       skip_branches:
         - release-\d+\.\d+
       run_if_changed: /(dra|dynamicresources|resourceclaim|deviceclass|resourceslice|resourceclaimtemplate|dynamic-resource-allocation|apis/resource|api/resource)/.*\.(go|yaml)
-    - name: pull-kubernetes-kind-dra-all
-      branches:
-        - release-1.34
-      run_if_changed: /(dra|dynamicresources|resourceclaim|deviceclass|resourceslice|resourceclaimtemplate|dynamic-resource-allocation|pkg/apis/resource|api/resource)/.*.go
     - name: pull-kubernetes-kind-dra-all
       branches:
         - release-1.35
