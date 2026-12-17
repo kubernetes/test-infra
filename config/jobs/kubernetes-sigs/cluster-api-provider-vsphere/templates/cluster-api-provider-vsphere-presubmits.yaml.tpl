@@ -195,7 +195,6 @@ presubmits:
       testgrid-tab-name: pr-e2e-{{ $mode }}-{{ ReplaceAll $.branch "." "-" }}
       description: Runs all e2e tests
 {{ if eq $mode "supervisor" -}}
-{{ if not (eq $.branch "release-1.15") -}}
 {{ range $i, $matrix := $.config.Other.vmOperator -}}
 {{ $vmOperatorVersion := $matrix.version -}}
 {{ $vmOperatorApiVersion := $matrix.apiVersion }}
@@ -251,7 +250,6 @@ presubmits:
       testgrid-dashboards: cluster-api-provider-vsphere-{{ TrimPrefix $.branch "release-" }}
       testgrid-tab-name: pr-e2e-{{ $mode }}-{{ printf "%.6s" (ReplaceAll $vmOperatorVersion "." "-") }}-{{ $vmOperatorApiVersion }}-{{ ReplaceAll $.branch "." "-" }}
       description: Runs all e2e tests
-{{- end }}
 {{- end }}
 {{- end }}
   - name: pull-cluster-api-provider-vsphere-e2e-vcsim-{{ $mode }}-{{ ReplaceAll $.branch "." "-" }}
