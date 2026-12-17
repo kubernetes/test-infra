@@ -139,9 +139,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       branches:
         - ^main
-      # Run only on request (/test) until `make test-e2e` is on main.
-      always_run: false
-      optional: true
+      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
       decorate: true
       decoration_config:
         timeout: 1h
