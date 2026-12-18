@@ -1190,6 +1190,7 @@ periodics:
       - --env=CL2_ETCD_DEFRAG_INTERVAL=0s
       - --env=CL2_ETCD_KEY_PREFIX=/registry/pods/default/pod-
       - --env=CL2_ETCD_BENCHMARK_DURATION=15m
+      - --env=CL2_ETCD_ENDPOINTS=http://etcd-cluster-0-0.etcd-cluster-0:2379,http://etcd-cluster-0-1.etcd-cluster-0:2379,http://etcd-cluster-0-2.etcd-cluster-0:2379
       - --test=false
       - --test-cmd=$GOPATH/src/k8s.io/perf-tests/run-e2e.sh
       - --test-cmd-args=cluster-loader2
