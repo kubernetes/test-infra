@@ -35,7 +35,7 @@ presubmits:
       preset-kind-volume-mounts: "true"
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261217-f5b8755c83-master
         imagePullPolicy: Always
         command:
         - runner.sh

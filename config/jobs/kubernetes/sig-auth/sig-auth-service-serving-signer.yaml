@@ -21,7 +21,7 @@ presubmits:
     path_alias: k8s.io/kubernetes
     spec:
       containers:
-      - image: gcr.io/k8s-staging-test-infra/krte:v20261214-ab36433174-master
+      - image: gcr.io/k8s-staging-test-infra/krte:v20261217-f5b8755c83-master
         command:
         - wrapper.sh
         - bash
