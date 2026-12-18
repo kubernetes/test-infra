@@ -25,7 +25,6 @@ import tempfile
 from helpers import distro_shortener, script_dir  # pylint: disable=import-error
 from job_rendering import (  # pylint: disable=import-error
     build_test,
-    marker_updown_green,
     presubmit_test,
 )
 
@@ -518,7 +517,6 @@ def generate_misc():
                    distro="cos129",
                    networking="kindnet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.nodeProblemDetector.enabled=true",
@@ -534,7 +532,6 @@ def generate_misc():
                    distro="al2023",
                    networking="kubenet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.nodeProblemDetector.enabled=true",
@@ -550,7 +547,6 @@ def generate_misc():
                    distro="u2204",
                    networking="kubenet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.nodeProblemDetector.enabled=true",
@@ -567,7 +563,6 @@ def generate_misc():
                    distro="cos129",
                    networking="kindnet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.networking.networkID=default",
@@ -584,7 +579,6 @@ def generate_misc():
                    distro="al2023",
                    networking="kubenet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    build_cluster="k8s-infra-kops-prow-build",
                    extra_flags=[
@@ -601,7 +595,6 @@ def generate_misc():
                    distro="cos129",
                    networking="kindnet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.kubeAPIServer.logLevel=4",
@@ -622,7 +615,6 @@ def generate_misc():
                    distro="al2023",
                    networking="kubenet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.kubeAPIServer.logLevel=4",
@@ -642,7 +634,6 @@ def generate_misc():
                    distro="al2023",
                    networking="amazonvpc",
                    k8s_version="stable",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--node-size=r5d.xlarge,r5d.2xlarge",
@@ -665,7 +656,6 @@ def generate_misc():
                    distro="al2023",
                    networking="amazonvpc",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    build_cluster="k8s-infra-kops-prow-build",
                    extra_flags=[
@@ -689,7 +679,6 @@ def generate_misc():
                    distro="al2023",
                    networking="cilium",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    build_cluster="k8s-infra-kops-prow-build",
                    extra_flags=[
@@ -713,7 +702,6 @@ def generate_misc():
                    distro="cos129",
                    networking="kindnet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--node-count=3",
@@ -731,7 +719,6 @@ def generate_misc():
                    distro="al2023",
                    networking="amazonvpc",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    build_cluster="k8s-infra-kops-prow-build",
                    extra_flags=[
@@ -756,7 +743,6 @@ def generate_misc():
                    distro="cos129",
                    networking="kindnet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=cluster.spec.cloudConfig.manageStorageClasses=false",
@@ -776,7 +762,6 @@ def generate_misc():
                    distro="al2023",
                    networking="kubenet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    build_cluster="k8s-infra-kops-prow-build",
                    extra_flags=[
@@ -796,7 +781,6 @@ def generate_misc():
                    distro="al2023",
                    networking="kubenet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    build_cluster="k8s-infra-kops-prow-build",
                    extra_flags=[
@@ -819,7 +803,6 @@ def generate_misc():
                    distro="cos129",
                    networking="kindnet",
                    k8s_version="ci",
-                   kops_version=marker_updown_green("master"),
                    kops_channel="alpha",
                    extra_flags=[
                        "--set=spec.kubeAPIServer.logLevel=4",
@@ -1674,32 +1657,6 @@ def generate_versions():
         ])
     return results
 
-######################
-# kops-pipeline.yaml #
-######################
-def generate_pipeline():
-    results = []
-    for version in ['master', '1.37', '1.36', '1.35', '1.34']:
-        branch = version if version == 'master' else f"release-{version}"
-        publish_version_marker = f"gs://k8s-staging-kops/kops/releases/markers/{branch}/latest-ci-updown-green.txt"
-        kops_version = f"https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/{branch}/latest-ci.txt"
-        results.append(
-            build_test(
-                cloud="aws",
-                k8s_version=version.replace('master', 'ci'),
-                kops_version=kops_version,
-                kops_channel='alpha',
-                name_override=f"kops-pipeline-updown-kops-{version.replace('.', '')}",
-                networking='calico',
-                extra_dashboards=['kops-versions'],
-                runs_per_day=24,
-                skip_regex=r'\[Slow\]|\[Serial\]',
-                focus_regex=r'\[k8s.io\]\sNetworking.*\[Conformance\]',
-                publish_version_marker=publish_version_marker,
-            )
-        )
-    return results
-
 
 # kops-presubmits-branch.yaml #
 ######################
@@ -2362,7 +2319,6 @@ periodics_files = {
     'kops-periodics-nftables.yaml': generate_nftables,
     'kops-periodics-upgrades.yaml': generate_upgrades,
     'kops-periodics-versions.yaml': generate_versions,
-    'kops-periodics-pipeline.yaml': generate_pipeline,
     'kops-periodics-dns-none.yaml': generate_periodics_dns_none,
     'kops-periodics-upgrades-dns-none.yaml': generate_periodics_upgrades_dns_none,
 }

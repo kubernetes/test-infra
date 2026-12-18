@@ -41,10 +41,10 @@ from build_vars import image, skip_jobs  # pylint: disable=import-error
 loader = jinja2.FileSystemLoader(searchpath=os.path.join(script_dir, "templates"))
 
 # A helper function to construct the URLs to our marker files
-def marker_updown_green(kops_version):
+def marker_latest_ci(kops_version):
     base_url = "https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers"
-    marker_file = "latest-ci-updown-green.txt"
-    if kops_version is None or kops_version == "master":
+    marker_file = "latest-ci.txt"
+    if kops_version is None:
         return f"{base_url}/master/{marker_file}"
     return f"{base_url}/release-{kops_version}/{marker_file}"
 
@@ -59,7 +59,6 @@ def build_test(cloud='aws',
                k8s_version='ci',
                kops_channel='alpha',
                kops_version=None,
-               publish_version_marker=None,
                name_override=None,
                feature_flags=(),
                extra_flags=None,
@@ -86,13 +85,7 @@ def build_test(cloud='aws',
                extra_refs=None,
                resources=None):
     # pylint: disable=too-many-statements,too-many-arguments
-    if kops_version is None:
-        kops_deploy_url = marker_updown_green(None)
-    elif kops_version.startswith("https://"):
-        kops_deploy_url = kops_version
-        kops_version = None
-    else:
-        kops_deploy_url = marker_updown_green(kops_version)
+    kops_deploy_url = marker_latest_ci(kops_version)
 
     if should_skip_newer_k8s(k8s_version, kops_version):
         return None
@@ -226,7 +219,6 @@ def build_test(cloud='aws',
         test_package_url=test_package_url,
         test_package_dir=test_package_dir,
         focus_regex=focus_regex,
-        publish_version_marker=publish_version_marker,
         validation_wait=validation_wait,
         image=image,
         scenario=scenario,

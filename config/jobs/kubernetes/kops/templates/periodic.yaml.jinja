@@ -82,9 +82,6 @@
           --kubernetes-feature-gates={{ kubernetes_feature_gates }} \
           {%- endif %}
           --kops-version-marker={{kops_deploy_url}} \
-          {%- if publish_version_marker %}
-          --publish-version-marker={{publish_version_marker}} \
-          {%- endif %}
           --kubernetes-version={{k8s_deploy_url}} \
           {%- if terraform_version %}
           --terraform-version={{terraform_version}} \
