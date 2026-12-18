@@ -165,4 +165,4 @@ prow_ignored:
     "1.39":
       etcd: "3.7.3-0"
       coreDNS: "v1.15.0"
-      k8sRelease: "ci/latest-1.38"
+      k8sRelease: "ci/latest-1.39"
