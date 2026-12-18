@@ -609,6 +609,14 @@ branch-protection:
               protect: true
             kubetest2-aks:
               protect: true
+        container-object-storage-interface:
+          required_status_checks:
+            contexts:
+            - deploy/netlify # netlify
+            - Header rules # netlify
+            - Pages changed # netlify
+            - Redirect rules # netlify
+            - commit-lint # Commit Lint
         cve-feed-osv:
           exclude:
             - "^vulns-" # don't protect branches created by CVE feed github action
