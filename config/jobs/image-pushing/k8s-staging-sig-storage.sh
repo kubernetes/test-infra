@@ -47,6 +47,12 @@ readonly REPOS_MAIN_BRANCH=(
     kubernetes-sigs/container-object-storage-interface
 )
 
+# Repos whose v2+ tags release a Go library from v2/, not what
+# cloudbuild.yaml builds, so only v0 and v1 tags trigger a build.
+readonly REPOS_V1_TAGS_ONLY=(
+    kubernetes-csi/csi-proxy
+)
+
 # Repos which should eventually enable cloud image builds but currently
 # don't.
 readonly BROKEN_REPOS=(
@@ -56,6 +62,15 @@ readonly BROKEN_REPOS=(
 using_main_branch() {
   for repo_main in "${REPOS_MAIN_BRANCH[@]}"; do
     if [[ ${repo_main} == ${1} ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+using_v1_tags_only() {
+  for repo_v1 in "${REPOS_V1_TAGS_ONLY[@]}"; do
+    if [[ ${repo_v1} == ${1} ]]; then
       return 0
     fi
   done
@@ -72,6 +87,12 @@ for repo in "${REPOS[@]}" "${BROKEN_REPOS[@]}"; do
     default_branch="master"
     if using_main_branch ${repo}; then
       default_branch="main"
+    fi
+    tag_major='(0|[1-9]\d*)'
+    v1_tags_only=false
+    if using_v1_tags_only ${repo}; then
+      tag_major='(0|1)'
+      v1_tags_only=true
     fi
     IFS=/ read -r org repo <<<"${repo}"
     cat >>"${OUTPUT}" <<EOF
@@ -100,7 +121,7 @@ for repo in "${REPOS[@]}" "${BROKEN_REPOS[@]}"; do
         # existing images are not getting overwritten. A new tag must be set to
         # trigger another image build. Images are only built for tags that follow
         # the semver format (regex from https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string).
-        - ^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$
+        - ^v${tag_major}\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$
       spec:
         serviceAccountName: gcb-builder
         containers:
@@ -114,6 +135,13 @@ for repo in "${REPOS[@]}" "${BROKEN_REPOS[@]}"; do
               # This is the same as above, but with -gcb appended.
               - --scratch-bucket=gs://k8s-staging-sig-storage-gcb
               - --env-passthrough=PULL_BASE_REF
+EOF
+    if ${v1_tags_only}; then
+      cat >>"${OUTPUT}" <<EOF
+              - --version-tag-filter=v1.*
+EOF
+    fi
+    cat >>"${OUTPUT}" <<EOF
               - .
 EOF
 done
