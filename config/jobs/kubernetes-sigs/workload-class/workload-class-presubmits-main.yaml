@@ -7,14 +7,9 @@ presubmits:
     path_alias: sigs.k8s.io/workload-class
     spec:
       containers:
-      - image: public.ecr.aws/docker/library/golang:1.25.3
+      - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
         command:
-        - /bin/bash
-        - -c
-        - |
-          set -euo pipefail
-          git config --global --add safe.directory "$(pwd)"
-          make lint-config lint
+        - hack/ci/lint.sh
         resources:
           requests:
             cpu: 4
@@ -33,17 +28,9 @@ presubmits:
     path_alias: sigs.k8s.io/workload-class
     spec:
       containers:
-      - image: public.ecr.aws/docker/library/golang:1.25.3
+      - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
         command:
-        - /bin/bash
-        - -c
-        - |
-          set -euo pipefail
-          git config --global --add safe.directory "$(pwd)"
-          make test
-          go tool cover -func=cover.out | tail -n 1
-          git diff --exit-code
-          test -z "$(git status --porcelain)"
+        - hack/ci/test-unit.sh
         resources:
           requests:
             cpu: 4
@@ -67,10 +54,7 @@ presubmits:
       - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
         command:
         - runner.sh
-        args:
-        - make
-        - docker-build
-        - IMG=workload-class:ci
+        - hack/ci/docker-build.sh
         securityContext:
           privileged: true
         resources:
@@ -98,13 +82,7 @@ presubmits:
       - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master
         command:
         - runner.sh
-        args:
-        - /bin/bash
-        - -c
-        - |
-          set -euo pipefail
-          git config --global --add safe.directory "$(pwd)"
-          make test-e2e
+        - hack/ci/test-e2e.sh
         securityContext:
           privileged: true
         resources:
