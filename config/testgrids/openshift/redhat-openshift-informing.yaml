@@ -1126,6 +1126,249 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-karpenter-operator-main-periodics-e2e-karpenter-core-regression
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-karpenter-operator-main-periodics-e2e-karpenter-core-regression
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-4-22-e2e-aws-hypershift
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-4-22-e2e-aws-hypershift
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-0-e2e-aws-hypershift
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-0-e2e-aws-hypershift
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-1-e2e-aws-hypershift
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-1-e2e-aws-hypershift
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-kubernetes-release-4.21-periodics-e2e-aws-hpa
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-kubernetes-release-4.21-periodics-e2e-aws-hpa
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-kubernetes-release-4.22-periodics-e2e-aws-hpa
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-kubernetes-release-4.22-periodics-e2e-aws-hpa
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-kubernetes-release-4.23-periodics-e2e-aws-hpa
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-kubernetes-release-4.23-periodics-e2e-aws-hpa
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-kubernetes-release-5.0-periodics-e2e-aws-hpa
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-kubernetes-release-5.0-periodics-e2e-aws-hpa
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-kubernetes-release-5.1-periodics-e2e-aws-hpa
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-kubernetes-release-5.1-periodics-e2e-aws-hpa
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp416-e2e-aws-ovn-proxy-mto-origin
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -1153,33 +1396,6 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp417-e2e-aws-ovn-proxy-mto-origin
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp417-e2e-aws-ovn-proxy-mto-origin
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp418-e2e-aws-ovn-proxy-mto-origin
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -1188,33 +1404,6 @@ dashboards:
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
     test_group_name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp418-e2e-aws-ovn-proxy-mto-origin
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp419-e2e-aws-ovn-proxy-mto-origin
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp419-e2e-aws-ovn-proxy-mto-origin
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1396,6 +1585,33 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp52-e2e-aws-ovn-proxy-mto-origin
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp52-e2e-aws-ovn-proxy-mto-origin
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp416-e2e-aws-ovn-proxy-mto-origin
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -1423,33 +1639,6 @@ dashboards:
       - key: comment
         value: 'test: <test-name> failed, see job: <link>'
       url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp417-e2e-aws-ovn-proxy-mto-origin
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp417-e2e-aws-ovn-proxy-mto-origin
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
     name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp418-e2e-aws-ovn-proxy-mto-origin
     open_bug_template:
       url: https://github.com/openshift/origin/issues/
@@ -1458,33 +1647,6 @@ dashboards:
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
     test_group_name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp418-e2e-aws-ovn-proxy-mto-origin
-  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
-    code_search_path: https://github.com/openshift/origin/search
-    code_search_url_template:
-      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
-    file_bug_template:
-      options:
-      - key: classification
-        value: Red Hat
-      - key: product
-        value: OpenShift Container Platform
-      - key: cf_internal_whiteboard
-        value: buildcop
-      - key: short_desc
-        value: 'test: <test-name>'
-      - key: cf_environment
-        value: 'test: <test-name>'
-      - key: comment
-        value: 'test: <test-name> failed, see job: <link>'
-      url: https://bugzilla.redhat.com/enter_bug.cgi
-    name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp419-e2e-aws-ovn-proxy-mto-origin
-    open_bug_template:
-      url: https://github.com/openshift/origin/issues/
-    open_test_template:
-      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
-    results_url_template:
-      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
-    test_group_name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp419-e2e-aws-ovn-proxy-mto-origin
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -1647,6 +1809,33 @@ dashboards:
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
     test_group_name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp51-e2e-aws-ovn-proxy-mto-origin
+  - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
+    code_search_path: https://github.com/openshift/origin/search
+    code_search_url_template:
+      url: https://github.com/openshift/origin/compare/<start-custom-0>...<end-custom-0>
+    file_bug_template:
+      options:
+      - key: classification
+        value: Red Hat
+      - key: product
+        value: OpenShift Container Platform
+      - key: cf_internal_whiteboard
+        value: buildcop
+      - key: short_desc
+        value: 'test: <test-name>'
+      - key: cf_environment
+        value: 'test: <test-name>'
+      - key: comment
+        value: 'test: <test-name> failed, see job: <link>'
+      url: https://bugzilla.redhat.com/enter_bug.cgi
+    name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp52-e2e-aws-ovn-proxy-mto-origin
+    open_bug_template:
+      url: https://github.com/openshift/origin/issues/
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp52-e2e-aws-ovn-proxy-mto-origin
   - base_options: width=10&exclude-filter-by-regex=Monitor%5Cscluster&exclude-filter-by-regex=%5Eoperator.Run%20template.*container%20test%24
     code_search_path: https://github.com/openshift/origin/search
     code_search_url_template:
@@ -4161,14 +4350,33 @@ test_groups:
   name: periodic-ci-openshift-eng-ocp-qe-perfscale-ci-main-metal-rhoso-x86-weekly-rhoso-octavia
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-eng-ocp-qe-perfscale-ci-main-metal-rhoso-x86-weekly-rhoso-swift
   name: periodic-ci-openshift-eng-ocp-qe-perfscale-ci-main-metal-rhoso-x86-weekly-rhoso-swift
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-karpenter-operator-main-periodics-e2e-karpenter-core-regression
+  name: periodic-ci-openshift-karpenter-operator-main-periodics-e2e-karpenter-core-regression
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-4-22-e2e-aws-hypershift
+  name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-4-22-e2e-aws-hypershift
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-0-e2e-aws-hypershift
+  name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-0-e2e-aws-hypershift
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-1-e2e-aws-hypershift
+  name: periodic-ci-openshift-karpenter-operator-main-periodics-hypershift-5-1-e2e-aws-hypershift
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-kubernetes-release-4.21-periodics-e2e-aws-hpa
+  name: periodic-ci-openshift-kubernetes-release-4.21-periodics-e2e-aws-hpa
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-kubernetes-release-4.22-periodics-e2e-aws-hpa
+  name: periodic-ci-openshift-kubernetes-release-4.22-periodics-e2e-aws-hpa
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-kubernetes-release-4.23-periodics-e2e-aws-hpa
+  name: periodic-ci-openshift-kubernetes-release-4.23-periodics-e2e-aws-hpa
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-kubernetes-release-5.0-periodics-e2e-aws-hpa
+  name: periodic-ci-openshift-kubernetes-release-5.0-periodics-e2e-aws-hpa
+- days_of_results: 60
+  gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-kubernetes-release-5.1-periodics-e2e-aws-hpa
+  name: periodic-ci-openshift-kubernetes-release-5.1-periodics-e2e-aws-hpa
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp416-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp416-e2e-aws-ovn-proxy-mto-origin
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp417-e2e-aws-ovn-proxy-mto-origin
-  name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp417-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp418-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp418-e2e-aws-ovn-proxy-mto-origin
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp419-e2e-aws-ovn-proxy-mto-origin
-  name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp419-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp420-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp420-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp421-e2e-aws-ovn-proxy-mto-origin
@@ -4181,14 +4389,12 @@ test_groups:
   name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp50-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp51-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp51-e2e-aws-ovn-proxy-mto-origin
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-main-ocp52-e2e-aws-ovn-proxy-mto-origin
+  name: periodic-ci-openshift-multiarch-tuning-operator-main-ocp52-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp416-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp416-e2e-aws-ovn-proxy-mto-origin
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp417-e2e-aws-ovn-proxy-mto-origin
-  name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp417-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp418-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp418-e2e-aws-ovn-proxy-mto-origin
-- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp419-e2e-aws-ovn-proxy-mto-origin
-  name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp419-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp420-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp420-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp421-e2e-aws-ovn-proxy-mto-origin
@@ -4201,6 +4407,8 @@ test_groups:
   name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp50-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp51-e2e-aws-ovn-proxy-mto-origin
   name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp51-e2e-aws-ovn-proxy-mto-origin
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp52-e2e-aws-ovn-proxy-mto-origin
+  name: periodic-ci-openshift-multiarch-tuning-operator-v1.x-ocp52-e2e-aws-ovn-proxy-mto-origin
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-pipelines-release-tests-release-v1.14-openshift-pipelines-ocp4.14-lp-interop-openshift-pipelines-interop-aws
   name: periodic-ci-openshift-pipelines-release-tests-release-v1.14-openshift-pipelines-ocp4.14-lp-interop-openshift-pipelines-interop-aws
 - gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-pipelines-release-tests-release-v1.14-openshift-pipelines-ocp4.14-lp-interop-openshift-pipelines-interop-ibmcloud
