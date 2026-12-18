@@ -1696,6 +1696,8 @@ def generate_pipeline():
                 skip_regex=r'\[Slow\]|\[Serial\]',
                 focus_regex=r'\[k8s.io\]\sNetworking.*\[Conformance\]',
                 publish_version_marker=publish_version_marker,
+                # The marker is written to GCS, and AWS jobs get no other GCP credentials.
+                presets=['preset-service-account'],
             )
         )
     return results
