@@ -1172,6 +1172,7 @@ periodics:
       - --metadata-sources=cl2-metadata.json
       - --env=KUBE_GCE_PRIVATE_CLUSTER=false
       - --env=CL2_ETCD_REPLICAS=3
+      - --env=CL2_ETCD_ENDPOINTS=http://etcd-cluster-0-0.etcd-cluster-0:2379,http://etcd-cluster-0-1.etcd-cluster-0:2379,http://etcd-cluster-0-2.etcd-cluster-0:2379
       - --env=CL2_ETCD_VERSION=3.7.2-0
       - --env=CL2_ETCD_QUOTA_BACKEND_BYTES=34359738368
       - --env=CL2_ETCD_STORAGE_SIZE=64Gi
