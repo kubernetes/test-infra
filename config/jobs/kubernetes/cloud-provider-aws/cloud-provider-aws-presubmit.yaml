@@ -15,7 +15,7 @@ presubmits:
     spec:
       serviceAccountName: aws-shared-testing-role
       containers:
-      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261217-f5b8755c83-master
         resources:
           limits:
             cpu: 2
@@ -64,7 +64,7 @@ presubmits:
     spec:
       serviceAccountName: aws-shared-testing-role
       containers:
-        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261217-f5b8755c83-master
           command:
             - runner.sh
           args:
@@ -147,7 +147,7 @@ presubmits:
     spec:
       serviceAccountName: aws-shared-testing-role
       containers:
-        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261217-f5b8755c83-master
           command:
             - runner.sh
           args:
