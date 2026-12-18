@@ -957,7 +957,7 @@ presubmits:
               - --node-tests=true
               - --provider=gce
               - --runtime-config=api/all=true
-              - '--test_args=--timeout=240m --nodes=1 --label-filter="FeatureGate:InPlacePodLevelResourcesVerticalScaling && !Feature:OffByDefault"'
+              - '--test_args=--timeout=240m --nodes=1 --focus="PLR Pod InPlace Resize" --label-filter="!Feature:OffByDefault"'
               - --timeout=270m
             env:
               - name: GOPATH
