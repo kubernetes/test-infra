@@ -30,7 +30,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120' --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest.txt \
           --test=kops \
           -- \
@@ -93,7 +93,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261120' --channel=alpha --networking=calico --node-size=t4g.large,t4g.xlarge --control-plane-size=t4g.large,t4g.xlarge --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest.txt \
           --test=kops \
           -- \
@@ -158,7 +158,7 @@ periodics:
           --cloud-provider=azure \
           --create-args="--image='Canonical:ubuntu-24_04-lts:server:24.04.202611170' --channel=alpha --networking=calico --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
           --env=KOPS_FEATURE_FLAGS=Azure \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest.txt \
           --test=kops \
           -- \
@@ -220,7 +220,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120' --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.35.txt \
           --test=kops \
           -- \
@@ -283,7 +283,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261120' --channel=alpha --networking=calico --node-size=t4g.large,t4g.xlarge --control-plane-size=t4g.large,t4g.xlarge --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.35.txt \
           --test=kops \
           -- \
@@ -348,7 +348,7 @@ periodics:
           --cloud-provider=azure \
           --create-args="--image='Canonical:ubuntu-24_04-lts:server:24.04.202611170' --channel=alpha --networking=calico --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
           --env=KOPS_FEATURE_FLAGS=Azure \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.35.txt \
           --test=kops \
           -- \
@@ -410,7 +410,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120' --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.36.txt \
           --test=kops \
           -- \
@@ -473,7 +473,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261120' --channel=alpha --networking=calico --node-size=t4g.large,t4g.xlarge --control-plane-size=t4g.large,t4g.xlarge --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.36.txt \
           --test=kops \
           -- \
@@ -538,7 +538,7 @@ periodics:
           --cloud-provider=azure \
           --create-args="--image='Canonical:ubuntu-24_04-lts:server:24.04.202611170' --channel=alpha --networking=calico --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
           --env=KOPS_FEATURE_FLAGS=Azure \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.36.txt \
           --test=kops \
           -- \
@@ -600,7 +600,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120' --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.37.txt \
           --test=kops \
           -- \
@@ -663,7 +663,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261120' --channel=alpha --networking=calico --node-size=t4g.large,t4g.xlarge --control-plane-size=t4g.large,t4g.xlarge --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.37.txt \
           --test=kops \
           -- \
@@ -728,7 +728,7 @@ periodics:
           --cloud-provider=azure \
           --create-args="--image='Canonical:ubuntu-24_04-lts:server:24.04.202611170' --channel=alpha --networking=calico --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
           --env=KOPS_FEATURE_FLAGS=Azure \
-          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+          --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest-1.37.txt \
           --test=kops \
           -- \
