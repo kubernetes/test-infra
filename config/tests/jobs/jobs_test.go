@@ -1363,12 +1363,14 @@ func TestK8sInfraProwBuildJobsCIPolicy(t *testing.T) {
 func TestImagePromotionServiceAccountRestricted(t *testing.T) {
 	const serviceAccount = "k8s-infra-image-promotion"
 	allowed := sets.New("post-k8sio-image-promo", "ci-k8sio-image-promo", "periodic-release-verify-image-signatures")
+	// A periodic may share a postsubmit's name, so the file must match as well.
+	allowedPath := path.Join(*jobConfigPath, "kubernetes", "sig-k8s-infra", "trusted", "releng", "releng-trusted.yaml")
 	for _, job := range allStaticJobs() {
 		if job.Spec == nil || job.Spec.ServiceAccountName != serviceAccount {
 			continue
 		}
-		if !allowed.Has(job.Name) || job.Cluster != "k8s-infra-prow-build-trusted" {
-			t.Errorf("%v: only %v in k8s-infra-prow-build-trusted may run as %s", job.Name, sets.List(allowed), serviceAccount)
+		if !allowed.Has(job.Name) || job.SourcePath != allowedPath || job.Cluster != "k8s-infra-prow-build-trusted" {
+			t.Errorf("%v defined in %s: only %v defined in %s in k8s-infra-prow-build-trusted may run as %s", job.Name, job.SourcePath, sets.List(allowed), allowedPath, serviceAccount)
 		}
 	}
 }
