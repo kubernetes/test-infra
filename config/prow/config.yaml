@@ -843,6 +843,7 @@ tide:
     - do-not-merge/work-in-progress
     repos:
     - kubernetes/k8s.io
+    - kubernetes/registry.k8s.io
     - kubernetes/test-infra
     - kubernetes-sigs/prow
   - repos:
