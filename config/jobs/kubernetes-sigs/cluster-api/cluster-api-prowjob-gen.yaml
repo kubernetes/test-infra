@@ -32,7 +32,7 @@
 prow_ignored:
   branches:
     main:
-      testImage: "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-1.37"
+      testImage: "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-1.38"
       interval: "3h"
       upgradesInterval: "24h"
       kubernetesVersionManagement: "v1.35.8"
