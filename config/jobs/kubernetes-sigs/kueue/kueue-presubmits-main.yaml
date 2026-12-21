@@ -611,6 +611,48 @@ presubmits:
               limits:
                 cpu: "6400m"
                 memory: "10Gi"
+    - name: pull-kueue-test-e2e-baseline-main-1-38
+      cluster: eks-prow-build-cluster
+      branches:
+        - ^main
+      skip_if_only_changed: "^docs/|^\\.github/|\\.(md)$|^(README|LICENSE|OWNERS)$|^(keps|site|charts)/|^cmd/kueueviz/|^test/e2e/kueueviz/|^hack/(debugpod|releasing)/|^hack/testing/(cypress|depcheck|linkchecker|shellcheck|skillsaw)/"
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-test-e2e-baseline-main-1-38
+        description: "Run kueue baseline end to end tests for Kubernetes 1.38"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+            env:
+              - name: E2E_K8S_VERSION
+                value: "1.38"
+              - name: BASE_BUILDER_IMAGE
+                value: public.ecr.aws/docker/library/golang
+            command:
+              # generic runner script, handles DIND, bazelrc for caching, etc.
+              - runner.sh
+            args:
+              - make
+              - kind-image-build
+              - test-e2e-baseline
+            # docker-in-docker needs privileged mode
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: "6400m"
+                memory: "10Gi"
+              limits:
+                cpu: "6400m"
+                memory: "10Gi"
     - name: pull-kueue-test-e2e-extended-shard-0-main-1-36
       cluster: eks-prow-build-cluster
       branches:
@@ -676,6 +718,48 @@ presubmits:
             env:
               - name: E2E_K8S_VERSION
                 value: "1.37"
+              - name: BASE_BUILDER_IMAGE
+                value: public.ecr.aws/docker/library/golang
+            command:
+              # generic runner script, handles DIND, bazelrc for caching, etc.
+              - runner.sh
+            args:
+              - make
+              - kind-image-build
+              - test-e2e-extended-shard-0
+            # docker-in-docker needs privileged mode
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: "5200m"
+                memory: "10Gi"
+              limits:
+                cpu: "5200m"
+                memory: "10Gi"
+    - name: pull-kueue-test-e2e-extended-shard-0-main-1-38
+      cluster: eks-prow-build-cluster
+      branches:
+        - ^main
+      skip_if_only_changed: "^docs/|^\\.github/|\\.(md)$|^(README|LICENSE|OWNERS)$|^(keps|site|charts)/|^cmd/kueueviz/|^test/e2e/kueueviz/|^hack/(debugpod|releasing)/|^hack/testing/(cypress|depcheck|linkchecker|shellcheck|skillsaw)/"
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-test-e2e-extended-shard-0-main-1-38
+        description: "Run kueue extended end to end tests shard 0 for Kubernetes 1.38"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+            env:
+              - name: E2E_K8S_VERSION
+                value: "1.38"
               - name: BASE_BUILDER_IMAGE
                 value: public.ecr.aws/docker/library/golang
             command:
@@ -779,6 +863,48 @@ presubmits:
               limits:
                 cpu: "7000m"
                 memory: "10Gi"
+    - name: pull-kueue-test-e2e-extended-shard-1-main-1-38
+      cluster: eks-prow-build-cluster
+      branches:
+        - ^main
+      skip_if_only_changed: "^docs/|^\\.github/|\\.(md)$|^(README|LICENSE|OWNERS)$|^(keps|site|charts)/|^cmd/kueueviz/|^test/e2e/kueueviz/|^hack/(debugpod|releasing)/|^hack/testing/(cypress|depcheck|linkchecker|shellcheck|skillsaw)/"
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-test-e2e-extended-shard-1-main-1-38
+        description: "Run kueue extended end to end tests shard 1 for Kubernetes 1.38"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+            env:
+              - name: E2E_K8S_VERSION
+                value: "1.38"
+              - name: BASE_BUILDER_IMAGE
+                value: public.ecr.aws/docker/library/golang
+            command:
+              # generic runner script, handles DIND, bazelrc for caching, etc.
+              - runner.sh
+            args:
+              - make
+              - kind-image-build
+              - test-e2e-extended-shard-1
+            # docker-in-docker needs privileged mode
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: "7000m"
+                memory: "10Gi"
+              limits:
+                cpu: "7000m"
+                memory: "10Gi"
     - name: pull-kueue-test-e2e-extended-shard-2-main-1-36
       cluster: eks-prow-build-cluster
       branches:
@@ -844,6 +970,48 @@ presubmits:
             env:
               - name: E2E_K8S_VERSION
                 value: "1.37"
+              - name: BASE_BUILDER_IMAGE
+                value: public.ecr.aws/docker/library/golang
+            command:
+              # generic runner script, handles DIND, bazelrc for caching, etc.
+              - runner.sh
+            args:
+              - make
+              - kind-image-build
+              - test-e2e-extended-shard-2
+            # docker-in-docker needs privileged mode
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: "6600m"
+                memory: "10Gi"
+              limits:
+                cpu: "6600m"
+                memory: "10Gi"
+    - name: pull-kueue-test-e2e-extended-shard-2-main-1-38
+      cluster: eks-prow-build-cluster
+      branches:
+        - ^main
+      skip_if_only_changed: "^docs/|^\\.github/|\\.(md)$|^(README|LICENSE|OWNERS)$|^(keps|site|charts)/|^cmd/kueueviz/|^test/e2e/kueueviz/|^hack/(debugpod|releasing)/|^hack/testing/(cypress|depcheck|linkchecker|shellcheck|skillsaw)/"
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-test-e2e-extended-shard-2-main-1-38
+        description: "Run kueue extended end to end tests shard 2 for Kubernetes 1.38"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+            env:
+              - name: E2E_K8S_VERSION
+                value: "1.38"
               - name: BASE_BUILDER_IMAGE
                 value: public.ecr.aws/docker/library/golang
             command:
@@ -2255,6 +2423,48 @@ presubmits:
             env:
               - name: E2E_K8S_VERSION
                 value: "1.37"
+              - name: BASE_BUILDER_IMAGE
+                value: public.ecr.aws/docker/library/golang
+            command:
+              - runner.sh
+            args:
+              - make
+              - kind-image-build
+              - test-e2e-was
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: "7"
+                memory: "10Gi"
+              limits:
+                cpu: "7"
+                memory: "10Gi"
+    - name: pull-kueue-test-e2e-was-main-1-38
+      cluster: eks-prow-build-cluster
+      optional: true
+      always_run: false
+      run_if_changed: "^test/e2e/singlecluster/wasapi/"
+      branches:
+        - ^main
+      decorate: true
+      decoration_config:
+        timeout: 1h
+        pod_unscheduled_timeout: 18m
+      path_alias: sigs.k8s.io/kueue
+      annotations:
+        karpenter.sh/do-not-disrupt: "5m"
+        testgrid-dashboards: sig-scheduling-kueue, sig-scheduling-kueue-presubmits
+        testgrid-tab-name: pull-kueue-test-e2e-was-main-1-38
+        description: "Run kueue WAS end to end tests for Kubernetes 1.38"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+            env:
+              - name: E2E_K8S_VERSION
+                value: "1.38"
               - name: BASE_BUILDER_IMAGE
                 value: public.ecr.aws/docker/library/golang
             command:
