@@ -1,5 +1,5 @@
 periodics:
-{{ if ne $.branch "release-1.12" -}}
+{{ if ne $.branch "release-1.13" -}}
 - name: periodic-cluster-api-verify-security-{{ ReplaceAll $.branch "." "-" }}
   cluster: eks-prow-build-cluster
   cron: "0 12 * * 1"
