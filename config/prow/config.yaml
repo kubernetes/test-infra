@@ -23,10 +23,10 @@ plank:
       timeout: 2h
       grace_period: 15m
       utility_images:
-        clonerefs: "us-docker.pkg.dev/k8s-infra-prow/images/clonerefs:v20261214-b8e11f064"
-        initupload: "us-docker.pkg.dev/k8s-infra-prow/images/initupload:v20261214-b8e11f064"
-        entrypoint: "us-docker.pkg.dev/k8s-infra-prow/images/entrypoint:v20261214-b8e11f064"
-        sidecar: "us-docker.pkg.dev/k8s-infra-prow/images/sidecar:v20261214-b8e11f064"
+        clonerefs: "us-docker.pkg.dev/k8s-infra-prow/images/clonerefs:v20261218-2682b4527"
+        initupload: "us-docker.pkg.dev/k8s-infra-prow/images/initupload:v20261218-2682b4527"
+        entrypoint: "us-docker.pkg.dev/k8s-infra-prow/images/entrypoint:v20261218-2682b4527"
+        sidecar: "us-docker.pkg.dev/k8s-infra-prow/images/sidecar:v20261218-2682b4527"
       gcs_configuration:
         bucket: "kubernetes-ci-logs"
         path_strategy: "legacy"
