@@ -34,6 +34,10 @@ presubmits:
   - name: pull-gcp-compute-persistent-disk-csi-driver-e2e-arm
     cluster: k8s-infra-prow-build
     always_run: true
+    # --machine-type-mw and --local-ssd-count exist starting in release-1.28.
+    skip_branches:
+    - '^release-0\.'
+    - '^release-1\.([0-9]|1[0-9]|2[0-7])($|[-.])'
     labels:
       preset-service-account: "true"
       preset-k8s-ssh: "true"
