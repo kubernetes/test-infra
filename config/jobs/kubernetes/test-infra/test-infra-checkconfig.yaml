@@ -12,7 +12,7 @@ periodics:
     base_ref: master
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261218-2682b4527
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261222-35ab9b8b5
       command:
       - checkconfig
       args:
