@@ -31,12 +31,14 @@ limitations under the License.
 //
 // By default --updated relies on GitHub's updated timestamp, which any activity
 // bumps, including comments from bots such as CI failure reports. With
-// --ignore-activity-from, an issue is instead only considered inactive if it
-// has no comments, reviews or commits within --updated by anyone not in the
-// list. Issues that are still active by that measure are skipped and do not
-// count towards --ceiling. As the search can then no longer filter on --updated,
-// and GitHub returns at most 1000 search results, --query should be narrow,
-// e.g. a single repo.
+// --ignore-activity-from, a pull request is instead only considered inactive if
+// it has no comments, reviews (including replies in review threads), commits,
+// reopens or label removals within --updated by anyone not in the list. Pull
+// requests that are still active by that measure are skipped and do not count
+// towards --ceiling. It only supports pull requests for now, so --query must
+// contain is:pr. As the search can then no longer filter on --updated, and
+// GitHub returns at most 1000 search results, --query should be narrow, e.g. a
+// single repo.
 package main
 
 import (
@@ -49,6 +51,7 @@ import (
 	"math/rand"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"text/template"
@@ -56,6 +59,7 @@ import (
 
 	githubql "github.com/shurcooL/githubv4"
 
+	"k8s.io/apimachinery/pkg/util/sets"
 	"sigs.k8s.io/prow/pkg/config/secret"
 	"sigs.k8s.io/prow/pkg/flagutil"
 	"sigs.k8s.io/prow/pkg/github"
@@ -83,9 +87,9 @@ const (
 	dedupeAny    = "any"
 )
 
-// activityBatchSize is how many issues are looked up per GraphQL query. GitHub
-// accepts up to 100 IDs in nodes(ids:), but fewer keep the query well within
-// GitHub's GraphQL timeout for issues with a lot of activity.
+// activityBatchSize is how many pull requests are looked up per GraphQL query.
+// GitHub accepts up to 100 IDs in nodes(ids:), but fewer keep the query well
+// within GitHub's GraphQL timeout for pull requests with a lot of activity.
 const activityBatchSize = 50
 
 func flagOptions() options {
@@ -106,7 +110,7 @@ func flagOptions() options {
 	flag.StringVar(&o.token, "token", "", "Path to github token")
 	flag.StringVar(&o.dedupe, "dedupe", dedupeNone, "Skip an issue if an identical comment exists: 'none' disables deduplication, 'latest' checks only the most recent comment, 'any' checks all comments")
 	flag.BoolVar(&o.random, "random", false, "Choose random issues to comment on from the query")
-	flag.StringVar(&o.ignoreActivityFrom, "ignore-activity-from", "", "Comma-separated logins whose activity does not count towards --updated, e.g. CI bots. When set, --updated is checked against comments, reviews and commits by anyone else instead of GitHub's updated timestamp. Use with a narrow --query, as the search no longer filters on --updated and GitHub returns at most 1000 results")
+	flag.StringVar(&o.ignoreActivityFrom, "ignore-activity-from", "", "Comma-separated logins whose activity does not count towards --updated, e.g. CI bots. When set, --updated is checked against comments, reviews, commits, reopens and label removals by anyone else instead of GitHub's updated timestamp. Only supports pull requests, so --query must contain is:pr. Use with a narrow --query, as the search no longer filters on --updated and GitHub returns at most 1000 results")
 	flag.Parse()
 	return o
 }
@@ -150,10 +154,13 @@ func parseHTMLURL(url string) (string, string, int, error) {
 	return mat[1], mat[2], n, nil
 }
 
-func makeQuery(query string, includeArchived, includeClosed, includeLocked bool, minUpdated time.Duration, byActivity bool) (string, error) {
+func makeQuery(query string, includeArchived, includeClosed, includeLocked bool, minUpdated time.Duration, activityFilter activityFilter) (string, error) {
 	// GitHub used to allow \n but changed it at some point to result in no results at all
 	query = strings.ReplaceAll(query, "\n", " ")
 	parts := []string{query}
+	if activityFilter.enabled() && !slices.Contains(strings.Fields(query), "is:pr") {
+		return "", errors.New("--ignore-activity-from requires is:pr in the query")
+	}
 	if !includeArchived {
 		if strings.Contains(query, "archived:true") {
 			return "", errors.New("archived:true requires --include-archived")
@@ -180,10 +187,10 @@ func makeQuery(query string, includeArchived, includeClosed, includeLocked bool,
 	}
 	if minUpdated != 0 {
 		latest := time.Now().Add(-minUpdated)
-		if byActivity {
+		if activityFilter.enabled() {
 			// Bot activity bumps the updated timestamp, so it cannot be used to
 			// filter here. Inactivity is checked after the search instead, and
-			// an issue cannot be inactive for longer than it exists.
+			// a pull request cannot be inactive for longer than it exists.
 			parts = append(parts, "created:<="+latest.Format(time.RFC3339))
 		} else {
 			parts = append(parts, "updated:<="+latest.Format(time.RFC3339))
@@ -199,29 +206,39 @@ type client interface {
 	QueryWithGitHubAppsSupport(ctx context.Context, q interface{}, vars map[string]interface{}, org string) error
 }
 
-// activityFilter skips issues that had activity within the last minInactive,
-// not counting activity by the ignored logins. The zero value disables it.
+// activityFilter skips pull requests that had activity within the last
+// inactivityWindow, not counting activity by ignoredLogins. The zero value
+// disables it.
 type activityFilter struct {
-	ignored     map[string]bool
-	minInactive time.Duration
-	now         time.Time
+	// ignoredLogins holds the normalized logins, see normalizeLogin, whose
+	// activity is not counted.
+	ignoredLogins sets.Set[string]
+	// inactivityWindow is how long a pull request must have had no counted
+	// activity to be considered inactive, i.e. --updated.
+	inactivityWindow time.Duration
+	now              time.Time
 }
 
-func newActivityFilter(logins string, minInactive time.Duration, now time.Time) activityFilter {
-	f := activityFilter{minInactive: minInactive, now: now}
+func newActivityFilter(logins string, inactivityWindow time.Duration, now time.Time) (activityFilter, error) {
+	f := activityFilter{ignoredLogins: sets.New[string](), inactivityWindow: inactivityWindow, now: now}
 	for _, l := range strings.Split(logins, ",") {
-		if l = strings.TrimSpace(l); l != "" {
-			if f.ignored == nil {
-				f.ignored = map[string]bool{}
-			}
-			f.ignored[normalizeLogin(l)] = true
+		l = strings.TrimSpace(l)
+		if l == "" {
+			continue
 		}
+		// Activity without an author, such as a commit whose author is not
+		// linked to a GitHub user, has an empty login and must keep counting.
+		n := normalizeLogin(l)
+		if n == "" {
+			return activityFilter{}, fmt.Errorf("%q is not a valid login", l)
+		}
+		f.ignoredLogins.Insert(n)
 	}
-	return f
+	return f, nil
 }
 
 func (f activityFilter) enabled() bool {
-	return len(f.ignored) > 0
+	return f.ignoredLogins.Len() > 0
 }
 
 // normalizeLogin makes logins comparable across the REST API, which reports
@@ -230,151 +247,166 @@ func normalizeLogin(login string) string {
 	return strings.TrimSuffix(github.NormLogin(login), "[bot]")
 }
 
-type activityActor struct {
+type timelineActor struct {
 	Login string
 }
 
-type activityComment struct {
-	Author    activityActor
+type timelineEvent struct {
+	Actor     timelineActor
 	CreatedAt time.Time
 }
 
-// activityIssueItem covers the timeline items of issues, which pull requests
-// share.
+// prTimelineItem is an item of a pull request's timeline.
 //
-// Timeline events such as label changes or force pushes are not counted, as
-// GitHub silently leaves out some of them when querying many issues at once.
-type activityIssueItem struct {
-	Typename     string          `graphql:"__typename"`
-	IssueComment activityComment `graphql:"... on IssueComment"`
-}
-
-func (i activityIssueItem) activity() activity {
-	if i.Typename == "IssueComment" {
-		return activity{i.IssueComment.Author.Login, i.IssueComment.CreatedAt}
-	}
-	// Not expected given the queried item types. An unknown login counts as
-	// activity, so an issue is never treated as more inactive than it is.
-	return activity{}
-}
-
-type activityPullRequestItem struct {
-	activityIssueItem
-	PullRequestReview activityComment `graphql:"... on PullRequestReview"`
+// Of the timeline events, only reopens and label removals are counted, as
+// people do them from the UI instead of commenting /reopen or
+// /remove-lifecycle. Other events such as label additions or force pushes are
+// not counted, as GitHub silently leaves out some of them when querying many
+// pull requests at once.
+type prTimelineItem struct {
+	Typename     string `graphql:"__typename"`
+	IssueComment struct {
+		Author    timelineActor
+		CreatedAt time.Time
+	} `graphql:"... on IssueComment"`
 	PullRequestCommit struct {
 		Commit struct {
 			CommittedDate time.Time
 			Author        struct {
-				User activityActor
+				User timelineActor
 			}
 		}
 	} `graphql:"... on PullRequestCommit"`
+	ReopenedEvent  timelineEvent `graphql:"... on ReopenedEvent"`
+	UnlabeledEvent timelineEvent `graphql:"... on UnlabeledEvent"`
 }
 
-func (i activityPullRequestItem) activity() activity {
+func (i prTimelineItem) asTimelineItem() timelineItem {
 	switch i.Typename {
-	case "PullRequestReview":
-		return activity{i.PullRequestReview.Author.Login, i.PullRequestReview.CreatedAt}
+	case "IssueComment":
+		return timelineItem{i.IssueComment.Author.Login, i.IssueComment.CreatedAt}
 	case "PullRequestCommit":
-		return activity{i.PullRequestCommit.Commit.Author.User.Login, i.PullRequestCommit.Commit.CommittedDate}
+		return timelineItem{i.PullRequestCommit.Commit.Author.User.Login, i.PullRequestCommit.Commit.CommittedDate}
+	case "ReopenedEvent":
+		return timelineItem{i.ReopenedEvent.Actor.Login, i.ReopenedEvent.CreatedAt}
+	case "UnlabeledEvent":
+		return timelineItem{i.UnlabeledEvent.Actor.Login, i.UnlabeledEvent.CreatedAt}
 	}
-	return i.activityIssueItem.activity()
+	// Not expected given the queried item types. An unknown login counts as
+	// activity, so a pull request is never treated as more inactive than it is.
+	return timelineItem{}
 }
 
-type activityPageInfo struct {
-	HasNextPage bool
+type prReview struct {
+	Author      timelineActor
+	SubmittedAt time.Time
 }
 
+func (r prReview) asTimelineItem() timelineItem {
+	return timelineItem{r.Author.Login, r.SubmittedAt}
+}
+
+// prTimeline is the activity on a pull request.
+//
 // The timeline items are limited to those since $since, the start of the
 // --updated window. For commits, GitHub uses the commit date, which a rebase
 // updates too.
-type activityPullRequest struct {
+//
+// Reviews are read separately, as a reply in a review thread creates a review
+// that GitHub leaves out of timelineItems. reviews cannot be limited by time,
+// so the latest ones are read instead.
+type prTimeline struct {
 	ID            string
 	TimelineItems struct {
-		PageInfo activityPageInfo
-		Nodes    []activityPullRequestItem
-	} `graphql:"timelineItems(since: $since, first: 100, itemTypes: [ISSUE_COMMENT, PULL_REQUEST_REVIEW, PULL_REQUEST_COMMIT])"`
+		PageInfo struct {
+			HasNextPage bool
+		}
+		Nodes []prTimelineItem
+	} `graphql:"timelineItems(since: $since, first: 100, itemTypes: [ISSUE_COMMENT, PULL_REQUEST_COMMIT, REOPENED_EVENT, UNLABELED_EVENT])"`
+	Reviews struct {
+		PageInfo struct {
+			HasPreviousPage bool
+		}
+		Nodes []prReview
+	} `graphql:"reviews(last: 100)"`
 }
 
-type activityIssue struct {
-	ID            string
-	TimelineItems struct {
-		PageInfo activityPageInfo
-		Nodes    []activityIssueItem
-	} `graphql:"timelineItems(since: $since, first: 100, itemTypes: [ISSUE_COMMENT])"`
+type timelineQueryNode struct {
+	PullRequest prTimeline `graphql:"... on PullRequest"`
 }
 
-type activityNode struct {
-	Typename    string              `graphql:"__typename"`
-	PullRequest activityPullRequest `graphql:"... on PullRequest"`
-	Issue       activityIssue       `graphql:"... on Issue"`
+type timelineQuery struct {
+	Nodes []timelineQueryNode `graphql:"nodes(ids: $ids)"`
 }
 
-// activity is a single timeline item: who did it and when.
-type activity struct {
+// timelineItem is a single piece of activity: who did it and when.
+type timelineItem struct {
 	login string
 	at    time.Time
 }
 
-// timeline is the activity on an issue or pull request within the --updated window.
+// timeline is the activity on a pull request since the start of the --updated
+// window.
 type timeline struct {
 	id string
 	// items holds the activity, truncated if there is more.
-	items     []activity
+	items     []timelineItem
 	truncated bool
 }
 
-func newTimeline[T interface{ activity() activity }](id string, page activityPageInfo, nodes []T) timeline {
-	t := timeline{id: id, truncated: page.HasNextPage}
-	for _, n := range nodes {
-		t.items = append(t.items, n.activity())
+// asTimeline returns the activity on the pull request since since.
+func (n timelineQueryNode) asTimeline(since time.Time) timeline {
+	pr := n.PullRequest
+	t := timeline{id: pr.ID, truncated: pr.TimelineItems.PageInfo.HasNextPage}
+	for _, i := range pr.TimelineItems.Nodes {
+		t.items = append(t.items, i.asTimelineItem())
+	}
+	for _, r := range pr.Reviews.Nodes {
+		if !r.SubmittedAt.Before(since) {
+			t.items = append(t.items, r.asTimelineItem())
+		}
+	}
+	// Reviews are oldest first. If even the oldest one read is within the
+	// window, there may be more.
+	if reviews := pr.Reviews.Nodes; pr.Reviews.PageInfo.HasPreviousPage && len(reviews) > 0 && !reviews[0].SubmittedAt.Before(since) {
+		t.truncated = true
 	}
 	return t
 }
 
-func (n activityNode) timeline() timeline {
-	if n.Typename == "PullRequest" {
-		return newTimeline(n.PullRequest.ID, n.PullRequest.TimelineItems.PageInfo, n.PullRequest.TimelineItems.Nodes)
-	}
-	return newTimeline(n.Issue.ID, n.Issue.TimelineItems.PageInfo, n.Issue.TimelineItems.Nodes)
-}
-
-type activityQuery struct {
-	Nodes []activityNode `graphql:"nodes(ids: $ids)"`
-}
-
-// active returns whether t has activity by anyone but f.ignored.
-func (f activityFilter) active(t timeline) bool {
-	for _, a := range t.items {
-		if !f.ignored[normalizeLogin(a.login)] {
+// considersActive returns whether t has activity by anyone but f.ignoredLogins.
+func (f activityFilter) considersActive(t timeline) bool {
+	for _, i := range t.items {
+		if !f.ignoredLogins.Has(normalizeLogin(i.login)) {
 			return true
 		}
 	}
-	// Everything fetched was ignored activity, but there may be more. Treat
-	// the issue as active so that it is never treated as more inactive than
-	// it is.
+	// Everything read was ignored activity, but there may be more. Consider
+	// the pull request active so that it is never treated as more inactive
+	// than it is.
 	return t.truncated
 }
 
-// inactive returns the issues that have had no counted activity for at least
-// f.minInactive.
-func (f activityFilter) inactive(c client, issues []github.Issue) (map[string]bool, error) {
+// inactiveIssueIDs returns the node IDs of the pull requests that have had no
+// counted activity for at least f.inactivityWindow.
+func (f activityFilter) inactiveIssueIDs(c client, issues []github.Issue) (sets.Set[string], error) {
 	ids := make([]githubql.ID, 0, len(issues))
 	for _, i := range issues {
 		ids = append(ids, githubql.ID(i.NodeID))
 	}
+	since := f.now.Add(-f.inactivityWindow)
 	vars := map[string]interface{}{
 		"ids":   ids,
-		"since": githubql.DateTime{Time: f.now.Add(-f.minInactive)},
+		"since": githubql.DateTime{Time: since},
 	}
-	var q activityQuery
+	var q timelineQuery
 	if err := c.QueryWithGitHubAppsSupport(context.Background(), &q, vars, ""); err != nil {
 		return nil, err
 	}
-	inactive := map[string]bool{}
+	inactive := sets.New[string]()
 	for _, n := range q.Nodes {
-		if t := n.timeline(); !f.active(t) {
-			inactive[t.id] = true
+		if t := n.asTimeline(since); !f.considersActive(t) {
+			inactive.Insert(t.id)
 		}
 	}
 	return inactive, nil
@@ -417,8 +449,11 @@ func main() {
 	if o.dedupe != dedupeNone && o.dedupe != dedupeLatest && o.dedupe != dedupeAny {
 		log.Fatalf("invalid --dedupe %q, must be %q, %q or %q", o.dedupe, dedupeNone, dedupeLatest, dedupeAny)
 	}
-	activity := newActivityFilter(o.ignoreActivityFrom, o.updated, time.Now())
-	if activity.enabled() && o.updated <= 0 {
+	activityFilter, err := newActivityFilter(o.ignoreActivityFrom, o.updated, time.Now())
+	if err != nil {
+		log.Fatalf("invalid --ignore-activity-from: %v", err)
+	}
+	if activityFilter.enabled() && o.updated <= 0 {
 		log.Fatal("--ignore-activity-from requires --updated")
 	}
 
@@ -426,7 +461,6 @@ func main() {
 		log.Fatalf("Error starting secrets agent: %v", err)
 	}
 
-	var err error
 	for _, ep := range o.endpoint.Strings() {
 		_, err = url.ParseRequestURI(ep)
 		if err != nil {
@@ -444,7 +478,7 @@ func main() {
 		log.Fatalf("Failed to construct GitHub client: %v", err)
 	}
 
-	query, err := makeQuery(o.query, o.includeArchived, o.includeClosed, o.includeLocked, o.updated, activity.enabled())
+	query, err := makeQuery(o.query, o.includeArchived, o.includeClosed, o.includeLocked, o.updated, activityFilter)
 	if err != nil {
 		log.Fatalf("Bad query %q: %v", o.query, err)
 	}
@@ -455,7 +489,7 @@ func main() {
 		asc = true
 	}
 	commenter := makeCommenter(o.comment, o.useTemplate)
-	if err := run(c, query, sort, asc, o.random, commenter, o.ceiling, o.dedupe, activity); err != nil {
+	if err := run(c, query, sort, asc, o.random, commenter, o.ceiling, o.dedupe, activityFilter); err != nil {
 		log.Fatalf("Failed run: %v", err)
 	}
 }
@@ -474,7 +508,7 @@ func makeCommenter(comment string, useTemplate bool) func(meta) (string, error) 
 	}
 }
 
-func run(c client, query, sort string, asc, random bool, commenter func(meta) (string, error), ceiling int, dedupe string, activity activityFilter) error {
+func run(c client, query, sort string, asc, random bool, commenter func(meta) (string, error), ceiling int, dedupe string, activityFilter activityFilter) error {
 	log.Printf("Searching: %s", query)
 	issues, err := c.FindIssues(query, sort, asc)
 	if err != nil {
@@ -489,27 +523,27 @@ func run(c client, query, sort string, asc, random bool, commenter func(meta) (s
 
 	}
 	acted := 0
-	var inactive map[string]bool
+	var inactiveIssueIDs sets.Set[string]
 	var lookupErr error
 	for n, i := range issues {
 		if ceiling > 0 && acted == ceiling {
 			log.Printf("Stopping at --ceiling=%d of %d results", acted, len(issues))
 			break
 		}
-		if activity.enabled() {
+		if activityFilter.enabled() {
 			if n%activityBatchSize == 0 {
 				batch := issues[n:min(n+activityBatchSize, len(issues))]
-				if inactive, lookupErr = activity.inactive(c, batch); lookupErr != nil {
+				if inactiveIssueIDs, lookupErr = activityFilter.inactiveIssueIDs(c, batch); lookupErr != nil {
 					// Skip the batch rather than stop, so that one failing
 					// batch does not keep the rest from being processed.
-					msg := fmt.Sprintf("Failed to look up activity of %d issues from %s: %v", len(batch), i.HTMLURL, lookupErr)
+					msg := fmt.Sprintf("Failed to look up activity of %d pull requests from %s: %v", len(batch), i.HTMLURL, lookupErr)
 					log.Print(msg)
 					problems = append(problems, msg)
 				}
 			}
-			if !inactive[i.NodeID] {
+			if !inactiveIssueIDs.Has(i.NodeID) {
 				if lookupErr == nil {
-					log.Printf("Skipping %s: active within --updated=%s, ignoring activity by --ignore-activity-from", i.HTMLURL, activity.minInactive)
+					log.Printf("Skipping %s: active within --updated=%s, ignoring activity by --ignore-activity-from", i.HTMLURL, activityFilter.inactivityWindow)
 				}
 				continue
 			}
