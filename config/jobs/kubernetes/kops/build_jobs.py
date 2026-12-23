@@ -511,6 +511,53 @@ def generate_misc():
                    alert_email="kubernetes-sig-storage-test-failures@googlegroups.com",
                    alert_num_failures=10),
 
+        # [sig-network, @aojea] Experimental jobs for KEP-6313 (NetworkIsolatedPods)
+        # beta CNI compatibility (Cilium and Calico) using a pinned containerd main
+        # build containing containerd/containerd#14265 (POD_NETWORK_ISOLATED).
+        # Pin a commit already superseded on main; ci-containerd-build overwrites
+        # the current HEAD tarball in place every 12h with a new sha256.
+        build_test(name_override="kops-aws-sig-network-isolated-cilium",
+                   cloud="aws",
+                   distro="u2404",
+                   networking="cilium",
+                   k8s_version="ci",
+                   kops_channel="alpha",
+                   kubernetes_feature_gates="NetworkIsolatedPods=true",
+                   extra_flags=[
+                       "--set=cluster.spec.containerd.version=2.4.0-496-g4480c2277",
+                       "--set=cluster.spec.containerd.runc.version=1.5.1",
+                       "--set=cluster.spec.containerd.packages.urlAmd64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-amd64.tar.gz",
+                       "--set=cluster.spec.containerd.packages.hashAmd64=4421089b00753f1e2c990a0bf9e11805bd49bb9fb51dabb2a9df63b022681630",
+                       "--set=cluster.spec.containerd.packages.urlArm64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-arm64.tar.gz",
+                       "--set=cluster.spec.containerd.packages.hashArm64=9ef53f921831b9daaca2978371b3f5cf630234a43887059308d300ff7d09dd9c",
+                   ],
+                   focus_regex=r"\[sig-network\]",
+                   skip_regex=r"\[Slow\]|\[Serial\]|\[Disruptive\]|\[Flaky\]|LoadBalancer|IPv6|PerformanceDNS|NetworkingPerformance|SCTP|Ingress|KubeProxy|LocalhostNodePorts|NoSNAT|Traffic.Distribution|Topology.Hints",
+                   test_timeout_minutes=120,
+                   runs_per_day=3,
+                   extra_dashboards=['kops-misc', 'kops-network-plugins']),
+
+        build_test(name_override="kops-aws-sig-network-isolated-calico",
+                   cloud="aws",
+                   distro="u2404",
+                   networking="calico",
+                   k8s_version="ci",
+                   kops_channel="alpha",
+                   kubernetes_feature_gates="NetworkIsolatedPods=true",
+                   extra_flags=[
+                       "--set=cluster.spec.containerd.version=2.4.0-496-g4480c2277",
+                       "--set=cluster.spec.containerd.runc.version=1.5.1",
+                       "--set=cluster.spec.containerd.packages.urlAmd64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-amd64.tar.gz",
+                       "--set=cluster.spec.containerd.packages.hashAmd64=4421089b00753f1e2c990a0bf9e11805bd49bb9fb51dabb2a9df63b022681630",
+                       "--set=cluster.spec.containerd.packages.urlArm64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-arm64.tar.gz",
+                       "--set=cluster.spec.containerd.packages.hashArm64=9ef53f921831b9daaca2978371b3f5cf630234a43887059308d300ff7d09dd9c",
+                   ],
+                   focus_regex=r"\[sig-network\]",
+                   skip_regex=r"\[Slow\]|\[Serial\]|\[Disruptive\]|\[Flaky\]|LoadBalancer|IPv6|PerformanceDNS|NetworkingPerformance|SCTP|Ingress|KubeProxy|LocalhostNodePorts|NoSNAT|Traffic.Distribution|Topology.Hints",
+                   test_timeout_minutes=120,
+                   runs_per_day=3,
+                   extra_dashboards=['kops-misc', 'kops-network-plugins']),
+
         # test kube-up to kops jobs migration
         build_test(name_override="ci-kubernetes-kops-cos-gce-canary",
                    cloud="gce",
