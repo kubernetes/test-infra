@@ -645,6 +645,15 @@ branch-protection:
         hydrophone:
           exclude:
             - "^dependencies/" # don't protect branches created by github action that updates dependencies
+        in-memory-node-liveness-detector:
+          required_status_checks:
+            contexts:
+            # Must match the job names in the repo's .github/workflows/ci.yaml.
+            - Container Image Build
+            - Integration Tests
+            - Lint
+            - Unit Tests & Build
+            - Verify
         kernel-module-management:
           required_status_checks:
             contexts:
@@ -983,6 +992,8 @@ tide:
           cluster-api-provider-kubevirt:
             from-branch-protection: true
           cluster-api-provider-vsphere:
+            from-branch-protection: true
+          in-memory-node-liveness-detector:
             from-branch-protection: true
           karpenter:
             # kind e2e presubmit checks are informational (kubernetes-sigs/karpenter#3632)
