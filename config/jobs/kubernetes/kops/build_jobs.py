@@ -516,6 +516,9 @@ def generate_misc():
         # build containing containerd/containerd#14265 (POD_NETWORK_ISOLATED).
         # Pin a commit already superseded on main; ci-containerd-build overwrites
         # the current HEAD tarball in place every 12h with a new sha256.
+        # Pin --control-plane-size and --node-size to amd64 types because
+        # kubetest2-kops checks strings.Contains(CreateArgs, "arm64"), which
+        # matches the urlArm64 containerd tarball URL and defaults to c6g.large.
         build_test(name_override="kops-aws-sig-network-isolated-cilium",
                    cloud="aws",
                    distro="u2404",
@@ -524,6 +527,8 @@ def generate_misc():
                    kops_channel="alpha",
                    kubernetes_feature_gates="NetworkIsolatedPods=true",
                    extra_flags=[
+                       "--control-plane-size=c5.large",
+                       "--node-size=t3.large",
                        "--set=cluster.spec.containerd.version=2.4.0-496-g4480c2277",
                        "--set=cluster.spec.containerd.runc.version=1.5.1",
                        "--set=cluster.spec.containerd.packages.urlAmd64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-amd64.tar.gz",
@@ -545,6 +550,8 @@ def generate_misc():
                    kops_channel="alpha",
                    kubernetes_feature_gates="NetworkIsolatedPods=true",
                    extra_flags=[
+                       "--control-plane-size=c5.large",
+                       "--node-size=t3.large",
                        "--set=cluster.spec.containerd.version=2.4.0-496-g4480c2277",
                        "--set=cluster.spec.containerd.runc.version=1.5.1",
                        "--set=cluster.spec.containerd.packages.urlAmd64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-amd64.tar.gz",
