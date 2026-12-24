@@ -1,0 +1,13 @@
+CONTAINERD_TEST: 'true'
+CONTAINERD_LOG_LEVEL: 'debug'
+CONTAINERD_DEPLOY_PATH: 'k8s-staging-cri-tools/containerd/main'
+CONTAINERD_PKG_PREFIX: 'containerd-cni'
+
+CONTAINERD_EXTRA_RUNTIME_HANDLER: 'test-handler'
+CONTAINERD_EXTRA_RUNTIME_OPTIONS: |
+  BinaryName = "/home/containerd/usr/local/sbin/runc"
+CONTAINERD_SYSTEMD_CGROUP: 'true'
+CONTAINERD_RUNTIME_HANDLER_CONFIG: |
+  runtime_path = "/home/containerd/usr/local/bin/containerd-shim-sandboxed-runc-v2"
+  sandboxer = "shim"
+  disable_pause_image_pull = true
