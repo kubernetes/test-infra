@@ -525,7 +525,7 @@ def generate_misc():
                    networking="cilium",
                    k8s_version="ci",
                    kops_channel="alpha",
-                   kubernetes_feature_gates="NetworkIsolatedPods=true",
+                   kubernetes_feature_gates="NetworkIsolatedPods",
                    extra_flags=[
                        "--control-plane-size=c5.large",
                        "--node-size=t3.large",
@@ -548,7 +548,7 @@ def generate_misc():
                    networking="calico",
                    k8s_version="ci",
                    kops_channel="alpha",
-                   kubernetes_feature_gates="NetworkIsolatedPods=true",
+                   kubernetes_feature_gates="NetworkIsolatedPods",
                    extra_flags=[
                        "--control-plane-size=c5.large",
                        "--node-size=t3.large",

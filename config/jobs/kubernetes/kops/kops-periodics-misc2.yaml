@@ -1577,7 +1577,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120' --channel=alpha --networking=cilium --control-plane-size=c5.large --node-size=t3.large --set=cluster.spec.containerd.version=2.4.0-496-g4480c2277 --set=cluster.spec.containerd.runc.version=1.5.1 --set=cluster.spec.containerd.packages.urlAmd64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-amd64.tar.gz --set=cluster.spec.containerd.packages.hashAmd64=4421089b00753f1e2c990a0bf9e11805bd49bb9fb51dabb2a9df63b022681630 --set=cluster.spec.containerd.packages.urlArm64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-arm64.tar.gz --set=cluster.spec.containerd.packages.hashArm64=9ef53f921831b9daaca2978371b3f5cf630234a43887059308d300ff7d09dd9c" \
-          --kubernetes-feature-gates=NetworkIsolatedPods=true \
+          --kubernetes-feature-gates=NetworkIsolatedPods \
           --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest.txt \
           --test=kops \
@@ -1641,7 +1641,7 @@ periodics:
           --up --down \
           --cloud-provider=aws \
           --create-args="--image='099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120' --channel=alpha --networking=calico --control-plane-size=c5.large --node-size=t3.large --set=cluster.spec.containerd.version=2.4.0-496-g4480c2277 --set=cluster.spec.containerd.runc.version=1.5.1 --set=cluster.spec.containerd.packages.urlAmd64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-amd64.tar.gz --set=cluster.spec.containerd.packages.hashAmd64=4421089b00753f1e2c990a0bf9e11805bd49bb9fb51dabb2a9df63b022681630 --set=cluster.spec.containerd.packages.urlArm64=https://storage.googleapis.com/k8s-staging-cri-tools/containerd/main/containerd-cni-2.4.0-496-g4480c2277.linux-arm64.tar.gz --set=cluster.spec.containerd.packages.hashArm64=9ef53f921831b9daaca2978371b3f5cf630234a43887059308d300ff7d09dd9c" \
-          --kubernetes-feature-gates=NetworkIsolatedPods=true \
+          --kubernetes-feature-gates=NetworkIsolatedPods \
           --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci.txt \
           --kubernetes-version=https://dl.k8s.io/ci/latest.txt \
           --test=kops \
