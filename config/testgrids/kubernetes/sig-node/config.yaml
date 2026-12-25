@@ -98,6 +98,9 @@ dashboards:
     - name: ci-containerd-node-e2e-ec2
       test_group_name: ci-containerd-node-e2e-ec2
       base_options: width=10
+    - name: ci-containerd-node-e2e-pauseless-ec2
+      test_group_name: ci-containerd-node-e2e-pauseless-ec2
+      base_options: width=10
     - name: ci-kubernetes-node-arm64-e2e-containerd-ec2
       test_group_name: ci-kubernetes-node-arm64-e2e-containerd-ec2
       base_options: width=10
