@@ -422,6 +422,7 @@ blockades:
 blunderbuss:
   max_request_count: 2
   use_status_availability: true
+  ignore_drafts: true
 
 cat:
   key_path: /etc/cat-api/api-key
