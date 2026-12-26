@@ -25,6 +25,7 @@ extraFiles:
   - "config/jobs/kubernetes-csi/gen-jobs.sh"
   - "config/jobs/README.md"
   - ".ko.yaml"
+  - "config/jobs/kubernetes-sigs/agent-sandbox/generate_jobs.py"
 targetVersion: "latest"
 prefixes:
   - name: "Boskos"
