@@ -1,0 +1,117 @@
+presubmits:
+  kubernetes/kubernetes:
+  - name: pull-kubernetes-e2e-kubeadm-kinder-regression
+    cluster: eks-prow-build-cluster
+    decorate: true
+    optional: true
+    always_run: false
+    branches:
+    - ^master$
+    path_alias: k8s.io/kubernetes
+    labels:
+      preset-dind-enabled: "true"
+      preset-kind-volume-mounts: "true"
+    annotations:
+      testgrid-dashboards: sig-cluster-lifecycle-kubeadm
+      testgrid-tab-name: pull-kubernetes-kinder-regression
+      description: "OWNER: sig-cluster-lifecycle (kinder); Run the kubeadm regression suite from kubernetes/kubernetes."
+    decoration_config:
+      timeout: 90m
+    extra_refs:
+    - org: kubernetes
+      repo: kubeadm
+      base_ref: main
+      path_alias: k8s.io/kubeadm
+    spec:
+      containers:
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+        command:
+        - runner.sh
+        - ../kubeadm/kinder/ci/kinder-regression.sh
+        securityContext:
+          privileged: true
+        resources:
+          requests:
+            cpu: 2000m
+            memory: 9000Mi
+          limits:
+            cpu: 2000m
+            memory: 9000Mi
+
+  kubernetes/kubeadm:
+  - name: pull-kubeadm-kinder-regression
+    cluster: eks-prow-build-cluster
+    decorate: true
+    optional: true
+    always_run: false
+    branches:
+    - ^main$
+    path_alias: k8s.io/kubeadm
+    labels:
+      preset-dind-enabled: "true"
+      preset-kind-volume-mounts: "true"
+    annotations:
+      testgrid-dashboards: sig-cluster-lifecycle-kubeadm
+      testgrid-tab-name: pull-kubeadm-repo-kinder-regression
+      description: "OWNER: sig-cluster-lifecycle (kinder); Run the kubeadm regression suite from kubernetes/kubernetes."
+    decoration_config:
+      timeout: 90m
+    extra_refs:
+    - org: kubernetes
+      repo: kubernetes
+      base_ref: master
+      path_alias: k8s.io/kubernetes
+    spec:
+      containers:
+      - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+        command:
+        - runner.sh
+        - ../kubeadm/kinder/ci/kinder-regression.sh
+        securityContext:
+          privileged: true
+        resources:
+          requests:
+            cpu: 2000m
+            memory: 9000Mi
+          limits:
+            cpu: 2000m
+            memory: 9000Mi
+
+periodics:
+- name: ci-kubernetes-e2e-kubeadm-kinder-regression
+  cluster: eks-prow-build-cluster
+  decorate: true
+  interval: 24h
+  labels:
+    preset-dind-enabled: "true"
+    preset-kind-volume-mounts: "true"
+  annotations:
+    testgrid-dashboards: sig-cluster-lifecycle-kubeadm
+    testgrid-tab-name: ci-kubeadm-kinder-regression
+    description: "OWNER: sig-cluster-lifecycle (kinder); Run the kubeadm regression suite from kubernetes/kubernetes."
+  decoration_config:
+    timeout: 90m
+  extra_refs:
+  - org: kubernetes
+    repo: kubernetes
+    base_ref: master
+    path_alias: k8s.io/kubernetes
+  - org: kubernetes
+    repo: kubeadm
+    base_ref: main
+    path_alias: k8s.io/kubeadm
+  spec:
+    containers:
+    - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261116-33c2327245-master
+      command:
+      - runner.sh
+      - ../kubeadm/kinder/ci/kinder-regression.sh
+      securityContext:
+        privileged: true
+      resources:
+        requests:
+          cpu: 2000m
+          memory: 9000Mi
+        limits:
+          cpu: 2000m
+          memory: 9000Mi
