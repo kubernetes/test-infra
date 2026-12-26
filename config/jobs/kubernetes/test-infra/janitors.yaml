@@ -20,6 +20,7 @@ periodics:
       - --enable-target-group-clean=true
       - --clean-ecr-repositories=aws-ebs-csi-driver
       - --enable-s3-files-clean=true
+      - --disable-cloudformation-termination-protection=true
       image: gcr.io/k8s-staging-boskos/aws-janitor:v20261212-06a8218
       resources:
         requests:
