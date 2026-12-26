@@ -36,8 +36,10 @@ nodes:
     nodeRegistration:
       kubeletExtraArgs:
         feature-gates: "DynamicResourceAllocation=true"
-  {{- range $gpu := until numGPUs }}
+  # One mount per GPU under a single extraMounts key: repeating the key inside
+  # the range leaves only the last GPU visible to the worker.
   extraMounts:
+  {{- range $gpu := until numGPUs }}
   - hostPath: /dev/null
     containerPath: /var/run/nvidia-container-devices/{{ $gpu }}
   {{- end }}
