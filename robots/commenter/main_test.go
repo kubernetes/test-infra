@@ -17,6 +17,7 @@ limitations under the License.
 package main
 
 import (
+	"context"
 	"errors"
 	"flag"
 	"fmt"
@@ -27,6 +28,9 @@ import (
 	"testing"
 	"time"
 
+	githubql "github.com/shurcooL/githubv4"
+
+	"k8s.io/apimachinery/pkg/util/sets"
 	"sigs.k8s.io/prow/pkg/github"
 )
 
@@ -122,6 +126,7 @@ func TestMakeQuery(t *testing.T) {
 		closed     bool
 		locked     bool
 		dur        time.Duration
+		ignore     []string
 		expected   []string
 		unexpected []string
 		err        bool
@@ -158,6 +163,28 @@ func TestMakeQuery(t *testing.T) {
 			query:    "hello",
 			dur:      1 * time.Hour,
 			expected: []string{"hello", "updated:<"},
+		},
+		{
+			name:       "duration with ignored activity filters on creation",
+			query:      "hello is:pr",
+			dur:        1 * time.Hour,
+			ignore:     []string{"bot"},
+			expected:   []string{"hello is:pr", "created:<="},
+			unexpected: []string{"updated:"},
+		},
+		{
+			name:   "ignored activity without is:pr errors",
+			query:  "hello",
+			dur:    1 * time.Hour,
+			ignore: []string{"bot"},
+			err:    true,
+		},
+		{
+			name:   "ignored activity with is:private but not is:pr errors",
+			query:  "hello is:private",
+			dur:    1 * time.Hour,
+			ignore: []string{"bot"},
+			err:    true,
 		},
 		{
 			name:       "weird characters not escaped",
@@ -206,7 +233,7 @@ func TestMakeQuery(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		actual, err := makeQuery(tc.query, tc.archived, tc.closed, tc.locked, tc.dur)
+		actual, err := makeQuery(tc.query, tc.archived, tc.closed, tc.locked, tc.dur, activityFilter{ignoredLogins: sets.New(tc.ignore...)})
 		if err != nil && !tc.err {
 			t.Errorf("%s: unexpected error: %v", tc.name, err)
 		} else if err == nil && tc.err {
@@ -227,6 +254,7 @@ func TestMakeQuery(t *testing.T) {
 
 func makeIssue(owner, repo string, number int, title string) github.Issue {
 	return github.Issue{
+		NodeID:  fmt.Sprintf("%s/%s#%d", owner, repo, number),
 		HTMLURL: fmt.Sprintf("fake://localhost/%s/%s/pull/%d", owner, repo, number),
 		Title:   title,
 	}
@@ -237,6 +265,12 @@ type fakeClient struct {
 	issues   []github.Issue
 	// existingComments maps an issue number to the comments already on it.
 	existingComments map[int][]github.IssueComment
+	// nodes maps a pull request node ID to the activity GraphQL returns for it.
+	nodes map[string]timelineQueryNode
+	// queries records the node IDs of each GraphQL query.
+	queries [][]string
+	// since records the $since of each GraphQL query.
+	since []time.Time
 }
 
 // Fakes Creating a client, using the same signature as github.Client
@@ -254,6 +288,29 @@ func (c *fakeClient) ListIssueComments(owner, repo string, number int) ([]github
 		return nil, errors.New("list error")
 	}
 	return c.existingComments[number], nil
+}
+
+// Fakes a GraphQL query, using the same signature as github.Client
+func (c *fakeClient) QueryWithGitHubAppsSupport(_ context.Context, q interface{}, vars map[string]interface{}, _ string) error {
+	tq, ok := q.(*timelineQuery)
+	if !ok {
+		return fmt.Errorf("unexpected query %T", q)
+	}
+	ids := []string{}
+	for _, id := range vars["ids"].([]githubql.ID) {
+		ids = append(ids, id.(string))
+	}
+	c.queries = append(c.queries, ids)
+	c.since = append(c.since, vars["since"].(githubql.DateTime).Time)
+	for _, id := range ids {
+		if strings.Contains(id, "query-error") {
+			return errors.New("query error")
+		}
+		if n, ok := c.nodes[id]; ok {
+			tq.Nodes = append(tq.Nodes, n)
+		}
+	}
+	return nil
 }
 
 // Fakes searching for issues, using the same signature as github.Client
@@ -436,7 +493,7 @@ func TestRun(t *testing.T) {
 		}
 		ignoreSorting := ""
 		ignoreOrder := false
-		err := run(&tc.client, tc.query, ignoreSorting, ignoreOrder, false, makeCommenter(tc.comment, tc.template), tc.ceiling, tc.dedupe)
+		err := run(&tc.client, tc.query, ignoreSorting, ignoreOrder, false, makeCommenter(tc.comment, tc.template), tc.ceiling, tc.dedupe, activityFilter{})
 		if tc.err && err == nil {
 			t.Errorf("%s: failed to received an error", tc.name)
 			continue
@@ -502,7 +559,7 @@ func TestRunCeiling(t *testing.T) {
 				if ceiling > 0 && ceiling < len(want) {
 					want = want[:ceiling]
 				}
-				if err := run(&c, "dup", "", false, false, makeCommenter("found you", false), ceiling, tc.dedupe); err != nil {
+				if err := run(&c, "dup", "", false, false, makeCommenter("found you", false), ceiling, tc.dedupe, activityFilter{}); err != nil {
 					t.Fatalf("run: %v", err)
 				}
 				if !reflect.DeepEqual(c.comments, want) {
@@ -564,4 +621,371 @@ func TestMakeCommenter(t *testing.T) {
 			t.Errorf("%s: failed to raise an exception", tc.name)
 		}
 	}
+}
+
+var activityNow = time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)
+
+func daysAgo(d int) time.Time {
+	return activityNow.Add(-time.Duration(d) * 24 * time.Hour)
+}
+
+func commentItem(login string, at time.Time) prTimelineItem {
+	i := prTimelineItem{Typename: "IssueComment"}
+	i.IssueComment.Author.Login = login
+	i.IssueComment.CreatedAt = at
+	return i
+}
+
+func review(login string, at time.Time) prReview {
+	return prReview{Author: timelineActor{Login: login}, SubmittedAt: at}
+}
+
+// prNode returns a pull request whose timeline within the --updated window is items.
+func prNode(id string, truncated bool, items ...prTimelineItem) timelineQueryNode {
+	var n timelineQueryNode
+	n.PullRequest.ID = id
+	n.PullRequest.TimelineItems.PageInfo.HasNextPage = truncated
+	n.PullRequest.TimelineItems.Nodes = items
+	return n
+}
+
+// withReviews sets the latest reviews of the pull request, oldest first.
+func withReviews(n timelineQueryNode, hasPrevious bool, reviews ...prReview) timelineQueryNode {
+	n.PullRequest.Reviews.PageInfo.HasPreviousPage = hasPrevious
+	n.PullRequest.Reviews.Nodes = reviews
+	return n
+}
+
+func TestNewActivityFilter(t *testing.T) {
+	cases := []struct {
+		name    string
+		logins  string
+		enabled bool
+		ignored []string
+		counted []string
+		err     bool
+	}{
+		{
+			name: "empty disables the filter",
+		},
+		{
+			name:   "only separators disables the filter",
+			logins: " , ,",
+		},
+		{
+			name:    "logins are case insensitive and trimmed",
+			logins:  " K8s-CI-Robot ,netlify",
+			enabled: true,
+			ignored: []string{"k8s-ci-robot", "NETLIFY"},
+			counted: []string{"k8s-triage-robot", "someone"},
+		},
+		{
+			name:    "GitHub Apps match with and without the [bot] suffix",
+			logins:  "kubernetes-prow[bot],netlify",
+			enabled: true,
+			ignored: []string{"kubernetes-prow", "kubernetes-prow[bot]", "netlify[bot]"},
+			counted: []string{"kubernetes"},
+		},
+		{
+			name:   "a login that normalizes to empty errors",
+			logins: "k8s-ci-robot,[bot]",
+			err:    true,
+		},
+		{
+			name:   "@ alone errors",
+			logins: "@",
+			err:    true,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			f, err := newActivityFilter(tc.logins, time.Hour, activityNow)
+			if gotErr := err != nil; gotErr != tc.err {
+				t.Fatalf("newActivityFilter() error = %v, want error %t", err, tc.err)
+			}
+			if got := f.enabled(); got != tc.enabled {
+				t.Errorf("enabled() = %t, want %t", got, tc.enabled)
+			}
+			for _, l := range tc.ignored {
+				if !f.ignoredLogins.Has(normalizeLogin(l)) {
+					t.Errorf("%q is not ignored", l)
+				}
+			}
+			for _, l := range tc.counted {
+				if f.ignoredLogins.Has(normalizeLogin(l)) {
+					t.Errorf("%q is ignored", l)
+				}
+			}
+		})
+	}
+}
+
+func TestAsTimeline(t *testing.T) {
+	since := daysAgo(30)
+
+	commit := prTimelineItem{Typename: "PullRequestCommit"}
+	commit.PullRequestCommit.Commit.Author.User.Login = "author"
+	commit.PullRequestCommit.Commit.CommittedDate = daysAgo(5)
+	reopened := prTimelineItem{Typename: "ReopenedEvent", ReopenedEvent: timelineEvent{Actor: timelineActor{Login: "reopener"}, CreatedAt: daysAgo(4)}}
+	unlabeled := prTimelineItem{Typename: "UnlabeledEvent", UnlabeledEvent: timelineEvent{Actor: timelineActor{Login: "unlabeler"}, CreatedAt: daysAgo(3)}}
+
+	cases := []struct {
+		name string
+		node timelineQueryNode
+		want timeline
+	}{
+		{
+			name: "timeline items",
+			node: prNode("pr", true,
+				commentItem("commenter", daysAgo(9)),
+				commit,
+				reopened,
+				unlabeled,
+				// Unexpected item types count as activity by an unknown login.
+				prTimelineItem{Typename: "LabeledEvent"},
+			),
+			want: timeline{
+				id: "pr",
+				items: []timelineItem{
+					{"commenter", daysAgo(9)},
+					{"author", daysAgo(5)},
+					{"reopener", daysAgo(4)},
+					{"unlabeler", daysAgo(3)},
+					{},
+				},
+				truncated: true,
+			},
+		},
+		{
+			name: "reviews before the window are left out",
+			node: withReviews(prNode("pr", false), false,
+				review("old", daysAgo(40)),
+				review("replier", daysAgo(2)),
+			),
+			want: timeline{
+				id:    "pr",
+				items: []timelineItem{{"replier", daysAgo(2)}},
+			},
+		},
+		{
+			name: "more reviews within the window truncate the timeline",
+			node: withReviews(prNode("pr", false), true,
+				review("k8s-ci-robot", daysAgo(10)),
+			),
+			want: timeline{
+				id:        "pr",
+				items:     []timelineItem{{"k8s-ci-robot", daysAgo(10)}},
+				truncated: true,
+			},
+		},
+		{
+			name: "more reviews before the window do not truncate the timeline",
+			node: withReviews(prNode("pr", false), true,
+				review("old", daysAgo(40)),
+				review("k8s-ci-robot", daysAgo(10)),
+			),
+			want: timeline{
+				id:    "pr",
+				items: []timelineItem{{"k8s-ci-robot", daysAgo(10)}},
+			},
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := tc.node.asTimeline(since); !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("asTimeline() = %+v, want %+v", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestConsidersActive(t *testing.T) {
+	f, err := newActivityFilter("k8s-ci-robot,kubernetes-prow[bot]", 30*24*time.Hour, activityNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		name string
+		t    timeline
+		want bool
+	}{
+		{
+			name: "no activity is inactive",
+		},
+		{
+			name: "counted activity is active",
+			t:    timeline{items: []timelineItem{{"author", daysAgo(20)}}},
+			want: true,
+		},
+		{
+			name: "counted activity followed by ignored activity is active",
+			t: timeline{items: []timelineItem{
+				{"author", daysAgo(20)},
+				{"k8s-ci-robot", daysAgo(10)},
+				{"kubernetes-prow", daysAgo(5)},
+			}},
+			want: true,
+		},
+		{
+			name: "only ignored activity is inactive",
+			t: timeline{items: []timelineItem{
+				{"k8s-ci-robot", daysAgo(20)},
+				{"kubernetes-prow", daysAgo(1)},
+			}},
+		},
+		{
+			name: "the triage robot counts so lifecycle steps are spaced out",
+			t: timeline{items: []timelineItem{
+				{"k8s-triage-robot", daysAgo(20)},
+				{"kubernetes-prow", daysAgo(20)},
+			}},
+			want: true,
+		},
+		{
+			name: "activity by an unknown login is active",
+			t:    timeline{items: []timelineItem{{}}},
+			want: true,
+		},
+		{
+			name: "only ignored activity in a truncated timeline is active",
+			t: timeline{truncated: true, items: []timelineItem{
+				{"k8s-ci-robot", daysAgo(20)},
+				{"k8s-ci-robot", daysAgo(1)},
+			}},
+			want: true,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := f.considersActive(tc.t); got != tc.want {
+				t.Errorf("considersActive() = %t, want %t", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestRunActivityFilter(t *testing.T) {
+	month := 30 * 24 * time.Hour
+	f, err := newActivityFilter("k8s-ci-robot", month, activityNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	issues := []github.Issue{
+		makeIssue("o", "r", 1, "old one"),
+		makeIssue("o", "r", 2, "old two"),
+		makeIssue("o", "r", 3, "old three"),
+		makeIssue("o", "r", 4, "old four"),
+		makeIssue("o", "r", 5, "old five"),
+		makeIssue("o", "r", 6, "old six"),
+	}
+	nodes := map[string]timelineQueryNode{
+		// Inactive, only bot activity.
+		"o/r#1": prNode("o/r#1", false, commentItem("k8s-ci-robot", daysAgo(1))),
+		// Active.
+		"o/r#2": prNode("o/r#2", false, commentItem("author", daysAgo(10))),
+		// Inactive, no activity.
+		"o/r#3": prNode("o/r#3", false),
+		// Skipped, not returned by GitHub.
+		// Active, a reply in a review thread.
+		"o/r#5": withReviews(prNode("o/r#5", false, commentItem("k8s-ci-robot", daysAgo(1))), true,
+			review("author", daysAgo(60)),
+			review("reviewer", daysAgo(2)),
+		),
+		// Inactive, the last review is before the window.
+		"o/r#6": withReviews(prNode("o/r#6", false), true, review("reviewer", daysAgo(31))),
+	}
+
+	cases := []struct {
+		name     string
+		ceiling  int
+		expected []int
+	}{
+		{name: "active pull requests are skipped", expected: []int{1, 3, 6}},
+		{name: "skipped pull requests do not count towards the ceiling", ceiling: 2, expected: []int{1, 3}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			c := fakeClient{issues: issues, nodes: nodes}
+			if err := run(&c, "old", "", false, false, makeCommenter("stale", false), tc.ceiling, dedupeNone, f); err != nil {
+				t.Fatalf("run: %v", err)
+			}
+			if !reflect.DeepEqual(c.comments, tc.expected) {
+				t.Errorf("commented on %v, want %v", c.comments, tc.expected)
+			}
+			for _, since := range c.since {
+				if want := daysAgo(30); !since.Equal(want) {
+					t.Errorf("queried since %s, want %s", since, want)
+				}
+			}
+		})
+	}
+
+	t.Run("activity is looked up in batches until the ceiling is reached", func(t *testing.T) {
+		many := []github.Issue{}
+		manyNodes := map[string]timelineQueryNode{}
+		for i := 0; i < 5*activityBatchSize; i++ {
+			issue := makeIssue("o", "r", i, "many "+strconv.Itoa(i))
+			many = append(many, issue)
+			// Only the last pull request of each batch is inactive.
+			if i%activityBatchSize == activityBatchSize-1 {
+				manyNodes[issue.NodeID] = prNode(issue.NodeID, false)
+			} else {
+				manyNodes[issue.NodeID] = prNode(issue.NodeID, false, commentItem("author", daysAgo(1)))
+			}
+		}
+		c := fakeClient{issues: many, nodes: manyNodes}
+		if err := run(&c, "many", "", false, false, makeCommenter("stale", false), 2, dedupeNone, f); err != nil {
+			t.Fatalf("run: %v", err)
+		}
+		if want := []int{activityBatchSize - 1, 2*activityBatchSize - 1}; !reflect.DeepEqual(c.comments, want) {
+			t.Errorf("commented on %v, want %v", c.comments, want)
+		}
+		if len(c.queries) != 2 || len(c.queries[0]) != activityBatchSize || len(c.queries[1]) != activityBatchSize {
+			t.Errorf("queried batches of %v, want 2 batches of %d", func() []int {
+				sizes := []int{}
+				for _, q := range c.queries {
+					sizes = append(sizes, len(q))
+				}
+				return sizes
+			}(), activityBatchSize)
+		}
+	})
+
+	t.Run("a failing batch is skipped and later batches are processed", func(t *testing.T) {
+		many := []github.Issue{}
+		manyNodes := map[string]timelineQueryNode{}
+		for i := 0; i < 2*activityBatchSize; i++ {
+			repo := "r"
+			if i == 0 {
+				repo = "query-error"
+			}
+			issue := makeIssue("o", repo, i, "many "+strconv.Itoa(i))
+			many = append(many, issue)
+			manyNodes[issue.NodeID] = prNode(issue.NodeID, false)
+		}
+		c := fakeClient{issues: many, nodes: manyNodes}
+		if err := run(&c, "many", "", false, false, makeCommenter("stale", false), 0, dedupeNone, f); err == nil {
+			t.Error("expected an error")
+		}
+		want := []int{}
+		for i := activityBatchSize; i < 2*activityBatchSize; i++ {
+			want = append(want, i)
+		}
+		if !reflect.DeepEqual(c.comments, want) {
+			t.Errorf("commented on %v, want %v", c.comments, want)
+		}
+	})
+
+	t.Run("disabled filter does not query", func(t *testing.T) {
+		c := fakeClient{issues: issues}
+		if err := run(&c, "old", "", false, false, makeCommenter("stale", false), 0, dedupeNone, activityFilter{}); err != nil {
+			t.Fatalf("run: %v", err)
+		}
+		if len(c.queries) != 0 {
+			t.Errorf("queried %v, want no queries", c.queries)
+		}
+		if want := []int{1, 2, 3, 4, 5, 6}; !reflect.DeepEqual(c.comments, want) {
+			t.Errorf("commented on %v, want %v", c.comments, want)
+		}
+	})
 }
