@@ -9,7 +9,7 @@ prow_ignored:
   # prowjob configuration files (presubmits, periodics)
   branches:
     main:
-      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-1.37"
+      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-1.37"
       # interval for coverage job
       interval: "24h"
       upgrades:
@@ -40,7 +40,7 @@ prow_ignored:
         - version: "9.1.3"
           apiVersion: "v1alpha6"
     release-1.18:
-      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-1.37"
+      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-1.37"
       # interval for coverage job
       interval: "24h"
       upgrades:
@@ -73,7 +73,7 @@ prow_ignored:
         - version: "9.1.3"
           apiVersion: "v1alpha6"
     release-1.17:
-      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-1.36"
+      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-1.36"
       # interval for coverage job
       interval: "24h"
       upgrades:
@@ -106,7 +106,7 @@ prow_ignored:
           - version: "9.1.3"
             apiVersion: "v1alpha6"
     release-1.16:
-      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-1.35"
+      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-1.35"
       # interval for coverage job
       interval: "24h"
       upgrades:

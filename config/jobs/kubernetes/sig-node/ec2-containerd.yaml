@@ -37,7 +37,7 @@ periodics:
     spec:
       serviceAccountName: node-e2e-tests
       containers:
-        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-master
           command:
             - runner.sh
           args:
@@ -126,7 +126,7 @@ periodics:
     spec:
       serviceAccountName: node-e2e-tests
       containers:
-        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-master
           command:
             - runner.sh
           args:
@@ -177,7 +177,7 @@ periodics:
     spec:
       serviceAccountName: node-e2e-tests
       containers:
-        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-master
           command:
             - runner.sh
           args:
@@ -229,7 +229,7 @@ periodics:
     spec:
       serviceAccountName: node-e2e-tests
       containers:
-        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261221-366fefde5b-master
           command:
             - runner.sh
           args:
