@@ -267,6 +267,10 @@ label:
         - sig-storage-leads
         - sig-testing-leads
         - sig-windows-leads
+    kubernetes/registry.k8s.io:
+      - label: skip-review
+        allowed_users:
+        - k8s-infra-ci-robot
     kubernetes-sigs/provider-aws-test-infra:
       - label: skip-review
         allowed_teams:

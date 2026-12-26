@@ -45,6 +45,7 @@
 - [Labels that apply to kubernetes/kubernetes, only for PRs](#labels-that-apply-to-kuberneteskubernetes-only-for-prs)
 - [Labels that apply to kubernetes/org, for both issues and PRs](#labels-that-apply-to-kubernetesorg-for-both-issues-and-prs)
 - [Labels that apply to kubernetes/org, only for issues](#labels-that-apply-to-kubernetesorg-only-for-issues)
+- [Labels that apply to kubernetes/registry.k8s.io, only for PRs](#labels-that-apply-to-kubernetesregistry.k8s.io-only-for-prs)
 - [Labels that apply to kubernetes/release, for both issues and PRs](#labels-that-apply-to-kubernetesrelease-for-both-issues-and-prs)
 - [Labels that apply to kubernetes/sig-release, for both issues and PRs](#labels-that-apply-to-kubernetessig-release-for-both-issues-and-prs)
 - [Labels that apply to kubernetes/sig-security, for both issues and PRs](#labels-that-apply-to-kubernetessig-security-for-both-issues-and-prs)
@@ -715,6 +716,12 @@ larger set of contributors to apply/remove them.
 | <a id="area/github-integration" href="#area/github-integration">`area/github-integration`</a> | Third-party integrations, webhooks, or GitHub Apps| label | |
 | <a id="area/github-membership" href="#area/github-membership">`area/github-membership`</a> | Requesting membership in a Kubernetes GitHub Organization or Team| label | |
 | <a id="area/github-repo" href="#area/github-repo">`area/github-repo`</a> | Creating, migrating or deleting a Kubernetes GitHub Repository| label | |
+
+## Labels that apply to kubernetes/registry.k8s.io, only for PRs
+
+| Name | Description | Added By | Prow Plugin |
+| ---- | ----------- | -------- | --- |
+| <a id="skip-review" href="#skip-review">`skip-review`</a> | Indicates a PR is trusted, used by tide for auto-merging PRs.| k8s-infra-ci-robot | |
 
 ## Labels that apply to kubernetes/release, for both issues and PRs
 
