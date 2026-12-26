@@ -282,6 +282,56 @@ presubmits:
               memory: "14Gi"
           securityContext:
             privileged: true
+  - name: pull-kubernetes-e2e-gce-storage-alpha-serial
+    cluster: k8s-infra-prow-build
+    always_run: false
+    optional: true
+    skip_branches:
+    - release-\d+\.\d+
+    annotations:
+      description: Run [Serial] storage tests for features that are off by default, on a cluster with all alpha and beta features enabled.
+      testgrid-dashboards: presubmits-kubernetes-nonblocking
+      testgrid-alert-email: kubernetes-sig-storage-test-failures@googlegroups.com
+    labels:
+      preset-service-account: "true"
+      preset-k8s-ssh: "true"
+      preset-dind-enabled: "true"
+    decorate: true
+    decoration_config:
+      timeout: 100m
+    path_alias: k8s.io/kubernetes
+    extra_refs:
+    - org: kubernetes
+      repo: release
+      base_ref: master
+      path_alias: k8s.io/release
+    spec:
+      containers:
+      - command:
+        - runner.sh
+        - /workspace/scenarios/kubernetes_e2e.py
+        args:
+        - --build=quick
+        - --check-leaked-resources
+        - --env=KUBE_COS_INSTALL_CONTAINERD_VERSION=v2.1.5
+        - --env=KUBE_COS_INSTALL_RUNC_VERSION=v1.3.4
+        - --env=KUBE_FEATURE_GATES=AllAlpha=true,AllBeta=true,EventedPLEG=false
+        - --gcp-node-image=gci
+        - --gcp-region=us-central1
+        - --provider=gce
+        - --runtime-config=api/all=true
+        - --test_args=--ginkgo.focus=\[sig-storage\].*\[Feature:OffByDefault\].*\[Serial\] --ginkgo.skip=\[Flaky\]|\[Deprecated\] --minStartupPods=8
+        - --timeout=70m
+        image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+        resources:
+          limits:
+            cpu: "4"
+            memory: "6Gi"
+          requests:
+            cpu: "4"
+            memory: "6Gi"
+        securityContext:
+          privileged: true
 periodics:
 - interval: 24h
   name: ci-kubernetes-e2e-gce-iscsi-serial
@@ -362,3 +412,44 @@ periodics:
     testgrid-num-columns-recent: '20'
     testgrid-num-failures-to-alert: '6'
     testgrid-alert-email: kubernetes-sig-storage-test-failures@googlegroups.com
+- interval: 24h
+  name: ci-kubernetes-e2e-gce-storage-alpha-serial
+  cluster: k8s-infra-prow-build
+  annotations:
+    description: Run [Serial] storage tests for features that are off by default, on a cluster with all alpha and beta features enabled.
+    testgrid-dashboards: sig-storage-kubernetes
+    testgrid-tab-name: gce-storage-alpha-serial
+    testgrid-alert-email: kubernetes-sig-storage-test-failures@googlegroups.com
+  labels:
+    preset-service-account: "true"
+    preset-k8s-ssh: "true"
+    prow.k8s.io/refs.org: kubernetes
+    prow.k8s.io/refs.repo: kubernetes
+  decorate: true
+  decoration_config:
+    timeout: 100m
+  spec:
+    containers:
+    - command:
+      - runner.sh
+      - /workspace/scenarios/kubernetes_e2e.py
+      args:
+      - --check-leaked-resources
+      - --env=KUBE_COS_INSTALL_CONTAINERD_VERSION=v2.1.5
+      - --env=KUBE_COS_INSTALL_RUNC_VERSION=v1.3.4
+      - --env=KUBE_FEATURE_GATES=AllAlpha=true,AllBeta=true,EventedPLEG=false
+      - --extract=ci/fast/latest-fast
+      - --gcp-node-image=gci
+      - --gcp-region=us-central1
+      - --provider=gce
+      - --runtime-config=api/all=true
+      - --test_args=--ginkgo.focus=\[sig-storage\].*\[Feature:OffByDefault\].*\[Serial\] --ginkgo.skip=\[Flaky\]|\[Deprecated\] --minStartupPods=8
+      - --timeout=70m
+      image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-master
+      resources:
+        limits:
+          cpu: "2"
+          memory: "6Gi"
+        requests:
+          cpu: "2"
+          memory: "6Gi"
