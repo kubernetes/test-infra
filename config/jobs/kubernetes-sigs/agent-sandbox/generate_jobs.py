@@ -42,7 +42,7 @@ import sys
 
 import yaml
 
-IMAGE = "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master"  # pylint: disable=line-too-long
+IMAGE = "us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261214-ab36433174-master"  # pylint: disable=line-too-long
 DASHBOARD = "sig-apps-agent-sandbox"
 REPO_ORG = "kubernetes-sigs"
 REPO_NAME = "agent-sandbox"
@@ -110,7 +110,7 @@ def presubmit_lint_api(job):
 
 
 def presubmit_lint_helm(job):
-    set_run_if_changed(job, r"^helm/|^dev/(ci/presubmits|tools)/lint-helm$|^dev/tools/ct/|^dev/tools/go\.(mod|sum)$")  # pylint: disable=line-too-long
+    set_run_if_changed(job, r"^(sandbox-router/)?helm/|^dev/(ci/presubmits|tools)/lint-helm$|^dev/tools/ct/|^dev/tools/go\.(mod|sum)$")  # pylint: disable=line-too-long
 
 
 def presubmit_test_e2e(_job):

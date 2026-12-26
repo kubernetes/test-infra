@@ -87,7 +87,7 @@ presubmits:
       testgrid-tab-name: presubmit-lint-api
   - name: presubmit-agent-sandbox-lint-helm
     cluster: eks-prow-build-cluster
-    run_if_changed: "^helm/|^dev/(ci/presubmits|tools)/lint-helm$|^dev/tools/ct/|^dev/tools/go\\.(mod|sum)$"
+    run_if_changed: "^(sandbox-router/)?helm/|^dev/(ci/presubmits|tools)/lint-helm$|^dev/tools/ct/|^dev/tools/go\\.(mod|sum)$"
     decorate: true
     spec:
       containers:
