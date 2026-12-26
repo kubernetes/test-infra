@@ -13,6 +13,7 @@ dashboard_groups:
     - sig-apps-kjob
     - sig-apps-kjob-periodics
     - sig-apps-kjob-presubmits
+    - sig-apps-workload-class
 
 dashboards:
 - name: sig-apps-agent-sandbox
@@ -27,3 +28,4 @@ dashboards:
 - name: sig-apps-kjob
 - name: sig-apps-kjob-periodics
 - name: sig-apps-kjob-presubmits
+- name: sig-apps-workload-class
