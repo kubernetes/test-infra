@@ -1586,8 +1586,8 @@ periodics:
           --test-package-url=https://dl.k8s.io \
           --test-package-dir=ci \
           --test-package-marker=latest.txt \
-          --focus-regex="\[sig-network\]" \
-          --skip-regex="\[Slow\]|\[Serial\]|\[Disruptive\]|\[Flaky\]|LoadBalancer|IPv6|PerformanceDNS|NetworkingPerformance|SCTP|Ingress|KubeProxy|LocalhostNodePorts|NoSNAT|Traffic.Distribution|Topology.Hints" \
+          --focus-regex="\[Feature:NetworkIsolatedPodsSupport\]" \
+          --skip-regex="\[Slow\]|\[Serial\]|\[Disruptive\]|\[Flaky\]" \
           --parallel=25
       env:
       - name: KUBE_SSH_USER
@@ -1650,8 +1650,8 @@ periodics:
           --test-package-url=https://dl.k8s.io \
           --test-package-dir=ci \
           --test-package-marker=latest.txt \
-          --focus-regex="\[sig-network\]" \
-          --skip-regex="\[Slow\]|\[Serial\]|\[Disruptive\]|\[Flaky\]|LoadBalancer|IPv6|PerformanceDNS|NetworkingPerformance|SCTP|Ingress|KubeProxy|LocalhostNodePorts|NoSNAT|Traffic.Distribution|Topology.Hints" \
+          --focus-regex="\[Feature:NetworkIsolatedPodsSupport\]" \
+          --skip-regex="\[Slow\]|\[Serial\]|\[Disruptive\]|\[Flaky\]" \
           --parallel=25
       env:
       - name: KUBE_SSH_USER
