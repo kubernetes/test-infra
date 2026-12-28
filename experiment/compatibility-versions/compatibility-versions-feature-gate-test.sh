@@ -195,16 +195,6 @@ main() {
   export CURRENT_VERSION="${MAJOR_VERSION}.${MINOR_VERSION}"
   export EMULATED_VERSION=$(get_release_version)
 
-  # Check if gitVersion contains alpha.0 and increment VERSION_DELTA if needed
-  # If the current version is alpha.0, it means the previous *stable* or developed
-  # branch is actually n-2 relative to the current minor number for compatibility purposes.
-  GIT_VERSION=$(echo "$WORKSPACE_STATUS" | awk '/^gitVersion / {print $2}')
-  if [[ "${GIT_VERSION}" == *alpha.0* ]]; then
-    echo "Detected alpha.0 in gitVersion (${GIT_VERSION}), treating as still the previous minor version."
-    VERSION_DELTA=$((VERSION_DELTA + 1))
-    echo "Adjusted VERSION_DELTA: ${VERSION_DELTA}"
-  fi
-
   # Set original paths with fallbacks
   export VERSIONED_FEATURE_LIST=${VERSIONED_FEATURE_LIST:-"test/featuregates_linter/test_data/versioned_feature_list.yaml"}
   export PREV_VERSIONED_FEATURE_LIST=${PREV_VERSIONED_FEATURE_LIST:-"release-${EMULATED_VERSION}/test/featuregates_linter/test_data/versioned_feature_list.yaml"}
