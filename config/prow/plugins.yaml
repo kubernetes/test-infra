@@ -686,6 +686,9 @@ repo_milestone:
   kubernetes-sigs/kueue:
     maintainers_team: kueue-maintainers
     maintainers_friendly_name: Kueue Maintainers
+  kubernetes-sigs/kueue-addons:
+    maintainers_team: kueue-addons-maintainers
+    maintainers_friendly_name: Kueue Add-ons Maintainers
   kubernetes-sigs/dra-driver-nvidia-gpu:
     maintainers_team: dra-driver-nvidia-gpu-maintainers
     maintainers_friendly_name: DRA Driver NVIDIA GPU Maintainers
@@ -1668,6 +1671,7 @@ plugins:
 
   kubernetes-sigs/kueue-addons:
     plugins:
+    - milestone
     - release-note
 
   kubernetes-sigs/lws:
