@@ -9,7 +9,7 @@ prow_ignored:
   # prowjob configuration files (presubmits, periodics)
   branches:
     main:
-      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-1.37"
+      testImage: "gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261214-ab36433174-1.38"
       # interval for coverage job
       interval: "24h"
       upgrades:
