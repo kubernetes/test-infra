@@ -1,0 +1,3 @@
+milestone_applier:
+  kubernetes-sigs/kueue-addons:
+    main: v0.1
