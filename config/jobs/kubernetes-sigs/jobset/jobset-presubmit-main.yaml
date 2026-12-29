@@ -279,6 +279,45 @@ presubmits:
             requests:
               cpu: 3
               memory: 10Gi
+  - name: pull-jobset-test-e2e-upgrade-main
+    cluster: eks-prow-build-cluster
+    branches:
+    - ^main
+    # Optional until the job has proven stable; then make it required.
+    optional: true
+    skip_if_only_changed: "^docs/|^\\.github/|\\.(md)$|^(README|LICENSE|OWNERS)$"
+    decorate: true
+    path_alias: sigs.k8s.io/jobset
+    annotations:
+      testgrid-dashboards: sig-apps-jobset-presubmits
+      testgrid-tab-name: pull-jobset-test-e2e-upgrade-main
+      description: "Install the latest JobSet release, upgrade to the current build and validate existing JobSets and the v1 conversion webhook"
+    labels:
+      preset-dind-enabled: "true"
+    spec:
+      containers:
+        - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-master
+          env:
+            - name: E2E_KIND_VERSION
+              value: kindest/node:v1.34.0
+            - name: BUILDER_IMAGE
+              value: public.ecr.aws/docker/library/golang:1.27
+          command:
+            # generic runner script, handles DIND, bazelrc for caching, etc.
+            - runner.sh
+          args:
+            - make
+            - test-e2e-kind-upgrade
+          # docker-in-docker needs privileged mode
+          securityContext:
+            privileged: true
+          resources:
+            limits:
+              cpu: 3
+              memory: 10Gi
+            requests:
+              cpu: 3
+              memory: 10Gi
   - name: pull-jobset-verify-main
     cluster: eks-prow-build-cluster
     branches:
