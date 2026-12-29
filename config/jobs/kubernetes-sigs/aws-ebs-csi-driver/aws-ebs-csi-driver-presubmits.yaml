@@ -1,6 +1,7 @@
 presubmits:
   kubernetes-sigs/aws-ebs-csi-driver:
   - name: pull-aws-ebs-csi-driver-test-e2e-external-eks-windows
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -34,6 +35,7 @@ presubmits:
       description: aws ebs csi driver External Storage tests for Windows on pull request
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-test-e2e-external-eks-windows-fips
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -67,6 +69,7 @@ presubmits:
       description: aws ebs csi driver External Storage tests for Windows fips image on release branch pull requests
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-test-e2e-external-windows-hostprocess
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -100,6 +103,7 @@ presubmits:
       description: Run EBS CSI Windows HostProcess tests on release branch pull requests
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-test-e2e-external-windows-hostprocess
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     always_run: false
@@ -114,6 +118,7 @@ presubmits:
     annotations:
       description: Run EBS CSI Windows HostProcess tests on master pull requests when triggered with /test
   - name: pull-aws-ebs-csi-driver-test-helm-chart
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -204,6 +209,7 @@ presubmits:
       description: aws ebs csi driver unit test on pull request
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-e2e-functional
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -237,6 +243,7 @@ presubmits:
       description: aws ebs csi driver functional e2e tests on pull request
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-e2e-disruptive
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -270,6 +277,7 @@ presubmits:
       description: aws ebs csi driver e2e test for disruptive features on pull request
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -303,6 +311,7 @@ presubmits:
       description: kubernetes/kubernetes external test on pull request
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test-fips
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -365,6 +374,7 @@ presubmits:
       description: Scans release branch for any known vulnerabilities
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test-eks-bottlerocket
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -398,6 +408,7 @@ presubmits:
       description: kubernetes/kubernetes external test on pull request on eks using bottlerocket
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test-eks
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -431,6 +442,7 @@ presubmits:
       description: kubernetes/kubernetes external test on pull request on eks
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test-eks-oldest
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -464,6 +476,7 @@ presubmits:
       description: kubernetes/kubernetes external test on EKS pinned to the oldest supported kubernetes version.
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test-kustomize
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
@@ -497,6 +510,7 @@ presubmits:
       description: kubernetes/kubernetes external test on pull request via kustomize
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-external-test-arm64
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     optional: true
     decorate: true
@@ -530,6 +544,7 @@ presubmits:
       description: kubernetes/kubernetes external test on pull request with arm64 nodes and image
       testgrid-num-columns-recent: '30'
   - name: pull-aws-ebs-csi-driver-e2e-parameters
+    job_queue_name: aws-ebs-csi-driver-e2e
     cluster: eks-prow-build-cluster
     decorate: true
     optional: false
