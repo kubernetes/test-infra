@@ -18,7 +18,7 @@ presubmits:
               - runner.sh
             args:
               - make
-              - test
+              - test-unit
             securityContext:
               privileged: true
             resources:
@@ -28,7 +28,7 @@ presubmits:
               limits:
                 cpu: 2
                 memory: 4Gi
-    - name: pull-model-serving-signals-test-e2e
+    - name: pull-model-serving-signals-test-e2e-vllm
       cluster: eks-prow-build-cluster
       optional: true
       skip_if_only_changed: '^site/|^site-src/|\.md$|^(mkdocs\.yml|netlify\.toml|LICENSE|OWNERS|SECURITY_CONTACTS)$'
@@ -38,8 +38,8 @@ presubmits:
       path_alias: sigs.k8s.io/model-serving-signals
       annotations:
         testgrid-dashboards: sig-autoscaling-model-serving-signals
-        testgrid-tab-name: pull-model-serving-signals-test-e2e
-        description: "Run model-serving-signals e2e tests"
+        testgrid-tab-name: pull-model-serving-signals-test-e2e-vllm
+        description: "Run model-serving-signals e2e tests - vllm mocker"
       labels:
         preset-dind-enabled: "true"
       spec:
@@ -48,6 +48,74 @@ presubmits:
             command:
               - runner.sh
             args:
+              - E2E_PROFILE=config/profiles/vllm.yaml
+              - E2E_MANIFEST_DIR=config/manifests/mocker/vllm
+              - make
+              - test-e2e
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: 2
+                memory: 4Gi
+              limits:
+                cpu: 2
+                memory: 4Gi
+    - name: pull-model-serving-signals-test-e2e-sglang
+      cluster: eks-prow-build-cluster
+      optional: true
+      skip_if_only_changed: '^site/|^site-src/|\.md$|^(mkdocs\.yml|netlify\.toml|LICENSE|OWNERS|SECURITY_CONTACTS)$'
+      decorate: true
+      branches:
+        - ^main$
+      path_alias: sigs.k8s.io/model-serving-signals
+      annotations:
+        testgrid-dashboards: sig-autoscaling-model-serving-signals
+        testgrid-tab-name: pull-model-serving-signals-test-e2e-sglang
+        description: "Run model-serving-signals e2e tests - sglang mocker"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-master
+            command:
+              - runner.sh
+            args:
+              - E2E_PROFILE=config/profiles/sglang.yaml
+              - E2E_MANIFEST_DIR=config/manifests/mocker/sglang
+              - make
+              - test-e2e
+            securityContext:
+              privileged: true
+            resources:
+              requests:
+                cpu: 2
+                memory: 4Gi
+              limits:
+                cpu: 2
+                memory: 4Gi
+    - name: pull-model-serving-signals-test-e2e-trtllm
+      cluster: eks-prow-build-cluster
+      optional: true
+      skip_if_only_changed: '^site/|^site-src/|\.md$|^(mkdocs\.yml|netlify\.toml|LICENSE|OWNERS|SECURITY_CONTACTS)$'
+      decorate: true
+      branches:
+        - ^main$
+      path_alias: sigs.k8s.io/model-serving-signals
+      annotations:
+        testgrid-dashboards: sig-autoscaling-model-serving-signals
+        testgrid-tab-name: pull-model-serving-signals-test-e2e-trtllm
+        description: "Run model-serving-signals e2e tests - trt-llm mocker"
+      labels:
+        preset-dind-enabled: "true"
+      spec:
+        containers:
+          - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-master
+            command:
+              - runner.sh
+            args:
+              - E2E_PROFILE=config/profiles/trt-llm.yaml
+              - E2E_MANIFEST_DIR=config/manifests/mocker/trt-llm
               - make
               - test-e2e
             securityContext:
