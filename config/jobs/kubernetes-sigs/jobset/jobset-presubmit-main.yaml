@@ -299,7 +299,7 @@ presubmits:
         - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-master
           env:
             - name: E2E_KIND_VERSION
-              value: kindest/node:v1.34.0
+              value: kindest/node:v1.38.0
             - name: BUILDER_IMAGE
               value: public.ecr.aws/docker/library/golang:1.27
           command:
