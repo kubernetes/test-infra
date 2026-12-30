@@ -16,7 +16,7 @@ periodics:
   spec:
     containers:
     - name: branchprotector
-      image: us-docker.pkg.dev/k8s-infra-prow/images/branchprotector:v20261227-52df65096
+      image: us-docker.pkg.dev/k8s-infra-prow/images/branchprotector:v20261230-39da4b279
       command:
       - branchprotector
       args:
