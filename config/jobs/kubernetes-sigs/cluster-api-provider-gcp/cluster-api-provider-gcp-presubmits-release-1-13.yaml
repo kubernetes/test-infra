@@ -7,7 +7,7 @@ presubmits:
     cluster: eks-prow-build-cluster
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     spec:
       containers:
       - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-1.35
@@ -30,7 +30,7 @@ presubmits:
     cluster: eks-prow-build-cluster
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     spec:
       containers:
       - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-1.35
@@ -56,7 +56,7 @@ presubmits:
       preset-kind-volume-mounts: "true"
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     spec:
       containers:
       - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-1.35
@@ -87,7 +87,7 @@ presubmits:
       preset-dind-enabled: "true"
     branches:
     # The script this job runs is not in all branches.
-    - ^release-1.12$
+    - ^release-1.13$
     spec:
       containers:
       - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-1.35
@@ -115,7 +115,7 @@ presubmits:
       preset-k8s-ssh: "true"
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     always_run: true
     optional: false
     decorate: true
@@ -151,7 +151,7 @@ presubmits:
       preset-k8s-ssh: "true"
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     always_run: false
     optional: true
     decorate: true
@@ -187,7 +187,7 @@ presubmits:
       preset-k8s-ssh: "true"
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     always_run: false
     optional: true
     decorate: true
@@ -226,7 +226,7 @@ presubmits:
       preset-k8s-ssh: "true"
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     always_run: false
     optional: true
     decorate: true
@@ -265,7 +265,7 @@ presubmits:
     labels:
       preset-service-account: "true"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     spec:
       containers:
       - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-1.35
@@ -290,7 +290,7 @@ presubmits:
     cluster: eks-prow-build-cluster
     path_alias: "sigs.k8s.io/cluster-api-provider-gcp"
     branches:
-    - ^release-1.12$
+    - ^release-1.13$
     extra_refs:
       - org: kubernetes
         repo: test-infra
