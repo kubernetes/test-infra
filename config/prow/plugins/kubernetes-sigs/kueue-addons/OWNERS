@@ -1,0 +1,18 @@
+# See the OWNERS docs at https://go.k8s.io/owners
+# Keep in sync with kueue-addons-approvers and release-team in
+# https://github.com/kubernetes-sigs/kueue-addons/blob/main/OWNERS_ALIASES
+
+approvers:
+- j-skiba
+- mimowo
+- mbobrovskyi
+- sohankunkerkar
+- tenzen-y
+- Singularity23x0
+reviewers:
+- j-skiba
+- mimowo
+- mbobrovskyi
+- sohankunkerkar
+- tenzen-y
+- Singularity23x0
