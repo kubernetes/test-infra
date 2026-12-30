@@ -61,18 +61,18 @@ periodics:
         - image: public.ecr.aws/docker/library/golang:1.27
           env:
             - name: GOMAXPROCS
-              value: "1"
+              value: "7"
           command:
             - make
           args:
             - test-integration
           resources:
             requests:
-              cpu: "1000m"
-              memory: "6Gi"
+              cpu: "7000m"
+              memory: "16Gi"
             limits:
-              cpu: "1000m"
-              memory: "6Gi"
+              cpu: "7000m"
+              memory: "16Gi"
   - interval: 12h
     name: periodic-kueue-addons-test-e2e-main
     cluster: eks-prow-build-cluster

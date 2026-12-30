@@ -56,14 +56,14 @@ presubmits:
               - test-integration
             env:
               - name: GOMAXPROCS
-                value: "1"
+                value: "7"
             resources:
               requests:
-                cpu: "1000m"
-                memory: "6Gi"
+                cpu: "7000m"
+                memory: "16Gi"
               limits:
-                cpu: "1000m"
-                memory: "6Gi"
+                cpu: "7000m"
+                memory: "16Gi"
     - name: pull-kueue-addons-verify-main
       cluster: eks-prow-build-cluster
       branches:
@@ -88,7 +88,7 @@ presubmits:
               privileged: true
             env:
               - name: GOMAXPROCS
-                value: "2"
+                value: "7"
             command:
               - runner.sh
             args:
@@ -96,11 +96,11 @@ presubmits:
               - verify
             resources:
               requests:
-                cpu: "1100m"
-                memory: "4Gi"
+                cpu: "7"
+                memory: "10Gi"
               limits:
-                cpu: "1100m"
-                memory: "4Gi"
+                cpu: "7"
+                memory: "10Gi"
     - name: pull-kueue-addons-build-image-main
       cluster: eks-prow-build-cluster
       branches:
