@@ -4,7 +4,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       branches:
         - ^main
-      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
+      skip_if_only_changed: "^\\.github/|\\.(md)$|(^|/)OWNERS$|^(LICENSE|OWNERS_ALIASES|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^(charts|hack/releasing|test/helm|tools/debug)/"
       decorate: true
       decoration_config:
         timeout: 1h
@@ -36,7 +36,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       branches:
         - ^main
-      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
+      skip_if_only_changed: "^\\.github/|\\.(md)$|(^|/)OWNERS$|^(LICENSE|OWNERS_ALIASES|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^(charts|hack/releasing|test/helm|tools/debug)/"
       decorate: true
       decoration_config:
         timeout: 1h
@@ -68,7 +68,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       branches:
         - ^main
-      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
+      skip_if_only_changed: "^\\.github/|(^|/)OWNERS$|^(LICENSE|OWNERS_ALIASES|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
       decorate: true
       decoration_config:
         timeout: 1h
@@ -105,7 +105,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       branches:
         - ^main
-      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|OWNERS_ALIASES|SECURITY_CONTACTS)$"
+      skip_if_only_changed: "^\\.github/|\\.(md)$|(^|/)OWNERS$|^(LICENSE|OWNERS_ALIASES|SECURITY_CONTACTS)$|^(charts|hack/releasing|test/helm)/"
       decorate: true
       decoration_config:
         timeout: 1h
@@ -139,7 +139,7 @@ presubmits:
       cluster: eks-prow-build-cluster
       branches:
         - ^main
-      skip_if_only_changed: "^\\.github/|\\.(md)$|^(LICENSE|OWNERS|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^tools/debug/"
+      skip_if_only_changed: "^\\.github/|\\.(md)$|(^|/)OWNERS$|^(LICENSE|OWNERS_ALIASES|SECURITY_CONTACTS|cloudbuild\\.yaml)$|^(hack/releasing|test/helm|tools/debug)/"
       decorate: true
       decoration_config:
         timeout: 1h
