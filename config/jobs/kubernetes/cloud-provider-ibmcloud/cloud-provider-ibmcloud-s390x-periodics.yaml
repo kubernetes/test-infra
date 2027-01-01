@@ -198,3 +198,90 @@ periodics:
               --build-version $K8S_BUILD_VERSION --release-marker $K8S_BUILD_VERSION \
               --test=ginkgo -- --parallel 10 --test-package-dir ci --test-package-marker $MARKER_VERSION \
               --focus-regex='\[Conformance\]'
+
+  - name: ci-kubernetes-s390x-e2e-node-latest-kubetest2
+    cron: "50 2-20/6 * * *" # every 6h, between Boskos pre-clean and conformance starts
+    cluster: k8s-infra-s390x-prow-build
+    labels:
+      preset-ibmcloud-cred-z: "true"
+    decorate: true
+    decoration_config:
+      timeout: 220m
+    extra_refs:
+      - base_ref: main
+        org: kubernetes-sigs
+        repo: provider-ibmcloud-test-infra
+        workdir: true
+    annotations:
+      description: Runs node conformance tests against Kubernetes CI latest on IBM VPC s390x
+      testgrid-dashboards: ibm-s390x-k8s
+      testgrid-tab-name: ci-kubernetes-s390x-e2e-node-latest-kubetest2
+      testgrid-alert-email: sig-cloud-provider-ibm-s390x-alerts@kubernetes.io
+      testgrid-num-failures-to-alert: '2'
+    spec:
+      containers:
+        - image: us-central1-docker.pkg.dev/k8s-staging-test-infra/images/kubekins-e2e:v20261116-33c2327245-master
+          securityContext:
+            privileged: true
+          resources:
+            requests:
+              cpu: 4
+              memory: 12Gi
+            limits:
+              cpu: 4
+              memory: 12Gi
+          command:
+            - runner.sh
+          args:
+            - bash
+            - -c
+            - |
+              set -euo pipefail
+
+              build_version=$(curl -fsSL --retry 3 https://dl.k8s.io/ci/latest.txt)
+              cluster_name="e2e-node-$(date +%s)"
+              make install-deployer-tf
+
+              # The exec tester expands environment variables in its arguments.
+              node_test=$(mktemp)
+              trap 'rm -f "$node_test"' EXIT
+              cat > "$node_test" <<'NODE_TEST'
+              set -euo pipefail
+              external_ip=$(awk '/^\[masters\]$/{getline; print; exit}' "$1")
+              if [[ -z "$external_ip" ]]; then
+                echo "No master address found in $1" >&2
+                exit 1
+              fi
+
+              ssh_node=(ssh -o BatchMode=yes -o ConnectTimeout=15
+                -o ServerAliveInterval=15 -o ServerAliveCountMax=3
+                -o StrictHostKeyChecking=accept-new
+                -o "UserKnownHostsFile=$ARTIFACTS/ssh_known_hosts"
+                -i /etc/secret-volume/ssh-privatekey "k8s-admin@$external_ip")
+              test_status=0
+              # Match the Power job's readiness-probe skip (kubernetes/kubernetes#124791).
+              "${ssh_node[@]}" 'sudo -n env SKIP="\[Flaky\]|\[Slow\]|\[Serial\]|should.execute.readiness.probe.while.in.preStop" /make-test-e2e-node.sh' || test_status=$?
+
+              # Collect root-owned logs and JUnit reports even when the suite fails.
+              mkdir -p "$ARTIFACTS/node-e2e"
+              if ! "${ssh_node[@]}" 'sudo -n tar -cf - -C /tmp/_artifacts .' |
+                  tar -xf - --no-same-owner -C "$ARTIFACTS/node-e2e"; then
+                echo "Failed to collect node e2e artifacts" >&2
+                if ((test_status == 0)); then
+                  test_status=1
+                fi
+              fi
+              exit "$test_status"
+              NODE_TEST
+
+              # Keep the Boskos lease in the same deployer through provisioning, tests, and cleanup.
+              kubetest2 tf --target-provider vpc --vpc-api-key-file /etc/ibmcloud-api-key/key \
+                --vpc-node-image-name ibm-ubuntu-22-04-4-minimal-s390x-3 \
+                --vpc-ssh-key k8s-s390x-ssh-key --vpc-node-profile bz2-4x16 \
+                --ssh-private-key /etc/secret-volume/ssh-privatekey \
+                --extra-vars=ansible_user:k8s-admin --extra-vars=ansible_become:true \
+                --extra-vars=ansible_become_method:sudo --extra-vars=container_runtime_test_handler:true \
+                --cluster-name "$cluster_name" --workers-count 0 \
+                --build-version "$build_version" --playbook k8s-node-remote.yml \
+                --up --down --set-kubeconfig=false --auto-approve --retry-on-tf-failure 3 \
+                --test=exec -- bash "$node_test" "$PWD/$cluster_name/hosts"
