@@ -20,6 +20,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -643,5 +644,46 @@ func walkColors(v interface{}, path string, fn func(string, interface{})) {
 		for i, item := range x {
 			walkColors(item, fmt.Sprintf("%s[%d]", path, i), fn)
 		}
+	}
+}
+
+func openFDCount(t *testing.T) int {
+	t.Helper()
+	entries, err := os.ReadDir("/proc/self/fd")
+	if err != nil {
+		t.Skipf("cannot list open file descriptors: %v", err)
+	}
+	return len(entries)
+}
+
+func TestWriteTemplateClosesNewOutputFile(t *testing.T) {
+	dir := t.TempDir()
+	templatePath := filepath.Join(dir, "labels.tmpl")
+	if err := os.WriteFile(templatePath, []byte("{{.}}\n"), 0644); err != nil {
+		t.Fatalf("write template: %v", err)
+	}
+	outputPath := filepath.Join(dir, "labels.md")
+
+	before := openFDCount(t)
+	if err := writeTemplate(templatePath, outputPath, "new"); err != nil {
+		t.Fatalf("writeTemplate: %v", err)
+	}
+	if after := openFDCount(t); after != before {
+		t.Errorf("writeTemplate left %d file descriptor(s) open for a new output path", after-before)
+	}
+
+	// Rewriting a longer file with shorter content must truncate it.
+	if err := os.WriteFile(outputPath, []byte("previous longer content\n"), 0644); err != nil {
+		t.Fatalf("seed output: %v", err)
+	}
+	if err := writeTemplate(templatePath, outputPath, "new"); err != nil {
+		t.Fatalf("writeTemplate on existing file: %v", err)
+	}
+	got, err := os.ReadFile(outputPath)
+	if err != nil {
+		t.Fatalf("read output: %v", err)
+	}
+	if string(got) != "new\n" {
+		t.Errorf("output = %q, want %q", got, "new\n")
 	}
 }
