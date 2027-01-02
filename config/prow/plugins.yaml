@@ -2146,6 +2146,7 @@ external_plugins:
     events:
     - issue_comment
     - pull_request
+    - pull_request_review
     endpoint: http://cherrypicker
   kubernetes-sigs/kueue-addons:
   - name: cherrypicker
