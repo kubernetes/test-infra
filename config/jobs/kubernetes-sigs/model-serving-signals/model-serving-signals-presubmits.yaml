@@ -1,6 +1,6 @@
 presubmits:
   kubernetes-sigs/model-serving-signals:
-    - name: pull-model-serving-signals-test
+    - name: pull-model-serving-signals-test-unit
       cluster: eks-prow-build-cluster
       always_run: true
       decorate: true
@@ -9,8 +9,8 @@ presubmits:
       path_alias: sigs.k8s.io/model-serving-signals
       annotations:
         testgrid-dashboards: sig-autoscaling-model-serving-signals
-        testgrid-tab-name: pull-model-serving-signals-test
-        description: "Run model-serving-signals build, lint, and unit tests (make test)"
+        testgrid-tab-name: pull-model-serving-signals-test-unit
+        description: "Run model-serving-signals build, lint, and unit tests"
       spec:
         containers:
           - image: gcr.io/k8s-staging-test-infra/kubekins-e2e:v20261228-8d1eda442e-master
