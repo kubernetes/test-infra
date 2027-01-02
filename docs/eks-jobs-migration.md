@@ -148,7 +148,7 @@ several steps that you should take:
 
 [prow-results]: https://prow.k8s.io
 [testgrid]: http://testgrid.k8s.io
-[monitoring-eks]: https://monitoring-eks.prow.k8s.io/d/53g2x7OZz/jobs?orgId=1&refresh=30s&var-org=kubernetes&var-repo=kubernetes&var-job=All
+[monitoring-eks]: https://monitoring.prow.k8s.io/d/53g2x7OZz/jobs?from=now-3h&to=now&timezone=browser&var-datasource=PAE45454D0EDB9216&var-cluster=eks-prow-build&var-org=kubernetes&var-repo=kubernetes&var-job=$__all&refresh=30s
 
 ## Known Issues
 
