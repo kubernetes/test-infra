@@ -1673,6 +1673,13 @@ repos:
         name: area/github-management
         target: both
         addedBy: label
+  kubernetes/registry.k8s.io:
+    labels:
+      - color: 0ffa16
+        description: Indicates a PR is trusted, used by tide for auto-merging PRs.
+        name: skip-review
+        target: prs
+        addedBy: k8s-infra-ci-robot
   kubernetes/release:
     labels:
       - color: 0052cc
