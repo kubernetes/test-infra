@@ -631,7 +631,7 @@ presubmits:
             memory: "16Gi"
 
   kubernetes/perf-tests:
-  - name: pull-perf-tests-benchmark-kube-dns
+  - name: pull-perf-tests-benchmark-cluster-dns
     cluster: k8s-infra-prow-build
     always_run: false
     skip_report: false
@@ -649,7 +649,7 @@ presubmits:
       path_alias: k8s.io/release
     annotations:
       testgrid-dashboards: presubmits-kubernetes-scalability
-      testgrid-tab-name: pull-perf-tests-benchmark-kube-dns
+      testgrid-tab-name: pull-perf-tests-benchmark-cluster-dns
     labels:
       preset-service-account: "true"
       preset-k8s-ssh: "true"
@@ -669,10 +669,10 @@ presubmits:
         - --provider=gce
         - --test=false
         - --test-cmd=$GOPATH/src/k8s.io/perf-tests/run-e2e.sh
-        - --test-cmd-args=kube-dns
+        - --test-cmd-args=core-dns
         - --test-cmd-args=$(ARTIFACTS)/out
         - --test-cmd-args=$(ARTIFACTS)
-        - --test-cmd-name=KubeDnsBenchmark
+        - --test-cmd-name=ClusterDNSBenchmark
         - --timeout=120m
         resources:
           limits:
