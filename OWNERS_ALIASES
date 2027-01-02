@@ -89,8 +89,8 @@ aliases:
   sig-release-leads:
     - Verolop
     - cpanato
-    - jeremyrickard
     - justaugustus
+    - katcosgrove
     - puerco
     - saschagrunert
   sig-scalability-leads:
@@ -279,7 +279,7 @@ aliases:
   release-engineering-approvers:
     - cici37 # Release Manager
     - cpanato # SIG Technical Lead / RelEng subproject owner / Release Manager
-    - jeremyrickard # SIG Chair / RelEng subproject owner / Release Manager
+    - jeremyrickard # RelEng subproject owner / Release Manager
     - justaugustus # SIG Chair / RelEng subproject owner / Release Manager
     - palnabarun # Release Manager
     - puerco # SIG Technical Lead / RelEng subproject owner / Release Manager
@@ -289,7 +289,7 @@ aliases:
   release-engineering-reviewers:
     - cici37 # Release Manager
     - cpanato # SIG Technical Lead / RelEng subproject owner / Release Manager
-    - jeremyrickard # SIG Chair / RelEng subproject owner / Release Manager
+    - jeremyrickard # RelEng subproject owner / Release Manager
     - justaugustus # SIG Chair / RelEng subproject owner / Release Manager
     - palnabarun # Release Manager
     - puerco # SIG Technical Lead / RelEng subproject owner / Release Manager
