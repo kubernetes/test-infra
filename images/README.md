@@ -1,4 +1,4 @@
-# Images
+# Images 
 
 Each subdirectory corresponds to an image that is automatically built and pushed to gcr.io/k8s-testimages when PRs that touch them merge using [postsubmit prowjobs](https://testgrid.k8s.io/sig-testing-image-pushes) that run the [image-builder](/images/builder)
 
@@ -9,7 +9,7 @@ We have bazel images that have two versions of bazel installed. The upgrade proc
   - [`images/bazel`]'s `test-infra` variant
   - [`images/bazelbuild`]'s `test-infra` variant
 * Choose the new target the [bazel release blog], such as `3.1`
-  - Ensure the [`repo-infra` release] supports bazel >= the target vesion.
+  - Ensure the [`repo-infra` release] supports bazel >= the target version.
     - Look in [`load.bzl`] to see which repo-infra tag is used.
     - If necessary, update the `bazel_toolchains` version in [`repo-infra`'s `load.bzl`] to the latest [`bazel-toolchains` release].
     - Cut a new `repo-infra` release with this change.
