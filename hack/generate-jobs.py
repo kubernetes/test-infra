@@ -34,7 +34,7 @@ def generate(patterns: typing.List[str], verify: bool) -> typing.List[str]:
     """
     errors = []
     for pattern in patterns:
-        paths = pathlib.Path(".").glob(pattern)
+        paths = list(pathlib.Path(".").glob(pattern))
         if not paths:
             errors.append(f"No files found for pattern {pattern}")
             continue
