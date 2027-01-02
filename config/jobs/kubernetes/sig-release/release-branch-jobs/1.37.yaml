@@ -148,29 +148,42 @@ periodics:
     preset-ibmcloud-cred-z: "true"
   name: ci-kubernetes-s390x-conformance-1-37
   spec:
+    automountServiceAccountToken: false
+    nodeSelector:
+      s390x.node-restriction.kubernetes.io/pool: conformance
+    tolerations:
+    - key: s390x.k8s.io/pool
+      operator: Equal
+      value: conformance
+      effect: NoSchedule
     containers:
     - args:
       - bash
       - -c
       - |
-        set -o xtrace
+        set -euo pipefail
+        umask 077
+        job_dir=$(mktemp -d /run/job-ssh/key.XXXXXXXX)
+        trap 'rm -rf -- "$job_dir"' EXIT
+        ssh-keygen -q -t ed25519 -N '' -C ci-job -f "$job_dir/id"
+        export DOCKER_IN_DOCKER_ENABLED=false
 
         MARKER_VERSION=latest-1.37.txt;
-        K8S_BUILD_VERSION=$(curl -Ls https://dl.k8s.io/ci/$MARKER_VERSION);
+        K8S_BUILD_VERSION=$(curl -fsSL --retry 3 "https://dl.k8s.io/ci/$MARKER_VERSION");
 
         #Setup of kubetest2 tf deployer
         make install-deployer-tf
 
         kubetest2 tf --target-provider vpc --vpc-api-key-file /etc/ibmcloud-api-key/key --vpc-node-image-name ibm-ubuntu-22-04-4-minimal-s390x-3 \
-        --vpc-ssh-key k8s-s390x-ssh-key \
-        --vpc-node-profile bz2-4x16 --ssh-private-key /etc/secret-volume/ssh-privatekey \
+        --vpc-ephemeral-ssh \
+        --vpc-node-profile bz2-4x16 --ssh-private-key "$job_dir/id" \
         --extra-vars=ansible_user:k8s-admin --extra-vars=ansible_become:true \
         --extra-vars=ansible_become_method:sudo \
         --extra-vars=k8s_tar_bundles:kubernetes-server-linux-s390x.tar.gz \
         --extra-vars=pod_subnet:10.244.0.0/16 --extra-vars=cni_provider:flannel \
         --workers-count 2 --cluster-name conformance-$(date +%s) --up --down --auto-approve \
-        --retry-on-tf-failure 3 --break-kubetest-on-upfail true --ignore-destroy-errors \
-        --build-version $K8S_BUILD_VERSION --release-marker $K8S_BUILD_VERSION \
+        --retry-on-tf-failure 3 --break-kubetest-on-upfail=true \
+        --build-version "$K8S_BUILD_VERSION" --release-marker "$K8S_BUILD_VERSION" \
         --test=ginkgo -- --parallel 10 --test-package-dir ci --test-package-marker $MARKER_VERSION \
         --focus-regex='\[Conformance\]'
       command:
@@ -185,7 +198,7 @@ periodics:
           cpu: "4"
           memory: 12Gi
       securityContext:
-        privileged: true
+        allowPrivilegeEscalation: false
 - annotations:
     testgrid-alert-email: release-team@kubernetes.io
     testgrid-alert-stale-results-hours: "24"
